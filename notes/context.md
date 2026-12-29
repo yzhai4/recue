@@ -1,5 +1,7 @@
 # 控制邻居与行号，判断会翻转吗？
 
+[交换两行，逐次核对模型原答](https://yzhai4.github.io/recue/context.html) · [离线页面](../docs/context.html)
+
 ## 为什么补这一项
 
 在 [L2 原合批](neighbors.md) 的第一次单槽测量中，有五种相同正文被选中过也被忽略过。这里排除到达时刻、调度、排队和后台重叠，主动替换邻居与位置。**单独计费，不加入流式实验的命中、延迟、误打扰或 Token 节省率。**
@@ -14,6 +16,7 @@
 ```sh
 python3 -m recue.live.context report results/context-v1
 python3 tools/ledger.py results/context-v1
+python3 -m recue.live.positions --check
 python3 tools/reproduce.py --out runs/context --studies context-v1
 ```
 

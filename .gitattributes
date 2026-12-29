@@ -4,3 +4,4 @@
 docs/traces.js linguist-generated=true
 *.gz binary
 docs/metrics.js linguist-generated=true
+docs/context-data.js linguist-generated=true

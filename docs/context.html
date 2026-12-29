@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="72 条合成群消息，7 种排列，两轮本地 Qwen3-4B 真实推理。对调位置或替换邻居，核对模型逐次原答。">
+  <title>两条消息对调之后 · ReCue</title>
+  <link rel="icon" href="mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="context.css">
+  <script src="context-data.js" defer></script>
+  <script src="context.js" defer></script>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="index.html"><img alt="" width="32" height="32" src="mark.svg">ReCue</a>
+    <span class="byline">行号与邻居</span>
+    <nav aria-label="页面导航">
+      <a href="bench.html">模型实测</a>
+      <a class="git" href="https://github.com/yzhai4/recue/blob/main/results/context-v1/reading.md">逐条结果 <span aria-hidden="true">↗</span></a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <noscript>请启用 JavaScript 或打开逐条结果表。</noscript>
+  <div class="heading">
+    <div>
+      <h1>只换一行，<span>模型还选它吗？</span></h1>
+      <p>找出“主线构建失败且尚未恢复”的消息。高亮的是同一条目标，模型只看到编号和原文。</p>
+    </div>
+    <div class="eyebrow"><i></i>单并发 · Qwen3-4B · 1,008 次真实调用</div>
+  </div>
+  <section aria-label="选择对照">
+    <div class="quick" role="group" aria-label="典型例子">
+      <button data-example="transfer-t03">书架同步 · 漏选</button>
+      <button data-example="fresh-t15">合并请求 · 误选</button>
+      <button data-example="transfer-t10">包裹分拣 · 稳定</button>
+    </div>
+    <div class="pickers">
+      <label>目标消息 <select id="text"></select></label>
+      <label>改变什么 <select id="pair">
+        <option value="TP-PT">和主线故障交换位置</option>
+        <option value="TN-NT">和个人分支消息交换位置</option>
+        <option value="TN-TP">只替换后一句</option>
+        <option value="NT-PT">只替换前一句</option>
+        <option value="NTP-PTN">目标不动，交换两侧</option>
+      </select></label>
+      <label>测量 <select id="round"><option value="1">第一轮</option><option value="2">换序复测</option></select></label>
+      <button type="button" id="next">下一处翻转 →</button>
+    </div>
+  </section>
+  <section aria-label="两次实际请求" aria-live="polite">
+    <div class="results" id="panes"></div>
+    <div class="takeaway"><strong id="verdict"></strong><span id="single"></span></div>
+    <p id="counts"></p>
+  </section>
+  <details class="sheet">
+    <summary>核对目标在七种提示下的原答和用量</summary>
+    <p>字母只用于解释位置。T 为目标，P 为主线故障，N 为个人分支故障。0 代表没有选中任何一行。两轮分别向模型发出请求。</p>
+    <div id="every"></div>
+  </details>
+  <div class="notes">
+    <h2>这项检查说明什么？</h2>
+    <p>同一句目标的判断有时依赖相邻消息与出现位置。对选中的行再单独问一次，可以挡住一些误选。第一遍就没被选中的目标没有这次复核机会。</p>
+    <p id="scope"></p>
+    <p>每次提示都单独请求本机模型，浏览器读取已归档的结果。实验只用两条固定邻居和已经通过初筛的文字，不能据此推断某个位置总是更好。未触发通知，未合并到实时回放的节省率。</p>
+    <a href="bench.html?study=confirm&amp;case=bookshelf&amp;branch=A&amp;against=recue#sample">查看书架同步在真实队列中的结果 →</a>
+  </div>
+</main>
+<footer><div class="wrap"><p>ReCue · 课题 5.1 预研</p>
+  <a href="https://github.com/yzhai4/recue/blob/main/notes/context.md">实验协议 ↗</a></div></footer>
+</body>
+</html>
