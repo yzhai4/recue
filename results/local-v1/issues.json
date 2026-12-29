@@ -1,0 +1,3380 @@
+[
+  {
+    "job": "B825",
+    "method": "recue",
+    "profile": "rush",
+    "refs": [
+      "e056"
+    ],
+    "rep": 1,
+    "scenario": "notify-B",
+    "slots": 1,
+    "t": 3790.08075,
+    "type": "false"
+  },
+  {
+    "job": "B586",
+    "method": "recue",
+    "profile": "rush",
+    "refs": [
+      "e010"
+    ],
+    "rep": 1,
+    "scenario": "notify-B",
+    "slots": 1,
+    "type": "miss"
+  },
+  {
+    "job": "B761",
+    "method": "recue",
+    "profile": "burst",
+    "refs": [
+      "e015"
+    ],
+    "rep": 1,
+    "scenario": "storage-C",
+    "slots": 1,
+    "t": 982.505709,
+    "type": "false"
+  },
+  {
+    "job": "B145",
+    "method": "recue",
+    "profile": "burst",
+    "refs": [
+      "e038"
+    ],
+    "rep": 1,
+    "scenario": "mirror-B",
+    "slots": 1,
+    "t": 2144.111417,
+    "type": "false"
+  },
+  {
+    "job": "B532",
+    "method": "recue",
+    "profile": "burst",
+    "refs": [
+      "e054"
+    ],
+    "rep": 1,
+    "scenario": "mirror-B",
+    "slots": 1,
+    "t": 2676.750167,
+    "type": "false"
+  },
+  {
+    "job": "B507",
+    "method": "recue",
+    "profile": "burst",
+    "refs": [
+      "e059"
+    ],
+    "rep": 1,
+    "scenario": "mirror-B",
+    "slots": 1,
+    "t": 2779.3065,
+    "type": "false"
+  },
+  {
+    "job": "B263",
+    "method": "recue",
+    "profile": "burst",
+    "refs": [
+      "e010"
+    ],
+    "rep": 1,
+    "scenario": "mirror-B",
+    "slots": 1,
+    "type": "miss"
+  },
+  {
+    "job": "B998",
+    "method": "recue",
+    "profile": "repeat",
+    "refs": [
+      "e010"
+    ],
+    "rep": 1,
+    "scenario": "handover-B",
+    "slots": 1,
+    "type": "miss"
+  },
+  {
+    "job": "B998",
+    "method": "direct",
+    "profile": "repeat",
+    "refs": [
+      "e010"
+    ],
+    "rep": 1,
+    "scenario": "handover-B",
+    "slots": 1,
+    "type": "miss"
+  },
+  {
+    "job": "B998",
+    "method": "dedup",
+    "profile": "repeat",
+    "refs": [
+      "e010"
+    ],
+    "rep": 1,
+    "scenario": "handover-B",
+    "slots": 1,
+    "type": "miss"
+  },
+  {
+    "job": "B998",
+    "method": "filtered",
+    "profile": "repeat",
+    "refs": [
+      "e010"
+    ],
+    "rep": 1,
+    "scenario": "handover-B",
+    "slots": 1,
+    "type": "miss"
+  },
+  {
+    "job": "B761",
+    "method": "recue",
+    "profile": "burst",
+    "refs": [
+      "e015"
+    ],
+    "rep": 1,
+    "scenario": "storage-A",
+    "slots": 1,
+    "t": 980.341666,
+    "type": "false"
+  },
+  {
+    "job": "B380",
+    "method": "direct",
+    "profile": "quiet",
+    "refs": [
+      "e006"
+    ],
+    "rep": 1,
+    "scenario": "wheel-A",
+    "slots": 1,
+    "type": "miss"
+  },
+  {
+    "job": "B958",
+    "method": "direct",
+    "profile": "quiet",
+    "refs": [
+      "e010"
+    ],
+    "rep": 1,
+    "scenario": "wheel-A",
+    "slots": 1,
+    "type": "miss"
+  },
+  {
+    "job": "B380",
+    "method": "dedup",
+    "profile": "quiet",
+    "refs": [
+      "e006"
+    ],
+    "rep": 1,
+    "scenario": "wheel-A",
+    "slots": 1,
+    "type": "miss"
+  },
+  {
+    "job": "B958",
+    "method": "dedup",
+    "profile": "quiet",
+    "refs": [
+      "e010"
+    ],
+    "rep": 1,
+    "scenario": "wheel-A",
+    "slots": 1,
+    "type": "miss"
+  },
+  {
+    "job": "B380",
+    "method": "filtered",
+    "profile": "quiet",
+    "refs": [
+      "e006"
+    ],
+    "rep": 1,
+    "scenario": "wheel-A",
+    "slots": 1,
+    "type": "miss"
+  },
+  {
+    "job": "B958",
+    "method": "filtered",
+    "profile": "quiet",
+    "refs": [
+      "e010"
+    ],
+    "rep": 1,
+    "scenario": "wheel-A",
+    "slots": 1,
+    "type": "miss"
+  },
+  {
+    "job": "B380",
+    "method": "recue",
+    "profile": "quiet",
+    "refs": [
+      "e006"
+    ],
+    "rep": 1,
+    "scenario": "wheel-A",
+    "slots": 1,
+    "type": "miss"
+  },
+  {
+    "job": "B958",
+    "method": "recue",
+    "profile": "quiet",
+    "refs": [
+      "e010"
+    ],
+    "rep": 1,
+    "scenario": "wheel-A",
+    "slots": 1,
+    "type": "miss"
+  },
+  {
+    "job": "B380",
+    "method": "filtered",
+    "profile": "quiet",
+    "refs": [
+      "e006"
+    ],
+    "rep": 1,
+    "scenario": "wheel-C",
+    "slots": 1,
+    "type": "miss"
+  },
+  {
+    "job": "B958",
+    "method": "filtered",
+    "profile": "quiet",
+    "refs": [
+      "e010"
+    ],
+    "rep": 1,
+    "scenario": "wheel-C",
+    "slots": 1,
+    "type": "miss"
+  },
+  {
+    "job": "B380",
+    "method": "recue",
+    "profile": "quiet",
+    "refs": [
+      "e006"
+    ],
+    "rep": 1,
+    "scenario": "wheel-C",
+    "slots": 1,
+    "type": "miss"
+  },
+  {
+    "job": "B958",
+    "method": "recue",
+    "profile": "quiet",
+    "refs": [
+      "e010"
+    ],
+    "rep": 1,
+    "scenario": "wheel-C",
+    "slots": 1,
+    "type": "miss"
+  },
+  {
+    "job": "B380",
+    "method": "direct",
+    "profile": "quiet",
+    "refs": [
+      "e006"
+    ],
+    "rep": 1,
+    "scenario": "wheel-C",
+    "slots": 1,
+    "type": "miss"
+  },
+  {
+    "job": "B958",
+    "method": "direct",
+    "profile": "quiet",
+    "refs": [
+      "e010"
+    ],
+    "rep": 1,
+    "scenario": "wheel-C",
+    "slots": 1,
+    "type": "miss"
+  },
+  {
+    "job": "B380",
+    "method": "dedup",
+    "profile": "quiet",
+    "refs": [
+      "e006"
+    ],
+    "rep": 1,
+    "scenario": "wheel-C",
+    "slots": 1,
+    "type": "miss"
+  },
+  {
+    "job": "B958",
+    "method": "dedup",
+    "profile": "quiet",
+    "refs": [
+      "e010"
+    ],
+    "rep": 1,
+    "scenario": "wheel-C",
+    "slots": 1,
+    "type": "miss"
+  },
+  {
+    "job": "B380",
+    "method": "dedup",
+    "profile": "quiet",
+    "refs": [
+      "e006"
+    ],
+    "rep": 1,
+    "scenario": "wheel-B",
+    "slots": 1,
+    "type": "miss"
+  },
+  {
+    "job": "B958",
+    "method": "dedup",
+    "profile": "quiet",
+    "refs": [
+      "e010"
+    ],
+    "rep": 1,
+    "scenario": "wheel-B",
+    "slots": 1,
+    "type": "miss"
+  },
+  {
+    "job": "B380",
+    "method": "filtered",
+    "profile": "quiet",
+    "refs": [
+      "e006"
+    ],
+    "rep": 1,
+    "scenario": "wheel-B",
+    "slots": 1,
+    "type": "miss"
+  },
+  {
+    "job": "B958",
+    "method": "filtered",
+    "profile": "quiet",
+    "refs": [
+      "e010"
+    ],
+    "rep": 1,
+    "scenario": "wheel-B",
+    "slots": 1,
+    "type": "miss"
+  },
+  {
+    "job": "B380",
+    "method": "recue",
+    "profile": "quiet",
+    "refs": [
+      "e006"
+    ],
+    "rep": 1,
+    "scenario": "wheel-B",
+    "slots": 1,
+    "type": "miss"
+  },
+  {
+    "job": "B958",
+    "method": "recue",
+    "profile": "quiet",
+    "refs": [
+      "e010"
+    ],
+    "rep": 1,
+    "scenario": "wheel-B",
+    "slots": 1,
+    "type": "miss"
+  },
+  {
+    "job": "B380",
+    "method": "direct",
+    "profile": "quiet",
+    "refs": [
+      "e006"
+    ],
+    "rep": 1,
+    "scenario": "wheel-B",
+    "slots": 1,
+    "type": "miss"
+  },
+  {
+    "job": "B958",
+    "method": "direct",
+    "profile": "quiet",
+    "refs": [
+      "e010"
+    ],
+    "rep": 1,
+    "scenario": "wheel-B",
+    "slots": 1,
+    "type": "miss"
+  },
+  {
+    "job": "B998",
+    "method": "filtered",
+    "profile": "repeat",
+    "refs": [
+      "e010"
+    ],
+    "rep": 1,
+    "scenario": "handover-A",
+    "slots": 1,
+    "type": "miss"
+  },
+  {
+    "job": "B998",
+    "method": "recue",
+    "profile": "repeat",
+    "refs": [
+      "e010"
+    ],
+    "rep": 1,
+    "scenario": "handover-A",
+    "slots": 1,
+    "type": "miss"
+  },
+  {
+    "job": "B998",
+    "method": "direct",
+    "profile": "repeat",
+    "refs": [
+      "e010"
+    ],
+    "rep": 1,
+    "scenario": "handover-A",
+    "slots": 1,
+    "type": "miss"
+  },
+  {
+    "job": "B998",
+    "method": "dedup",
+    "profile": "repeat",
+    "refs": [
+      "e010"
+    ],
+    "rep": 1,
+    "scenario": "handover-A",
+    "slots": 1,
+    "type": "miss"
+  },
+  {
+    "job": "B883",
+    "method": "filtered",
+    "profile": "rush",
+    "refs": [
+      "e010"
+    ],
+    "rep": 1,
+    "scenario": "archive-B",
+    "slots": 1,
+    "type": "miss"
+  },
+  {
+    "job": "B523",
+    "method": "recue",
+    "profile": "rush",
+    "refs": [
+      "e059"
+    ],
+    "rep": 1,
+    "scenario": "archive-B",
+    "slots": 1,
+    "t": 3385.228709,
+    "type": "false"
+  },
+  {
+    "job": "B934",
+    "method": "recue",
+    "profile": "rush",
+    "refs": [
+      "e060"
+    ],
+    "rep": 1,
+    "scenario": "archive-B",
+    "slots": 1,
+    "t": 3463.308834,
+    "type": "false"
+  },
+  {
+    "job": "B883",
+    "method": "recue",
+    "profile": "rush",
+    "refs": [
+      "e010"
+    ],
+    "rep": 1,
+    "scenario": "archive-B",
+    "slots": 1,
+    "type": "miss"
+  },
+  {
+    "job": "B883",
+    "method": "direct",
+    "profile": "rush",
+    "refs": [
+      "e010"
+    ],
+    "rep": 1,
+    "scenario": "archive-B",
+    "slots": 1,
+    "type": "miss"
+  },
+  {
+    "job": "B883",
+    "method": "dedup",
+    "profile": "rush",
+    "refs": [
+      "e010"
+    ],
+    "rep": 1,
+    "scenario": "archive-B",
+    "slots": 1,
+    "type": "miss"
+  },
+  {
+    "job": "B145",
+    "method": "recue",
+    "profile": "burst",
+    "refs": [
+      "e038"
+    ],
+    "rep": 1,
+    "scenario": "mirror-C",
+    "slots": 1,
+    "t": 2153.716375,
+    "type": "false"
+  },
+  {
+    "job": "B532",
+    "method": "recue",
+    "profile": "burst",
+    "refs": [
+      "e054"
+    ],
+    "rep": 1,
+    "scenario": "mirror-C",
+    "slots": 1,
+    "t": 2716.67,
+    "type": "false"
+  },
+  {
+    "job": "B507",
+    "method": "recue",
+    "profile": "burst",
+    "refs": [
+      "e059"
+    ],
+    "rep": 1,
+    "scenario": "mirror-C",
+    "slots": 1,
+    "t": 2822.167875,
+    "type": "false"
+  },
+  {
+    "job": "B263",
+    "method": "recue",
+    "profile": "burst",
+    "refs": [
+      "e010"
+    ],
+    "rep": 1,
+    "scenario": "mirror-C",
+    "slots": 1,
+    "type": "miss"
+  },
+  {
+    "job": "B998",
+    "method": "direct",
+    "profile": "repeat",
+    "refs": [
+      "e010"
+    ],
+    "rep": 1,
+    "scenario": "handover-C",
+    "slots": 1,
+    "type": "miss"
+  },
+  {
+    "job": "B998",
+    "method": "dedup",
+    "profile": "repeat",
+    "refs": [
+      "e010"
+    ],
+    "rep": 1,
+    "scenario": "handover-C",
+    "slots": 1,
+    "type": "miss"
+  },
+  {
+    "job": "B998",
+    "method": "filtered",
+    "profile": "repeat",
+    "refs": [
+      "e010"
+    ],
+    "rep": 1,
+    "scenario": "handover-C",
+    "slots": 1,
+    "type": "miss"
+  },
+  {
+    "job": "B998",
+    "method": "recue",
+    "profile": "repeat",
+    "refs": [
+      "e010"
+    ],
+    "rep": 1,
+    "scenario": "handover-C",
+    "slots": 1,
+    "type": "miss"
+  },
+  {
+    "job": "B145",
+    "method": "recue",
+    "profile": "burst",
+    "refs": [
+      "e038"
+    ],
+    "rep": 1,
+    "scenario": "mirror-A",
+    "slots": 1,
+    "t": 2131.5205,
+    "type": "false"
+  },
+  {
+    "job": "B532",
+    "method": "recue",
+    "profile": "burst",
+    "refs": [
+      "e054"
+    ],
+    "rep": 1,
+    "scenario": "mirror-A",
+    "slots": 1,
+    "t": 2659.958708,
+    "type": "false"
+  },
+  {
+    "job": "B507",
+    "method": "recue",
+    "profile": "burst",
+    "refs": [
+      "e059"
+    ],
+    "rep": 1,
+    "scenario": "mirror-A",
+    "slots": 1,
+    "t": 2758.900333,
+    "type": "false"
+  },
+  {
+    "job": "B263",
+    "method": "recue",
+    "profile": "burst",
+    "refs": [
+      "e010"
+    ],
+    "rep": 1,
+    "scenario": "mirror-A",
+    "slots": 1,
+    "type": "miss"
+  },
+  {
+    "job": "B523",
+    "method": "recue",
+    "profile": "rush",
+    "refs": [
+      "e059"
+    ],
+    "rep": 1,
+    "scenario": "archive-C",
+    "slots": 1,
+    "t": 3458.896167,
+    "type": "false"
+  },
+  {
+    "job": "B934",
+    "method": "recue",
+    "profile": "rush",
+    "refs": [
+      "e060"
+    ],
+    "rep": 1,
+    "scenario": "archive-C",
+    "slots": 1,
+    "t": 3541.422375,
+    "type": "false"
+  },
+  {
+    "job": "B883",
+    "method": "recue",
+    "profile": "rush",
+    "refs": [
+      "e010"
+    ],
+    "rep": 1,
+    "scenario": "archive-C",
+    "slots": 1,
+    "type": "miss"
+  },
+  {
+    "job": "B883",
+    "method": "direct",
+    "profile": "rush",
+    "refs": [
+      "e010"
+    ],
+    "rep": 1,
+    "scenario": "archive-C",
+    "slots": 1,
+    "type": "miss"
+  },
+  {
+    "job": "B883",
+    "method": "dedup",
+    "profile": "rush",
+    "refs": [
+      "e010"
+    ],
+    "rep": 1,
+    "scenario": "archive-C",
+    "slots": 1,
+    "type": "miss"
+  },
+  {
+    "job": "B883",
+    "method": "filtered",
+    "profile": "rush",
+    "refs": [
+      "e010"
+    ],
+    "rep": 1,
+    "scenario": "archive-C",
+    "slots": 1,
+    "type": "miss"
+  },
+  {
+    "job": "B761",
+    "method": "recue",
+    "profile": "burst",
+    "refs": [
+      "e015"
+    ],
+    "rep": 1,
+    "scenario": "storage-B",
+    "slots": 1,
+    "t": 987.505709,
+    "type": "false"
+  },
+  {
+    "job": "B883",
+    "method": "dedup",
+    "profile": "rush",
+    "refs": [
+      "e010"
+    ],
+    "rep": 1,
+    "scenario": "archive-A",
+    "slots": 1,
+    "type": "miss"
+  },
+  {
+    "job": "B883",
+    "method": "filtered",
+    "profile": "rush",
+    "refs": [
+      "e010"
+    ],
+    "rep": 1,
+    "scenario": "archive-A",
+    "slots": 1,
+    "type": "miss"
+  },
+  {
+    "job": "B523",
+    "method": "recue",
+    "profile": "rush",
+    "refs": [
+      "e059"
+    ],
+    "rep": 1,
+    "scenario": "archive-A",
+    "slots": 1,
+    "t": 3393.552375,
+    "type": "false"
+  },
+  {
+    "job": "B934",
+    "method": "recue",
+    "profile": "rush",
+    "refs": [
+      "e060"
+    ],
+    "rep": 1,
+    "scenario": "archive-A",
+    "slots": 1,
+    "t": 3471.04475,
+    "type": "false"
+  },
+  {
+    "job": "B883",
+    "method": "recue",
+    "profile": "rush",
+    "refs": [
+      "e010"
+    ],
+    "rep": 1,
+    "scenario": "archive-A",
+    "slots": 1,
+    "type": "miss"
+  },
+  {
+    "job": "B883",
+    "method": "direct",
+    "profile": "rush",
+    "refs": [
+      "e010"
+    ],
+    "rep": 1,
+    "scenario": "archive-A",
+    "slots": 1,
+    "type": "miss"
+  },
+  {
+    "job": "B825",
+    "method": "recue",
+    "profile": "rush",
+    "refs": [
+      "e056"
+    ],
+    "rep": 1,
+    "scenario": "notify-C",
+    "slots": 1,
+    "t": 3743.8095,
+    "type": "false"
+  },
+  {
+    "job": "B586",
+    "method": "recue",
+    "profile": "rush",
+    "refs": [
+      "e010"
+    ],
+    "rep": 1,
+    "scenario": "notify-C",
+    "slots": 1,
+    "type": "miss"
+  },
+  {
+    "job": "B825",
+    "method": "recue",
+    "profile": "rush",
+    "refs": [
+      "e056"
+    ],
+    "rep": 1,
+    "scenario": "notify-A",
+    "slots": 1,
+    "t": 3820.160375,
+    "type": "false"
+  },
+  {
+    "job": "B586",
+    "method": "recue",
+    "profile": "rush",
+    "refs": [
+      "e010"
+    ],
+    "rep": 1,
+    "scenario": "notify-A",
+    "slots": 1,
+    "type": "miss"
+  },
+  {
+    "job": "B825",
+    "method": "recue",
+    "profile": "rush",
+    "refs": [
+      "e056"
+    ],
+    "rep": 1,
+    "scenario": "notify-B",
+    "slots": 2,
+    "t": 3416.922959,
+    "type": "false"
+  },
+  {
+    "job": "B586",
+    "method": "recue",
+    "profile": "rush",
+    "refs": [
+      "e010"
+    ],
+    "rep": 1,
+    "scenario": "notify-B",
+    "slots": 2,
+    "type": "miss"
+  },
+  {
+    "job": "B761",
+    "method": "recue",
+    "profile": "burst",
+    "refs": [
+      "e015"
+    ],
+    "rep": 1,
+    "scenario": "storage-C",
+    "slots": 2,
+    "t": 1060.887541,
+    "type": "false"
+  },
+  {
+    "job": "B998",
+    "method": "direct",
+    "profile": "repeat",
+    "refs": [
+      "e010"
+    ],
+    "rep": 1,
+    "scenario": "handover-B",
+    "slots": 2,
+    "type": "miss"
+  },
+  {
+    "job": "B998",
+    "method": "dedup",
+    "profile": "repeat",
+    "refs": [
+      "e010"
+    ],
+    "rep": 1,
+    "scenario": "handover-B",
+    "slots": 2,
+    "type": "miss"
+  },
+  {
+    "job": "B998",
+    "method": "filtered",
+    "profile": "repeat",
+    "refs": [
+      "e010"
+    ],
+    "rep": 1,
+    "scenario": "handover-B",
+    "slots": 2,
+    "type": "miss"
+  },
+  {
+    "job": "B998",
+    "method": "recue",
+    "profile": "repeat",
+    "refs": [
+      "e010"
+    ],
+    "rep": 1,
+    "scenario": "handover-B",
+    "slots": 2,
+    "type": "miss"
+  },
+  {
+    "job": "B761",
+    "method": "recue",
+    "profile": "burst",
+    "refs": [
+      "e015"
+    ],
+    "rep": 1,
+    "scenario": "storage-A",
+    "slots": 2,
+    "t": 1116.375541,
+    "type": "false"
+  },
+  {
+    "job": "B380",
+    "method": "dedup",
+    "profile": "quiet",
+    "refs": [
+      "e006"
+    ],
+    "rep": 1,
+    "scenario": "wheel-A",
+    "slots": 2,
+    "type": "miss"
+  },
+  {
+    "job": "B958",
+    "method": "dedup",
+    "profile": "quiet",
+    "refs": [
+      "e010"
+    ],
+    "rep": 1,
+    "scenario": "wheel-A",
+    "slots": 2,
+    "type": "miss"
+  },
+  {
+    "job": "B380",
+    "method": "filtered",
+    "profile": "quiet",
+    "refs": [
+      "e006"
+    ],
+    "rep": 1,
+    "scenario": "wheel-A",
+    "slots": 2,
+    "type": "miss"
+  },
+  {
+    "job": "B958",
+    "method": "filtered",
+    "profile": "quiet",
+    "refs": [
+      "e010"
+    ],
+    "rep": 1,
+    "scenario": "wheel-A",
+    "slots": 2,
+    "type": "miss"
+  },
+  {
+    "job": "B380",
+    "method": "recue",
+    "profile": "quiet",
+    "refs": [
+      "e006"
+    ],
+    "rep": 1,
+    "scenario": "wheel-A",
+    "slots": 2,
+    "type": "miss"
+  },
+  {
+    "job": "B958",
+    "method": "recue",
+    "profile": "quiet",
+    "refs": [
+      "e010"
+    ],
+    "rep": 1,
+    "scenario": "wheel-A",
+    "slots": 2,
+    "type": "miss"
+  },
+  {
+    "job": "B380",
+    "method": "direct",
+    "profile": "quiet",
+    "refs": [
+      "e006"
+    ],
+    "rep": 1,
+    "scenario": "wheel-A",
+    "slots": 2,
+    "type": "miss"
+  },
+  {
+    "job": "B958",
+    "method": "direct",
+    "profile": "quiet",
+    "refs": [
+      "e010"
+    ],
+    "rep": 1,
+    "scenario": "wheel-A",
+    "slots": 2,
+    "type": "miss"
+  },
+  {
+    "job": "B380",
+    "method": "recue",
+    "profile": "quiet",
+    "refs": [
+      "e006"
+    ],
+    "rep": 1,
+    "scenario": "wheel-C",
+    "slots": 2,
+    "type": "miss"
+  },
+  {
+    "job": "B958",
+    "method": "recue",
+    "profile": "quiet",
+    "refs": [
+      "e010"
+    ],
+    "rep": 1,
+    "scenario": "wheel-C",
+    "slots": 2,
+    "type": "miss"
+  },
+  {
+    "job": "B380",
+    "method": "direct",
+    "profile": "quiet",
+    "refs": [
+      "e006"
+    ],
+    "rep": 1,
+    "scenario": "wheel-C",
+    "slots": 2,
+    "type": "miss"
+  },
+  {
+    "job": "B958",
+    "method": "direct",
+    "profile": "quiet",
+    "refs": [
+      "e010"
+    ],
+    "rep": 1,
+    "scenario": "wheel-C",
+    "slots": 2,
+    "type": "miss"
+  },
+  {
+    "job": "B380",
+    "method": "dedup",
+    "profile": "quiet",
+    "refs": [
+      "e006"
+    ],
+    "rep": 1,
+    "scenario": "wheel-C",
+    "slots": 2,
+    "type": "miss"
+  },
+  {
+    "job": "B958",
+    "method": "dedup",
+    "profile": "quiet",
+    "refs": [
+      "e010"
+    ],
+    "rep": 1,
+    "scenario": "wheel-C",
+    "slots": 2,
+    "type": "miss"
+  },
+  {
+    "job": "B380",
+    "method": "filtered",
+    "profile": "quiet",
+    "refs": [
+      "e006"
+    ],
+    "rep": 1,
+    "scenario": "wheel-C",
+    "slots": 2,
+    "type": "miss"
+  },
+  {
+    "job": "B958",
+    "method": "filtered",
+    "profile": "quiet",
+    "refs": [
+      "e010"
+    ],
+    "rep": 1,
+    "scenario": "wheel-C",
+    "slots": 2,
+    "type": "miss"
+  },
+  {
+    "job": "B380",
+    "method": "filtered",
+    "profile": "quiet",
+    "refs": [
+      "e006"
+    ],
+    "rep": 1,
+    "scenario": "wheel-B",
+    "slots": 2,
+    "type": "miss"
+  },
+  {
+    "job": "B958",
+    "method": "filtered",
+    "profile": "quiet",
+    "refs": [
+      "e010"
+    ],
+    "rep": 1,
+    "scenario": "wheel-B",
+    "slots": 2,
+    "type": "miss"
+  },
+  {
+    "job": "B380",
+    "method": "recue",
+    "profile": "quiet",
+    "refs": [
+      "e006"
+    ],
+    "rep": 1,
+    "scenario": "wheel-B",
+    "slots": 2,
+    "type": "miss"
+  },
+  {
+    "job": "B958",
+    "method": "recue",
+    "profile": "quiet",
+    "refs": [
+      "e010"
+    ],
+    "rep": 1,
+    "scenario": "wheel-B",
+    "slots": 2,
+    "type": "miss"
+  },
+  {
+    "job": "B380",
+    "method": "direct",
+    "profile": "quiet",
+    "refs": [
+      "e006"
+    ],
+    "rep": 1,
+    "scenario": "wheel-B",
+    "slots": 2,
+    "type": "miss"
+  },
+  {
+    "job": "B958",
+    "method": "direct",
+    "profile": "quiet",
+    "refs": [
+      "e010"
+    ],
+    "rep": 1,
+    "scenario": "wheel-B",
+    "slots": 2,
+    "type": "miss"
+  },
+  {
+    "job": "B380",
+    "method": "dedup",
+    "profile": "quiet",
+    "refs": [
+      "e006"
+    ],
+    "rep": 1,
+    "scenario": "wheel-B",
+    "slots": 2,
+    "type": "miss"
+  },
+  {
+    "job": "B958",
+    "method": "dedup",
+    "profile": "quiet",
+    "refs": [
+      "e010"
+    ],
+    "rep": 1,
+    "scenario": "wheel-B",
+    "slots": 2,
+    "type": "miss"
+  },
+  {
+    "job": "B998",
+    "method": "recue",
+    "profile": "repeat",
+    "refs": [
+      "e010"
+    ],
+    "rep": 1,
+    "scenario": "handover-A",
+    "slots": 2,
+    "type": "miss"
+  },
+  {
+    "job": "B998",
+    "method": "direct",
+    "profile": "repeat",
+    "refs": [
+      "e010"
+    ],
+    "rep": 1,
+    "scenario": "handover-A",
+    "slots": 2,
+    "type": "miss"
+  },
+  {
+    "job": "B998",
+    "method": "dedup",
+    "profile": "repeat",
+    "refs": [
+      "e010"
+    ],
+    "rep": 1,
+    "scenario": "handover-A",
+    "slots": 2,
+    "type": "miss"
+  },
+  {
+    "job": "B998",
+    "method": "filtered",
+    "profile": "repeat",
+    "refs": [
+      "e010"
+    ],
+    "rep": 1,
+    "scenario": "handover-A",
+    "slots": 2,
+    "type": "miss"
+  },
+  {
+    "job": "B934",
+    "method": "recue",
+    "profile": "rush",
+    "refs": [
+      "e060"
+    ],
+    "rep": 1,
+    "scenario": "archive-B",
+    "slots": 2,
+    "t": 3578.145209,
+    "type": "false"
+  },
+  {
+    "job": "B523",
+    "method": "recue",
+    "profile": "rush",
+    "refs": [
+      "e059"
+    ],
+    "rep": 1,
+    "scenario": "archive-B",
+    "slots": 2,
+    "t": 3578.163209,
+    "type": "false"
+  },
+  {
+    "job": "B883",
+    "method": "recue",
+    "profile": "rush",
+    "refs": [
+      "e010"
+    ],
+    "rep": 1,
+    "scenario": "archive-B",
+    "slots": 2,
+    "type": "miss"
+  },
+  {
+    "job": "B883",
+    "method": "direct",
+    "profile": "rush",
+    "refs": [
+      "e010"
+    ],
+    "rep": 1,
+    "scenario": "archive-B",
+    "slots": 2,
+    "type": "miss"
+  },
+  {
+    "job": "B883",
+    "method": "dedup",
+    "profile": "rush",
+    "refs": [
+      "e010"
+    ],
+    "rep": 1,
+    "scenario": "archive-B",
+    "slots": 2,
+    "type": "miss"
+  },
+  {
+    "job": "B883",
+    "method": "filtered",
+    "profile": "rush",
+    "refs": [
+      "e010"
+    ],
+    "rep": 1,
+    "scenario": "archive-B",
+    "slots": 2,
+    "type": "miss"
+  },
+  {
+    "job": "B998",
+    "method": "dedup",
+    "profile": "repeat",
+    "refs": [
+      "e010"
+    ],
+    "rep": 1,
+    "scenario": "handover-C",
+    "slots": 2,
+    "type": "miss"
+  },
+  {
+    "job": "B998",
+    "method": "filtered",
+    "profile": "repeat",
+    "refs": [
+      "e010"
+    ],
+    "rep": 1,
+    "scenario": "handover-C",
+    "slots": 2,
+    "type": "miss"
+  },
+  {
+    "job": "B998",
+    "method": "recue",
+    "profile": "repeat",
+    "refs": [
+      "e010"
+    ],
+    "rep": 1,
+    "scenario": "handover-C",
+    "slots": 2,
+    "type": "miss"
+  },
+  {
+    "job": "B998",
+    "method": "direct",
+    "profile": "repeat",
+    "refs": [
+      "e010"
+    ],
+    "rep": 1,
+    "scenario": "handover-C",
+    "slots": 2,
+    "type": "miss"
+  },
+  {
+    "job": "B883",
+    "method": "direct",
+    "profile": "rush",
+    "refs": [
+      "e010"
+    ],
+    "rep": 1,
+    "scenario": "archive-C",
+    "slots": 2,
+    "type": "miss"
+  },
+  {
+    "job": "B883",
+    "method": "dedup",
+    "profile": "rush",
+    "refs": [
+      "e010"
+    ],
+    "rep": 1,
+    "scenario": "archive-C",
+    "slots": 2,
+    "type": "miss"
+  },
+  {
+    "job": "B883",
+    "method": "filtered",
+    "profile": "rush",
+    "refs": [
+      "e010"
+    ],
+    "rep": 1,
+    "scenario": "archive-C",
+    "slots": 2,
+    "type": "miss"
+  },
+  {
+    "job": "B934",
+    "method": "recue",
+    "profile": "rush",
+    "refs": [
+      "e060"
+    ],
+    "rep": 1,
+    "scenario": "archive-C",
+    "slots": 2,
+    "t": 3563.896292,
+    "type": "false"
+  },
+  {
+    "job": "B523",
+    "method": "recue",
+    "profile": "rush",
+    "refs": [
+      "e059"
+    ],
+    "rep": 1,
+    "scenario": "archive-C",
+    "slots": 2,
+    "t": 3563.976333,
+    "type": "false"
+  },
+  {
+    "job": "B883",
+    "method": "recue",
+    "profile": "rush",
+    "refs": [
+      "e010"
+    ],
+    "rep": 1,
+    "scenario": "archive-C",
+    "slots": 2,
+    "type": "miss"
+  },
+  {
+    "job": "B761",
+    "method": "recue",
+    "profile": "burst",
+    "refs": [
+      "e015"
+    ],
+    "rep": 1,
+    "scenario": "storage-B",
+    "slots": 2,
+    "t": 1046.9755,
+    "type": "false"
+  },
+  {
+    "job": "B883",
+    "method": "filtered",
+    "profile": "rush",
+    "refs": [
+      "e010"
+    ],
+    "rep": 1,
+    "scenario": "archive-A",
+    "slots": 2,
+    "type": "miss"
+  },
+  {
+    "job": "B523",
+    "method": "recue",
+    "profile": "rush",
+    "refs": [
+      "e059"
+    ],
+    "rep": 1,
+    "scenario": "archive-A",
+    "slots": 2,
+    "t": 3577.274792,
+    "type": "false"
+  },
+  {
+    "job": "B934",
+    "method": "recue",
+    "profile": "rush",
+    "refs": [
+      "e060"
+    ],
+    "rep": 1,
+    "scenario": "archive-A",
+    "slots": 2,
+    "t": 3577.309625,
+    "type": "false"
+  },
+  {
+    "job": "B883",
+    "method": "recue",
+    "profile": "rush",
+    "refs": [
+      "e010"
+    ],
+    "rep": 1,
+    "scenario": "archive-A",
+    "slots": 2,
+    "type": "miss"
+  },
+  {
+    "job": "B883",
+    "method": "direct",
+    "profile": "rush",
+    "refs": [
+      "e010"
+    ],
+    "rep": 1,
+    "scenario": "archive-A",
+    "slots": 2,
+    "type": "miss"
+  },
+  {
+    "job": "B883",
+    "method": "dedup",
+    "profile": "rush",
+    "refs": [
+      "e010"
+    ],
+    "rep": 1,
+    "scenario": "archive-A",
+    "slots": 2,
+    "type": "miss"
+  },
+  {
+    "job": "B825",
+    "method": "recue",
+    "profile": "rush",
+    "refs": [
+      "e056"
+    ],
+    "rep": 1,
+    "scenario": "notify-C",
+    "slots": 2,
+    "t": 3176.963084,
+    "type": "false"
+  },
+  {
+    "job": "B586",
+    "method": "recue",
+    "profile": "rush",
+    "refs": [
+      "e010"
+    ],
+    "rep": 1,
+    "scenario": "notify-C",
+    "slots": 2,
+    "type": "miss"
+  },
+  {
+    "job": "B825",
+    "method": "recue",
+    "profile": "rush",
+    "refs": [
+      "e056"
+    ],
+    "rep": 1,
+    "scenario": "notify-A",
+    "slots": 2,
+    "t": 3538.804292,
+    "type": "false"
+  },
+  {
+    "job": "B586",
+    "method": "recue",
+    "profile": "rush",
+    "refs": [
+      "e010"
+    ],
+    "rep": 1,
+    "scenario": "notify-A",
+    "slots": 2,
+    "type": "miss"
+  },
+  {
+    "job": "B998",
+    "method": "recue",
+    "profile": "repeat",
+    "refs": [
+      "e010"
+    ],
+    "rep": 2,
+    "scenario": "handover-B",
+    "slots": 2,
+    "type": "miss"
+  },
+  {
+    "job": "B998",
+    "method": "filtered",
+    "profile": "repeat",
+    "refs": [
+      "e010"
+    ],
+    "rep": 2,
+    "scenario": "handover-B",
+    "slots": 2,
+    "type": "miss"
+  },
+  {
+    "job": "B998",
+    "method": "dedup",
+    "profile": "repeat",
+    "refs": [
+      "e010"
+    ],
+    "rep": 2,
+    "scenario": "handover-B",
+    "slots": 2,
+    "type": "miss"
+  },
+  {
+    "job": "B998",
+    "method": "direct",
+    "profile": "repeat",
+    "refs": [
+      "e010"
+    ],
+    "rep": 2,
+    "scenario": "handover-B",
+    "slots": 2,
+    "type": "miss"
+  },
+  {
+    "job": "B883",
+    "method": "filtered",
+    "profile": "rush",
+    "refs": [
+      "e010"
+    ],
+    "rep": 2,
+    "scenario": "archive-B",
+    "slots": 2,
+    "type": "miss"
+  },
+  {
+    "job": "B883",
+    "method": "dedup",
+    "profile": "rush",
+    "refs": [
+      "e010"
+    ],
+    "rep": 2,
+    "scenario": "archive-B",
+    "slots": 2,
+    "type": "miss"
+  },
+  {
+    "job": "B883",
+    "method": "direct",
+    "profile": "rush",
+    "refs": [
+      "e010"
+    ],
+    "rep": 2,
+    "scenario": "archive-B",
+    "slots": 2,
+    "type": "miss"
+  },
+  {
+    "job": "B934",
+    "method": "recue",
+    "profile": "rush",
+    "refs": [
+      "e060"
+    ],
+    "rep": 2,
+    "scenario": "archive-B",
+    "slots": 2,
+    "t": 3158.079209,
+    "type": "false"
+  },
+  {
+    "job": "B523",
+    "method": "recue",
+    "profile": "rush",
+    "refs": [
+      "e059"
+    ],
+    "rep": 2,
+    "scenario": "archive-B",
+    "slots": 2,
+    "t": 3178.643625,
+    "type": "false"
+  },
+  {
+    "job": "B883",
+    "method": "recue",
+    "profile": "rush",
+    "refs": [
+      "e010"
+    ],
+    "rep": 2,
+    "scenario": "archive-B",
+    "slots": 2,
+    "type": "miss"
+  },
+  {
+    "job": "B380",
+    "method": "dedup",
+    "profile": "quiet",
+    "refs": [
+      "e006"
+    ],
+    "rep": 2,
+    "scenario": "wheel-B",
+    "slots": 2,
+    "type": "miss"
+  },
+  {
+    "job": "B958",
+    "method": "dedup",
+    "profile": "quiet",
+    "refs": [
+      "e010"
+    ],
+    "rep": 2,
+    "scenario": "wheel-B",
+    "slots": 2,
+    "type": "miss"
+  },
+  {
+    "job": "B380",
+    "method": "direct",
+    "profile": "quiet",
+    "refs": [
+      "e006"
+    ],
+    "rep": 2,
+    "scenario": "wheel-B",
+    "slots": 2,
+    "type": "miss"
+  },
+  {
+    "job": "B958",
+    "method": "direct",
+    "profile": "quiet",
+    "refs": [
+      "e010"
+    ],
+    "rep": 2,
+    "scenario": "wheel-B",
+    "slots": 2,
+    "type": "miss"
+  },
+  {
+    "job": "B380",
+    "method": "recue",
+    "profile": "quiet",
+    "refs": [
+      "e006"
+    ],
+    "rep": 2,
+    "scenario": "wheel-B",
+    "slots": 2,
+    "type": "miss"
+  },
+  {
+    "job": "B958",
+    "method": "recue",
+    "profile": "quiet",
+    "refs": [
+      "e010"
+    ],
+    "rep": 2,
+    "scenario": "wheel-B",
+    "slots": 2,
+    "type": "miss"
+  },
+  {
+    "job": "B380",
+    "method": "filtered",
+    "profile": "quiet",
+    "refs": [
+      "e006"
+    ],
+    "rep": 2,
+    "scenario": "wheel-B",
+    "slots": 2,
+    "type": "miss"
+  },
+  {
+    "job": "B958",
+    "method": "filtered",
+    "profile": "quiet",
+    "refs": [
+      "e010"
+    ],
+    "rep": 2,
+    "scenario": "wheel-B",
+    "slots": 2,
+    "type": "miss"
+  },
+  {
+    "job": "B825",
+    "method": "recue",
+    "profile": "rush",
+    "refs": [
+      "e056"
+    ],
+    "rep": 2,
+    "scenario": "notify-C",
+    "slots": 2,
+    "t": 3677.28725,
+    "type": "false"
+  },
+  {
+    "job": "B586",
+    "method": "recue",
+    "profile": "rush",
+    "refs": [
+      "e010"
+    ],
+    "rep": 2,
+    "scenario": "notify-C",
+    "slots": 2,
+    "type": "miss"
+  },
+  {
+    "job": "B825",
+    "method": "recue",
+    "profile": "rush",
+    "refs": [
+      "e056"
+    ],
+    "rep": 2,
+    "scenario": "notify-B",
+    "slots": 2,
+    "t": 3604.615917,
+    "type": "false"
+  },
+  {
+    "job": "B586",
+    "method": "recue",
+    "profile": "rush",
+    "refs": [
+      "e010"
+    ],
+    "rep": 2,
+    "scenario": "notify-B",
+    "slots": 2,
+    "type": "miss"
+  },
+  {
+    "job": "B883",
+    "method": "dedup",
+    "profile": "rush",
+    "refs": [
+      "e010"
+    ],
+    "rep": 2,
+    "scenario": "archive-A",
+    "slots": 2,
+    "type": "miss"
+  },
+  {
+    "job": "B883",
+    "method": "direct",
+    "profile": "rush",
+    "refs": [
+      "e010"
+    ],
+    "rep": 2,
+    "scenario": "archive-A",
+    "slots": 2,
+    "type": "miss"
+  },
+  {
+    "job": "B934",
+    "method": "recue",
+    "profile": "rush",
+    "refs": [
+      "e060"
+    ],
+    "rep": 2,
+    "scenario": "archive-A",
+    "slots": 2,
+    "t": 3163.84525,
+    "type": "false"
+  },
+  {
+    "job": "B523",
+    "method": "recue",
+    "profile": "rush",
+    "refs": [
+      "e059"
+    ],
+    "rep": 2,
+    "scenario": "archive-A",
+    "slots": 2,
+    "t": 3185.929959,
+    "type": "false"
+  },
+  {
+    "job": "B883",
+    "method": "recue",
+    "profile": "rush",
+    "refs": [
+      "e010"
+    ],
+    "rep": 2,
+    "scenario": "archive-A",
+    "slots": 2,
+    "type": "miss"
+  },
+  {
+    "job": "B883",
+    "method": "filtered",
+    "profile": "rush",
+    "refs": [
+      "e010"
+    ],
+    "rep": 2,
+    "scenario": "archive-A",
+    "slots": 2,
+    "type": "miss"
+  },
+  {
+    "job": "B761",
+    "method": "recue",
+    "profile": "burst",
+    "refs": [
+      "e015"
+    ],
+    "rep": 2,
+    "scenario": "storage-C",
+    "slots": 2,
+    "t": 1053.915166,
+    "type": "false"
+  },
+  {
+    "job": "B380",
+    "method": "filtered",
+    "profile": "quiet",
+    "refs": [
+      "e006"
+    ],
+    "rep": 2,
+    "scenario": "wheel-C",
+    "slots": 2,
+    "type": "miss"
+  },
+  {
+    "job": "B958",
+    "method": "filtered",
+    "profile": "quiet",
+    "refs": [
+      "e010"
+    ],
+    "rep": 2,
+    "scenario": "wheel-C",
+    "slots": 2,
+    "type": "miss"
+  },
+  {
+    "job": "B380",
+    "method": "dedup",
+    "profile": "quiet",
+    "refs": [
+      "e006"
+    ],
+    "rep": 2,
+    "scenario": "wheel-C",
+    "slots": 2,
+    "type": "miss"
+  },
+  {
+    "job": "B958",
+    "method": "dedup",
+    "profile": "quiet",
+    "refs": [
+      "e010"
+    ],
+    "rep": 2,
+    "scenario": "wheel-C",
+    "slots": 2,
+    "type": "miss"
+  },
+  {
+    "job": "B380",
+    "method": "direct",
+    "profile": "quiet",
+    "refs": [
+      "e006"
+    ],
+    "rep": 2,
+    "scenario": "wheel-C",
+    "slots": 2,
+    "type": "miss"
+  },
+  {
+    "job": "B958",
+    "method": "direct",
+    "profile": "quiet",
+    "refs": [
+      "e010"
+    ],
+    "rep": 2,
+    "scenario": "wheel-C",
+    "slots": 2,
+    "type": "miss"
+  },
+  {
+    "job": "B380",
+    "method": "recue",
+    "profile": "quiet",
+    "refs": [
+      "e006"
+    ],
+    "rep": 2,
+    "scenario": "wheel-C",
+    "slots": 2,
+    "type": "miss"
+  },
+  {
+    "job": "B958",
+    "method": "recue",
+    "profile": "quiet",
+    "refs": [
+      "e010"
+    ],
+    "rep": 2,
+    "scenario": "wheel-C",
+    "slots": 2,
+    "type": "miss"
+  },
+  {
+    "job": "B761",
+    "method": "recue",
+    "profile": "burst",
+    "refs": [
+      "e015"
+    ],
+    "rep": 2,
+    "scenario": "storage-B",
+    "slots": 2,
+    "t": 1053.744666,
+    "type": "false"
+  },
+  {
+    "job": "B380",
+    "method": "direct",
+    "profile": "quiet",
+    "refs": [
+      "e006"
+    ],
+    "rep": 2,
+    "scenario": "wheel-A",
+    "slots": 2,
+    "type": "miss"
+  },
+  {
+    "job": "B958",
+    "method": "direct",
+    "profile": "quiet",
+    "refs": [
+      "e010"
+    ],
+    "rep": 2,
+    "scenario": "wheel-A",
+    "slots": 2,
+    "type": "miss"
+  },
+  {
+    "job": "B380",
+    "method": "recue",
+    "profile": "quiet",
+    "refs": [
+      "e006"
+    ],
+    "rep": 2,
+    "scenario": "wheel-A",
+    "slots": 2,
+    "type": "miss"
+  },
+  {
+    "job": "B958",
+    "method": "recue",
+    "profile": "quiet",
+    "refs": [
+      "e010"
+    ],
+    "rep": 2,
+    "scenario": "wheel-A",
+    "slots": 2,
+    "type": "miss"
+  },
+  {
+    "job": "B380",
+    "method": "filtered",
+    "profile": "quiet",
+    "refs": [
+      "e006"
+    ],
+    "rep": 2,
+    "scenario": "wheel-A",
+    "slots": 2,
+    "type": "miss"
+  },
+  {
+    "job": "B958",
+    "method": "filtered",
+    "profile": "quiet",
+    "refs": [
+      "e010"
+    ],
+    "rep": 2,
+    "scenario": "wheel-A",
+    "slots": 2,
+    "type": "miss"
+  },
+  {
+    "job": "B380",
+    "method": "dedup",
+    "profile": "quiet",
+    "refs": [
+      "e006"
+    ],
+    "rep": 2,
+    "scenario": "wheel-A",
+    "slots": 2,
+    "type": "miss"
+  },
+  {
+    "job": "B958",
+    "method": "dedup",
+    "profile": "quiet",
+    "refs": [
+      "e010"
+    ],
+    "rep": 2,
+    "scenario": "wheel-A",
+    "slots": 2,
+    "type": "miss"
+  },
+  {
+    "job": "B998",
+    "method": "filtered",
+    "profile": "repeat",
+    "refs": [
+      "e010"
+    ],
+    "rep": 2,
+    "scenario": "handover-A",
+    "slots": 2,
+    "type": "miss"
+  },
+  {
+    "job": "B998",
+    "method": "dedup",
+    "profile": "repeat",
+    "refs": [
+      "e010"
+    ],
+    "rep": 2,
+    "scenario": "handover-A",
+    "slots": 2,
+    "type": "miss"
+  },
+  {
+    "job": "B998",
+    "method": "direct",
+    "profile": "repeat",
+    "refs": [
+      "e010"
+    ],
+    "rep": 2,
+    "scenario": "handover-A",
+    "slots": 2,
+    "type": "miss"
+  },
+  {
+    "job": "B998",
+    "method": "recue",
+    "profile": "repeat",
+    "refs": [
+      "e010"
+    ],
+    "rep": 2,
+    "scenario": "handover-A",
+    "slots": 2,
+    "type": "miss"
+  },
+  {
+    "job": "B998",
+    "method": "direct",
+    "profile": "repeat",
+    "refs": [
+      "e010"
+    ],
+    "rep": 2,
+    "scenario": "handover-C",
+    "slots": 2,
+    "type": "miss"
+  },
+  {
+    "job": "B998",
+    "method": "recue",
+    "profile": "repeat",
+    "refs": [
+      "e010"
+    ],
+    "rep": 2,
+    "scenario": "handover-C",
+    "slots": 2,
+    "type": "miss"
+  },
+  {
+    "job": "B998",
+    "method": "filtered",
+    "profile": "repeat",
+    "refs": [
+      "e010"
+    ],
+    "rep": 2,
+    "scenario": "handover-C",
+    "slots": 2,
+    "type": "miss"
+  },
+  {
+    "job": "B998",
+    "method": "dedup",
+    "profile": "repeat",
+    "refs": [
+      "e010"
+    ],
+    "rep": 2,
+    "scenario": "handover-C",
+    "slots": 2,
+    "type": "miss"
+  },
+  {
+    "job": "B761",
+    "method": "recue",
+    "profile": "burst",
+    "refs": [
+      "e015"
+    ],
+    "rep": 2,
+    "scenario": "storage-A",
+    "slots": 2,
+    "t": 1054.746333,
+    "type": "false"
+  },
+  {
+    "job": "B825",
+    "method": "recue",
+    "profile": "rush",
+    "refs": [
+      "e056"
+    ],
+    "rep": 2,
+    "scenario": "notify-A",
+    "slots": 2,
+    "t": 3717.780375,
+    "type": "false"
+  },
+  {
+    "job": "B586",
+    "method": "recue",
+    "profile": "rush",
+    "refs": [
+      "e010"
+    ],
+    "rep": 2,
+    "scenario": "notify-A",
+    "slots": 2,
+    "type": "miss"
+  },
+  {
+    "job": "B934",
+    "method": "recue",
+    "profile": "rush",
+    "refs": [
+      "e060"
+    ],
+    "rep": 2,
+    "scenario": "archive-C",
+    "slots": 2,
+    "t": 3409.812292,
+    "type": "false"
+  },
+  {
+    "job": "B523",
+    "method": "recue",
+    "profile": "rush",
+    "refs": [
+      "e059"
+    ],
+    "rep": 2,
+    "scenario": "archive-C",
+    "slots": 2,
+    "t": 3409.905292,
+    "type": "false"
+  },
+  {
+    "job": "B883",
+    "method": "recue",
+    "profile": "rush",
+    "refs": [
+      "e010"
+    ],
+    "rep": 2,
+    "scenario": "archive-C",
+    "slots": 2,
+    "type": "miss"
+  },
+  {
+    "job": "B883",
+    "method": "filtered",
+    "profile": "rush",
+    "refs": [
+      "e010"
+    ],
+    "rep": 2,
+    "scenario": "archive-C",
+    "slots": 2,
+    "type": "miss"
+  },
+  {
+    "job": "B883",
+    "method": "dedup",
+    "profile": "rush",
+    "refs": [
+      "e010"
+    ],
+    "rep": 2,
+    "scenario": "archive-C",
+    "slots": 2,
+    "type": "miss"
+  },
+  {
+    "job": "B883",
+    "method": "direct",
+    "profile": "rush",
+    "refs": [
+      "e010"
+    ],
+    "rep": 2,
+    "scenario": "archive-C",
+    "slots": 2,
+    "type": "miss"
+  },
+  {
+    "job": "B998",
+    "method": "filtered",
+    "profile": "repeat",
+    "refs": [
+      "e010"
+    ],
+    "rep": 2,
+    "scenario": "handover-B",
+    "slots": 1,
+    "type": "miss"
+  },
+  {
+    "job": "B998",
+    "method": "dedup",
+    "profile": "repeat",
+    "refs": [
+      "e010"
+    ],
+    "rep": 2,
+    "scenario": "handover-B",
+    "slots": 1,
+    "type": "miss"
+  },
+  {
+    "job": "B998",
+    "method": "direct",
+    "profile": "repeat",
+    "refs": [
+      "e010"
+    ],
+    "rep": 2,
+    "scenario": "handover-B",
+    "slots": 1,
+    "type": "miss"
+  },
+  {
+    "job": "B998",
+    "method": "recue",
+    "profile": "repeat",
+    "refs": [
+      "e010"
+    ],
+    "rep": 2,
+    "scenario": "handover-B",
+    "slots": 1,
+    "type": "miss"
+  },
+  {
+    "job": "B883",
+    "method": "dedup",
+    "profile": "rush",
+    "refs": [
+      "e010"
+    ],
+    "rep": 2,
+    "scenario": "archive-B",
+    "slots": 1,
+    "type": "miss"
+  },
+  {
+    "job": "B883",
+    "method": "direct",
+    "profile": "rush",
+    "refs": [
+      "e010"
+    ],
+    "rep": 2,
+    "scenario": "archive-B",
+    "slots": 1,
+    "type": "miss"
+  },
+  {
+    "job": "B523",
+    "method": "recue",
+    "profile": "rush",
+    "refs": [
+      "e059"
+    ],
+    "rep": 2,
+    "scenario": "archive-B",
+    "slots": 1,
+    "t": 3558.726541,
+    "type": "false"
+  },
+  {
+    "job": "B934",
+    "method": "recue",
+    "profile": "rush",
+    "refs": [
+      "e060"
+    ],
+    "rep": 2,
+    "scenario": "archive-B",
+    "slots": 1,
+    "t": 3641.307458,
+    "type": "false"
+  },
+  {
+    "job": "B883",
+    "method": "recue",
+    "profile": "rush",
+    "refs": [
+      "e010"
+    ],
+    "rep": 2,
+    "scenario": "archive-B",
+    "slots": 1,
+    "type": "miss"
+  },
+  {
+    "job": "B883",
+    "method": "filtered",
+    "profile": "rush",
+    "refs": [
+      "e010"
+    ],
+    "rep": 2,
+    "scenario": "archive-B",
+    "slots": 1,
+    "type": "miss"
+  },
+  {
+    "job": "B380",
+    "method": "direct",
+    "profile": "quiet",
+    "refs": [
+      "e006"
+    ],
+    "rep": 2,
+    "scenario": "wheel-B",
+    "slots": 1,
+    "type": "miss"
+  },
+  {
+    "job": "B958",
+    "method": "direct",
+    "profile": "quiet",
+    "refs": [
+      "e010"
+    ],
+    "rep": 2,
+    "scenario": "wheel-B",
+    "slots": 1,
+    "type": "miss"
+  },
+  {
+    "job": "B380",
+    "method": "recue",
+    "profile": "quiet",
+    "refs": [
+      "e006"
+    ],
+    "rep": 2,
+    "scenario": "wheel-B",
+    "slots": 1,
+    "type": "miss"
+  },
+  {
+    "job": "B958",
+    "method": "recue",
+    "profile": "quiet",
+    "refs": [
+      "e010"
+    ],
+    "rep": 2,
+    "scenario": "wheel-B",
+    "slots": 1,
+    "type": "miss"
+  },
+  {
+    "job": "B380",
+    "method": "filtered",
+    "profile": "quiet",
+    "refs": [
+      "e006"
+    ],
+    "rep": 2,
+    "scenario": "wheel-B",
+    "slots": 1,
+    "type": "miss"
+  },
+  {
+    "job": "B958",
+    "method": "filtered",
+    "profile": "quiet",
+    "refs": [
+      "e010"
+    ],
+    "rep": 2,
+    "scenario": "wheel-B",
+    "slots": 1,
+    "type": "miss"
+  },
+  {
+    "job": "B380",
+    "method": "dedup",
+    "profile": "quiet",
+    "refs": [
+      "e006"
+    ],
+    "rep": 2,
+    "scenario": "wheel-B",
+    "slots": 1,
+    "type": "miss"
+  },
+  {
+    "job": "B958",
+    "method": "dedup",
+    "profile": "quiet",
+    "refs": [
+      "e010"
+    ],
+    "rep": 2,
+    "scenario": "wheel-B",
+    "slots": 1,
+    "type": "miss"
+  },
+  {
+    "job": "B825",
+    "method": "recue",
+    "profile": "rush",
+    "refs": [
+      "e056"
+    ],
+    "rep": 2,
+    "scenario": "notify-C",
+    "slots": 1,
+    "t": 3927.956584,
+    "type": "false"
+  },
+  {
+    "job": "B586",
+    "method": "recue",
+    "profile": "rush",
+    "refs": [
+      "e010"
+    ],
+    "rep": 2,
+    "scenario": "notify-C",
+    "slots": 1,
+    "type": "miss"
+  },
+  {
+    "job": "B825",
+    "method": "recue",
+    "profile": "rush",
+    "refs": [
+      "e056"
+    ],
+    "rep": 2,
+    "scenario": "notify-B",
+    "slots": 1,
+    "t": 3927.103791,
+    "type": "false"
+  },
+  {
+    "job": "B586",
+    "method": "recue",
+    "profile": "rush",
+    "refs": [
+      "e010"
+    ],
+    "rep": 2,
+    "scenario": "notify-B",
+    "slots": 1,
+    "type": "miss"
+  },
+  {
+    "job": "B883",
+    "method": "direct",
+    "profile": "rush",
+    "refs": [
+      "e010"
+    ],
+    "rep": 2,
+    "scenario": "archive-A",
+    "slots": 1,
+    "type": "miss"
+  },
+  {
+    "job": "B523",
+    "method": "recue",
+    "profile": "rush",
+    "refs": [
+      "e059"
+    ],
+    "rep": 2,
+    "scenario": "archive-A",
+    "slots": 1,
+    "t": 3564.074167,
+    "type": "false"
+  },
+  {
+    "job": "B934",
+    "method": "recue",
+    "profile": "rush",
+    "refs": [
+      "e060"
+    ],
+    "rep": 2,
+    "scenario": "archive-A",
+    "slots": 1,
+    "t": 3646.043875,
+    "type": "false"
+  },
+  {
+    "job": "B883",
+    "method": "recue",
+    "profile": "rush",
+    "refs": [
+      "e010"
+    ],
+    "rep": 2,
+    "scenario": "archive-A",
+    "slots": 1,
+    "type": "miss"
+  },
+  {
+    "job": "B883",
+    "method": "filtered",
+    "profile": "rush",
+    "refs": [
+      "e010"
+    ],
+    "rep": 2,
+    "scenario": "archive-A",
+    "slots": 1,
+    "type": "miss"
+  },
+  {
+    "job": "B883",
+    "method": "dedup",
+    "profile": "rush",
+    "refs": [
+      "e010"
+    ],
+    "rep": 2,
+    "scenario": "archive-A",
+    "slots": 1,
+    "type": "miss"
+  },
+  {
+    "job": "B761",
+    "method": "recue",
+    "profile": "burst",
+    "refs": [
+      "e015"
+    ],
+    "rep": 2,
+    "scenario": "storage-C",
+    "slots": 1,
+    "t": 980.6825,
+    "type": "false"
+  },
+  {
+    "job": "B145",
+    "method": "recue",
+    "profile": "burst",
+    "refs": [
+      "e038"
+    ],
+    "rep": 2,
+    "scenario": "mirror-A",
+    "slots": 1,
+    "t": 2201.194375,
+    "type": "false"
+  },
+  {
+    "job": "B532",
+    "method": "recue",
+    "profile": "burst",
+    "refs": [
+      "e054"
+    ],
+    "rep": 2,
+    "scenario": "mirror-A",
+    "slots": 1,
+    "t": 2772.011583,
+    "type": "false"
+  },
+  {
+    "job": "B507",
+    "method": "recue",
+    "profile": "burst",
+    "refs": [
+      "e059"
+    ],
+    "rep": 2,
+    "scenario": "mirror-A",
+    "slots": 1,
+    "t": 2876.777666,
+    "type": "false"
+  },
+  {
+    "job": "B263",
+    "method": "recue",
+    "profile": "burst",
+    "refs": [
+      "e010"
+    ],
+    "rep": 2,
+    "scenario": "mirror-A",
+    "slots": 1,
+    "type": "miss"
+  },
+  {
+    "job": "B380",
+    "method": "dedup",
+    "profile": "quiet",
+    "refs": [
+      "e006"
+    ],
+    "rep": 2,
+    "scenario": "wheel-C",
+    "slots": 1,
+    "type": "miss"
+  },
+  {
+    "job": "B958",
+    "method": "dedup",
+    "profile": "quiet",
+    "refs": [
+      "e010"
+    ],
+    "rep": 2,
+    "scenario": "wheel-C",
+    "slots": 1,
+    "type": "miss"
+  },
+  {
+    "job": "B380",
+    "method": "direct",
+    "profile": "quiet",
+    "refs": [
+      "e006"
+    ],
+    "rep": 2,
+    "scenario": "wheel-C",
+    "slots": 1,
+    "type": "miss"
+  },
+  {
+    "job": "B958",
+    "method": "direct",
+    "profile": "quiet",
+    "refs": [
+      "e010"
+    ],
+    "rep": 2,
+    "scenario": "wheel-C",
+    "slots": 1,
+    "type": "miss"
+  },
+  {
+    "job": "B380",
+    "method": "recue",
+    "profile": "quiet",
+    "refs": [
+      "e006"
+    ],
+    "rep": 2,
+    "scenario": "wheel-C",
+    "slots": 1,
+    "type": "miss"
+  },
+  {
+    "job": "B958",
+    "method": "recue",
+    "profile": "quiet",
+    "refs": [
+      "e010"
+    ],
+    "rep": 2,
+    "scenario": "wheel-C",
+    "slots": 1,
+    "type": "miss"
+  },
+  {
+    "job": "B380",
+    "method": "filtered",
+    "profile": "quiet",
+    "refs": [
+      "e006"
+    ],
+    "rep": 2,
+    "scenario": "wheel-C",
+    "slots": 1,
+    "type": "miss"
+  },
+  {
+    "job": "B958",
+    "method": "filtered",
+    "profile": "quiet",
+    "refs": [
+      "e010"
+    ],
+    "rep": 2,
+    "scenario": "wheel-C",
+    "slots": 1,
+    "type": "miss"
+  },
+  {
+    "job": "B761",
+    "method": "recue",
+    "profile": "burst",
+    "refs": [
+      "e015"
+    ],
+    "rep": 2,
+    "scenario": "storage-B",
+    "slots": 1,
+    "t": 989.831375,
+    "type": "false"
+  },
+  {
+    "job": "B380",
+    "method": "recue",
+    "profile": "quiet",
+    "refs": [
+      "e006"
+    ],
+    "rep": 2,
+    "scenario": "wheel-A",
+    "slots": 1,
+    "type": "miss"
+  },
+  {
+    "job": "B958",
+    "method": "recue",
+    "profile": "quiet",
+    "refs": [
+      "e010"
+    ],
+    "rep": 2,
+    "scenario": "wheel-A",
+    "slots": 1,
+    "type": "miss"
+  },
+  {
+    "job": "B380",
+    "method": "filtered",
+    "profile": "quiet",
+    "refs": [
+      "e006"
+    ],
+    "rep": 2,
+    "scenario": "wheel-A",
+    "slots": 1,
+    "type": "miss"
+  },
+  {
+    "job": "B958",
+    "method": "filtered",
+    "profile": "quiet",
+    "refs": [
+      "e010"
+    ],
+    "rep": 2,
+    "scenario": "wheel-A",
+    "slots": 1,
+    "type": "miss"
+  },
+  {
+    "job": "B380",
+    "method": "dedup",
+    "profile": "quiet",
+    "refs": [
+      "e006"
+    ],
+    "rep": 2,
+    "scenario": "wheel-A",
+    "slots": 1,
+    "type": "miss"
+  },
+  {
+    "job": "B958",
+    "method": "dedup",
+    "profile": "quiet",
+    "refs": [
+      "e010"
+    ],
+    "rep": 2,
+    "scenario": "wheel-A",
+    "slots": 1,
+    "type": "miss"
+  },
+  {
+    "job": "B380",
+    "method": "direct",
+    "profile": "quiet",
+    "refs": [
+      "e006"
+    ],
+    "rep": 2,
+    "scenario": "wheel-A",
+    "slots": 1,
+    "type": "miss"
+  },
+  {
+    "job": "B958",
+    "method": "direct",
+    "profile": "quiet",
+    "refs": [
+      "e010"
+    ],
+    "rep": 2,
+    "scenario": "wheel-A",
+    "slots": 1,
+    "type": "miss"
+  },
+  {
+    "job": "B998",
+    "method": "dedup",
+    "profile": "repeat",
+    "refs": [
+      "e010"
+    ],
+    "rep": 2,
+    "scenario": "handover-A",
+    "slots": 1,
+    "type": "miss"
+  },
+  {
+    "job": "B998",
+    "method": "direct",
+    "profile": "repeat",
+    "refs": [
+      "e010"
+    ],
+    "rep": 2,
+    "scenario": "handover-A",
+    "slots": 1,
+    "type": "miss"
+  },
+  {
+    "job": "B998",
+    "method": "recue",
+    "profile": "repeat",
+    "refs": [
+      "e010"
+    ],
+    "rep": 2,
+    "scenario": "handover-A",
+    "slots": 1,
+    "type": "miss"
+  },
+  {
+    "job": "B998",
+    "method": "filtered",
+    "profile": "repeat",
+    "refs": [
+      "e010"
+    ],
+    "rep": 2,
+    "scenario": "handover-A",
+    "slots": 1,
+    "type": "miss"
+  },
+  {
+    "job": "B998",
+    "method": "recue",
+    "profile": "repeat",
+    "refs": [
+      "e010"
+    ],
+    "rep": 2,
+    "scenario": "handover-C",
+    "slots": 1,
+    "type": "miss"
+  },
+  {
+    "job": "B998",
+    "method": "filtered",
+    "profile": "repeat",
+    "refs": [
+      "e010"
+    ],
+    "rep": 2,
+    "scenario": "handover-C",
+    "slots": 1,
+    "type": "miss"
+  },
+  {
+    "job": "B998",
+    "method": "dedup",
+    "profile": "repeat",
+    "refs": [
+      "e010"
+    ],
+    "rep": 2,
+    "scenario": "handover-C",
+    "slots": 1,
+    "type": "miss"
+  },
+  {
+    "job": "B998",
+    "method": "direct",
+    "profile": "repeat",
+    "refs": [
+      "e010"
+    ],
+    "rep": 2,
+    "scenario": "handover-C",
+    "slots": 1,
+    "type": "miss"
+  },
+  {
+    "job": "B761",
+    "method": "recue",
+    "profile": "burst",
+    "refs": [
+      "e015"
+    ],
+    "rep": 2,
+    "scenario": "storage-A",
+    "slots": 1,
+    "t": 986.261875,
+    "type": "false"
+  },
+  {
+    "job": "B825",
+    "method": "recue",
+    "profile": "rush",
+    "refs": [
+      "e056"
+    ],
+    "rep": 2,
+    "scenario": "notify-A",
+    "slots": 1,
+    "t": 3927.379041,
+    "type": "false"
+  },
+  {
+    "job": "B586",
+    "method": "recue",
+    "profile": "rush",
+    "refs": [
+      "e010"
+    ],
+    "rep": 2,
+    "scenario": "notify-A",
+    "slots": 1,
+    "type": "miss"
+  },
+  {
+    "job": "B883",
+    "method": "filtered",
+    "profile": "rush",
+    "refs": [
+      "e010"
+    ],
+    "rep": 2,
+    "scenario": "archive-C",
+    "slots": 1,
+    "type": "miss"
+  },
+  {
+    "job": "B883",
+    "method": "dedup",
+    "profile": "rush",
+    "refs": [
+      "e010"
+    ],
+    "rep": 2,
+    "scenario": "archive-C",
+    "slots": 1,
+    "type": "miss"
+  },
+  {
+    "job": "B883",
+    "method": "direct",
+    "profile": "rush",
+    "refs": [
+      "e010"
+    ],
+    "rep": 2,
+    "scenario": "archive-C",
+    "slots": 1,
+    "type": "miss"
+  },
+  {
+    "job": "B523",
+    "method": "recue",
+    "profile": "rush",
+    "refs": [
+      "e059"
+    ],
+    "rep": 2,
+    "scenario": "archive-C",
+    "slots": 1,
+    "t": 3555.357833,
+    "type": "false"
+  },
+  {
+    "job": "B934",
+    "method": "recue",
+    "profile": "rush",
+    "refs": [
+      "e060"
+    ],
+    "rep": 2,
+    "scenario": "archive-C",
+    "slots": 1,
+    "t": 3637.96375,
+    "type": "false"
+  },
+  {
+    "job": "B883",
+    "method": "recue",
+    "profile": "rush",
+    "refs": [
+      "e010"
+    ],
+    "rep": 2,
+    "scenario": "archive-C",
+    "slots": 1,
+    "type": "miss"
+  },
+  {
+    "job": "B145",
+    "method": "recue",
+    "profile": "burst",
+    "refs": [
+      "e038"
+    ],
+    "rep": 2,
+    "scenario": "mirror-B",
+    "slots": 1,
+    "t": 2136.887375,
+    "type": "false"
+  },
+  {
+    "job": "B532",
+    "method": "recue",
+    "profile": "burst",
+    "refs": [
+      "e054"
+    ],
+    "rep": 2,
+    "scenario": "mirror-B",
+    "slots": 1,
+    "t": 2668.555459,
+    "type": "false"
+  },
+  {
+    "job": "B507",
+    "method": "recue",
+    "profile": "burst",
+    "refs": [
+      "e059"
+    ],
+    "rep": 2,
+    "scenario": "mirror-B",
+    "slots": 1,
+    "t": 2768.287959,
+    "type": "false"
+  },
+  {
+    "job": "B263",
+    "method": "recue",
+    "profile": "burst",
+    "refs": [
+      "e010"
+    ],
+    "rep": 2,
+    "scenario": "mirror-B",
+    "slots": 1,
+    "type": "miss"
+  },
+  {
+    "job": "B145",
+    "method": "recue",
+    "profile": "burst",
+    "refs": [
+      "e038"
+    ],
+    "rep": 2,
+    "scenario": "mirror-C",
+    "slots": 1,
+    "t": 2193.704916,
+    "type": "false"
+  },
+  {
+    "job": "B532",
+    "method": "recue",
+    "profile": "burst",
+    "refs": [
+      "e054"
+    ],
+    "rep": 2,
+    "scenario": "mirror-C",
+    "slots": 1,
+    "t": 2753.862166,
+    "type": "false"
+  },
+  {
+    "job": "B507",
+    "method": "recue",
+    "profile": "burst",
+    "refs": [
+      "e059"
+    ],
+    "rep": 2,
+    "scenario": "mirror-C",
+    "slots": 1,
+    "t": 2860.063666,
+    "type": "false"
+  },
+  {
+    "job": "B263",
+    "method": "recue",
+    "profile": "burst",
+    "refs": [
+      "e010"
+    ],
+    "rep": 2,
+    "scenario": "mirror-C",
+    "slots": 1,
+    "type": "miss"
+  }
+]
