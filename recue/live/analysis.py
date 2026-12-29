@@ -9,9 +9,10 @@ import re
 from collections import Counter, defaultdict
 from dataclasses import asdict
 
-from .cases import METHODS, PROFILES, build, case_id, digest, manifest
+from . import runner, transfer
+from .adapter import verify_call
+from .cases import METHODS, PROFILES, build, digest
 from .client import SEED, prompts, request_hash
-from .runner import code_hashes, schedule
 from .runtime import BATCH_MS, BATCH_SIZE, State, accepts_reply, local_action
 from .server import WEIGHT_HASH, digest_file, flags
 
@@ -72,8 +73,10 @@ def trace_check(run, events):
     calls = run["calls"]
     require(sorted(c["seq"] for c in calls) == list(range(len(calls))), "request id gap")
     require(0 < run["admitted_peak"] <= slots, "admission cap")
-    require(len(run["activity"]) == slots+1 and sum(run["activity"]), "no server samples")
+    require(len(run["activity"]) == slots+1 and sum(run["activity"])
+            and all(type(x) is int and x >= 0 for x in run["activity"]), "no server samples")
     invalid = 0
+    workers = []
     retry_after = {}
     for call in calls:
         ids, kind = call["ids"], call["kind"]
@@ -86,17 +89,30 @@ def trace_check(run, events):
                     and retry_after[ids[0]] <= call["start"], "retry before failed batch")
         if len(ids) > 1:
             require(method == "recue" and all(e.channel == "group" for e in group), "illegal batch")
+        if (method == "recue" and group[0].channel == "group"
+                and not call["retry"] and len(ids) < BATCH_SIZE):
+            require(call["start"] >= group[0].t + BATCH_MS, "partial batch released early")
+        if len(ids) > 1:
+            require([e.t for e in group] == sorted(e.t for e in group), "group order")
         prompt = prompts(kind, group, snapshots[ids[0]])
-        require(call["request"] == request_hash(prompt), "unmatched model prompt")
+        if "arm" in run:
+            sent = verify_call(run["arm"], prompt, call)
+        else:
+            sent = True
+            require(call["request"] == request_hash(prompt), "unmatched model prompt")
+            require(call["finish"] != "local", "L1 requires a model receipt")
         require(type(call["prompt"]) is int and type(call["output"]) is int
-                and call["prompt"] > 0 and call["output"] >= 0
+                and call["prompt"] >= int(sent) and call["output"] >= 0
                 and call["cached"] in (None, 0), "usage")
         require(max(actual[i] for i in ids) <= call["start"] <= call["end"]
                 <= call["applied"] <= run["end"], "impossible request clock")
         first = call["first"]
-        require((first is None and not call["text"].strip())
+        raw = call["raw"] if "arm" in run else call["text"]
+        require((first is None and not (raw or "").strip())
                 or (first is not None and call["start"] <= first <= call["end"]), "first chunk")
-        spans.extend([(call["start"], 1), (call["end"], -1)])
+        workers.extend([(call["start"], 1), (call["applied"], -1)])
+        if sent:
+            spans.extend([(call["start"], 1), (call["end"], -1)])
         (retries if call["retry"] else originals).extend(ids)
         if kind != "chat" and accepts_reply(kind, call["text"], len(group)) is None:
             invalid += 1
@@ -111,6 +127,12 @@ def trace_check(run, events):
         current += change
         peak = max(peak, current)
     require(current == 0 and peak <= slots, "HTTP concurrency")
+    # This lower bound also includes local decisions, from worker start to application.
+    # Submission itself has no recorded timestamp. Do not infer its exact time.
+    active = 0
+    for _, change in sorted(workers):
+        active += change
+        require(active <= run["admitted_peak"], "observed work exceeds admission cap")
     # Rebuild all decisions using only delivered signals and actual recorded outputs.
     timeline = [(t, 0, i) for i, t in enumerate(arrivals)]
     timeline.extend((c["applied"], 1, i) for i, c in enumerate(calls))
@@ -135,7 +157,9 @@ def trace_check(run, events):
 
 def assess(run, events, truth):
     """Every visible notification counts once, including wrong-scope and late ones."""
-    stats = Counter(runs=1, events=len(events), calls=len(run["calls"]), invalid=run["invalid"],
+    local = sum(c["finish"] == "local" for c in run["calls"])
+    stats = Counter(runs=1, events=len(events), calls=len(run["calls"])-local,
+                    local_batches=local, invalid=run["invalid"],
                     expired=len(run["expired"]), poll_errors=run["poll_errors"],
                     peak_http=trace_check(run, events))
     stats["peak_server"] = max(i for i, n in enumerate(run["activity"]) if n)
@@ -153,6 +177,10 @@ def assess(run, events, truth):
     samples["queue_peak"] = [run["queue_peak"]]
     for c in run["calls"]:
         kind = c["kind"]
+        if run.get("arm") == "recue" and len(c["ids"]) > 1:
+            stats["screened"] += len(c["ids"])-len(c["kept"])
+        if c["finish"] == "local":
+            continue
         stats["prompt"] += c["prompt"]
         stats["output"] += c["output"]
         stats["cache_unknown"] += c["cached"] is None
@@ -247,8 +275,8 @@ def pct(a, b):
 
 def summarize(groups):
     values = {key:g.metrics() for key, g in groups.items()}
-    direct = values["direct"]
     for key, group in values.items():
+        direct = values["original" if key in ("original", "dense") else "direct"]
         for out, col in (("saved_pct", "tokens"), ("route_saved_pct", "route_tokens"),
                          ("fewer_calls_pct", "calls")):
             group[out] = pct(direct[col]-group[col], direct[col]) if key != "alone" else None
@@ -264,13 +292,17 @@ def verified_rows(path, spec, done):
     rounds = spec["rounds"]
     require(not spec["smoke"] and rounds in (1, 2), "expected a full protocol, not smoke")
     require(spec["environment"]["weights_sha256"] == WEIGHT_HASH, "model mismatch")
+    require("build 13797," in spec["environment"]["version"], "different llama.cpp build")
     require(spec["args"] == {str(n):flags(n) for n in (1, 2)}, "capacity flags changed")
-    require(spec["source"] == code_hashes() and manifest() == spec["scenarios"], "source or input drift")
+    require(spec.get("study", "initial") in ("initial", "transfer"), "unknown study")
+    study = transfer if spec.get("study") == "transfer" else runner
+    require(spec["source"] == study.code_hashes() and study.manifest() == spec["scenarios"],
+            "source or input drift")
     require((spec["seed"], spec["batch_size"], spec["batch_ms"]) == (SEED, BATCH_SIZE, BATCH_MS),
             "different acquisition settings")
     require(len(done["blocks"]) == rounds*2, "incomplete block list")
     total = 0
-    for block, (rep, n, items) in zip(done["blocks"], schedule(rounds)):
+    for block, (rep, n, items) in zip(done["blocks"], study.schedule(rounds)):
         key = f"r{rep+1}-n{n}"
         file = path/(key+".jsonl.gz")
         require(block["key"] == key and block["sha256"] == digest_file(file), "trace hash")
@@ -284,8 +316,13 @@ def verified_rows(path, spec, done):
                 line = f.readline()
                 require(bool(line), "missing run")
                 row = json.loads(line)
+                if study == transfer:
+                    require(row["arm"] == method, "arm mismatch")
+                    method = transfer.METHOD[method]
+                else:
+                    require("arm" not in row, "unexpected transfer routing")
                 require((row["scenario"], row["rep"], row["slots"], row["method"])
-                        == (case_id(i, b), rep+1, n, method), "schedule mismatch")
+                        == (study.case_id(i, b), rep+1, n, method), "schedule mismatch")
                 count += 1
                 full += row["activity"][-1]
                 yield row, i, b
@@ -301,13 +338,14 @@ def calculate(path):
     groups = {str(n):defaultdict(lambda:defaultdict(Group)) for n in (1, 2)}
     issues, per_run = [], []
     for run, i, b in verified_rows(path, spec, done):
-        events, truth = build(i, b)
+        events, truth = (transfer.build if "arm" in run else build)(i, b)
         counts, times, errors = assess(run, events, truth)
-        capacity, method = str(run["slots"]), run["method"]
+        capacity, method = str(run["slots"]), run.get("arm", run["method"])
         profile = PROFILES[i % len(PROFILES)]
         for bucket in ("all", profile, f"r{run['rep']}", b):
             groups[capacity][bucket][method].add(counts, times)
         meta = {k:run[k] for k in ("scenario", "rep", "slots", "method")}
+        meta["method"] = method
         meta["profile"] = profile
         issues.extend(dict(**meta, **err) for err in errors)
         data = {name:counts[name] for name in
@@ -318,7 +356,7 @@ def calculate(path):
                    ("chat_ttft", "chat_complete", "edit_complete", "alert_bot",
                     "alert_group", "alert_telemetry", "drain")}
         per_run.append({**meta, **data, **{"max_"+k:v for k, v in latency.items()}})
-    base = {"rounds":spec["rounds"], "runs":len(per_run), "environment":spec["environment"],
+    base = {"study":spec.get("study","initial"), "rounds":spec["rounds"], "runs":len(per_run), "environment":spec["environment"],
             "start_utc":spec["start_utc"], "end_utc":done["end_utc"],
             "warm_calls":sum(len(b["warm"]) for b in done["blocks"]),
             "warm_tokens":sum(c["prompt"]+c["output"] for b in done["blocks"] for c in b["warm"])}
@@ -342,11 +380,14 @@ def report(path, write=False):
             file.write_bytes(value.encode("utf-8"))
         else:
             require(file.read_bytes() == value.encode("utf-8"), "stale: "+str(file))
+    if result["rounds"] != 2:
+        print("PARTIAL: one repetition only. This is not the two-round experiment.")
     print(f"{result['runs']} replays verified. Excluded {result['warm_calls']} warm-ups"
           f" ({result['warm_tokens']} tokens).")
     print("slots method    tokens  saved%   chatTTFT95 / end95 (ms)  false/visible  hit/required")
     for n, groups in result["slots"].items():
-        for name in (*METHODS, "alone"):
+        arms = transfer.ARMS if result["study"] == "transfer" else METHODS
+        for name in (*arms, "alone"):
             g = groups["all"][name]
             ms = g["ms"]
             saved = "-" if g["saved_pct"] is None else f"{g['saved_pct']:.2f}"
