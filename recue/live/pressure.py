@@ -11,17 +11,16 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 from . import transfer
-from .adapter import OfficeClient
+from .confirm_runtime import replay, METHOD
 from .analysis import (Group, assess, compare_pairs, note_pair, read_json, require, summarize)
 from .cases import PHRASES, Signal, digest
 from .client import SEED, request_hash
 from .runner import save
-from .runtime import replay_live
 from .server import (DEFAULT_MODEL, DEFAULT_SERVER, WEIGHT_HASH, Sampler, digest_file,
                      environment, flags, launch)
 
 WARM = ("简短回答。", "八乘七是多少？只写阿拉伯数字。", 10)
-ARMS = ("direct", "recue")
+ARMS = ("direct", "recue", "guarded")
 
 
 def stimulus():
@@ -80,11 +79,13 @@ def stimulus():
 
 def schedule():
     for rep, slots in ((1,1), (1,2), (2,2), (2,1)):
-        yield rep, slots, ARMS if rep == slots else ARMS[::-1]
+        order = ARMS if slots == 1 else ("recue","guarded","direct")
+        yield rep, slots, order if rep == 1 else order[::-1]
 
 
 def fingerprint():
-    return {**transfer.code_hashes(), "pressure.py":digest_file(Path(__file__))}
+    return {**transfer.code_hashes(), "pressure.py":digest_file(Path(__file__)),
+            "confirm_runtime.py":digest_file(Path(__file__).with_name("confirm_runtime.py"))}
 
 
 def settings(events, truth):
@@ -112,16 +113,16 @@ def run(args):
                 for arm in arms:
                     print(key, arm, "feeding 1200 messages over one minute", flush=True)
                     with Sampler(client, slots) as monitor:
-                        result = replay_live(events, arm, slots, OfficeClient(client, arm))
+                        result = replay(events, arm, slots, client)
                     row = dict(scenario="minute", inputs=spec["inputs"], rep=rep, arm=arm,
                                activity=monitor.counts, poll_errors=monitor.errors, **result)
                     f.write(json.dumps(row, ensure_ascii=False, separators=(",", ":"))+"\n")
                     f.flush()
                     print(key, arm, "finished", round(row["end"]), "ms, queue peak",
                           row["queue_peak"], "polls", row["activity"], flush=True)
-            blocks.append(dict(key=key, warm=warm, runs=2, sha256=digest_file(file)))
+            blocks.append(dict(key=key, warm=warm, runs=3, sha256=digest_file(file)))
     require(fingerprint() == spec["source"], "acquisition sources changed")
-    save(out/"complete.json", dict(blocks=blocks, runs=8, end_utc=datetime.now(timezone.utc).isoformat()))
+    save(out/"complete.json", dict(blocks=blocks, runs=12, end_utc=datetime.now(timezone.utc).isoformat()))
 
 
 def expired_goals(expired, truth):
@@ -142,16 +143,16 @@ def report(directory, write=False):
     require(all(spec[k] == v for k, v in settings(events, truth).items()), "study drift")
     require(spec["environment"]["weights_sha256"] == WEIGHT_HASH
             and "build 13797," in spec["environment"]["version"], "model or build changed")
-    require(len(done["blocks"]) == 4 and done["runs"] == 8, "missing measurement")
+    require(len(done["blocks"]) == 4 and done["runs"] == 12, "missing measurement")
     pairs = defaultdict(dict)
     groups = {str(n):defaultdict(lambda:defaultdict(Group)) for n in (1, 2)}
-    result = dict(study="pressure", runs=8, rounds=2, environment=spec["environment"],
+    result = dict(study="pressure", runs=12, rounds=2, environment=spec["environment"],
                   start_utc=spec["start_utc"], end_utc=done["end_utc"], warm_tokens=0, warm_calls=8)
     issues = []
     for block, (rep, n, arms) in zip(done["blocks"], schedule()):
         key = f"r{rep}-n{n}"
         file = directory/(key+".jsonl.gz")
-        require(block["key"] == key and block["runs"] == 2
+        require(block["key"] == key and block["runs"] == 3
                 and digest_file(file) == block["sha256"], "check block")
         require(len(block["warm"]) == 2 and all(c["request"] == request_hash(WARM)
                 and "56" in c["text"] and c["cached"] == 0 for c in block["warm"]), "warmup")
@@ -160,7 +161,7 @@ def report(directory, write=False):
             for arm in arms:
                 row = json.loads(f.readline())
                 require((row["arm"], row["method"], row["scenario"], row["rep"], row["slots"])
-                        == (arm, arm, "minute", rep, n), "invalid study order")
+                        == (arm, METHOD[arm], "minute", rep, n), "invalid study order")
                 counts, times, errors = assess(row, events, truth)
                 require(counts["external"] == 1205 and counts["chat_calls"] == 12
                         and counts["edit_calls"] == 1 and counts["required"] == 26

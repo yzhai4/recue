@@ -18,7 +18,7 @@ from pathlib import Path
 sys.dont_write_bytecode = True
 from recount import BLOCKS, READ_ERRORS, rebuild, require
 
-ARMS = ("direct", "recue")
+ARMS = ("direct", "recue", "guarded")
 
 
 def minute(events):
@@ -70,7 +70,7 @@ def receipt(a):
 def replay(row, case, pair):
     events, windows, digest = case
     arm = row["arm"]
-    require(arm in ARMS and row["method"] == arm and row["scenario"] == "minute", "wrong arm or stream")
+    require(arm in ARMS and row["method"] == ("recue" if arm == "guarded" else arm) and row["scenario"] == "minute", "wrong arm or stream")
     require((row["rep"], row["slots"]) == pair and row["inputs"] == digest, "wrong block or inputs")
     require(len(row["arrivals"]) == len(events) and 0 < row["admitted_peak"] <= pair[1]
             and row["end"] <= max(e.t for e in events.values()) + 180000, "incomplete replay")
@@ -78,24 +78,41 @@ def replay(row, case, pair):
                      edit_ok=int(row["mode"] == "A"))
     samples = {"chat_ttft": [], "chat_complete": [], "edit_complete": [], "alert": []}
     first_pass = Counter()
+    awaiting, confirmed = {}, set()
+    if arm == "guarded":
+        counts.update(confirmations=0,confirmation_tokens=0)
     require(sorted(c["seq"] for c in row["calls"]) == list(range(len(row["calls"]))),
             "missing or duplicate call sequence")
     for c in row["calls"]:
         ids = c["ids"]
         items = [events[i] for i in ids]
         require(items, "empty call")
-        if not c["retry"]:
+        check = c.get("confirm", False)
+        if check:
+            require(len(ids)==1 and arm=="guarded" and ids[0] in awaiting and not c["retry"],
+                    "orphaned confirmation")
+            seq, applied = awaiting.pop(ids[0])
+            require(seq==c["parent"] and c["start"]>=applied and c["finish"]!="local",
+                    "invalid confirmation sequence")
+            counts.update(confirmations=1, confirmation_tokens=c["prompt"]+c["output"])
+            if c["text"]=="F":
+                confirmed.add(ids[0])
+        elif not c["retry"]:
             first_pass.update(ids)
+            if arm=="guarded" and len(c["kept"])>1 and len(c["text"])==len(ids):
+                for ident,label in zip(ids,c["text"]):
+                    if label=="F":
+                        awaiting[ident] = c["seq"],c["applied"]
         kind = c["kind"]
         if kind == "route":
             require(all(e.source not in ("chat", "edit") for e in items), "foreground in route")
-            require(len(items) == 1 or (arm == "recue" and not c["retry"] and len(items) <= 6
+            require(len(items) == 1 or (arm != "direct" and not c["retry"] and len(items) <= 6
                     and all(e.channel == "group" for e in items)), "invalid route batch")
         else:
             require(kind in ("chat", "edit") and len(items) == 1 and items[0].source == kind
                     and not c["retry"], "unexpected foreground call")
         if c["finish"] == "local":
-            require(kind == "route" and len(items) >= 2 and not c.get("prompt")
+            require(kind == "route" and (len(items) >= 2 or arm=="guarded") and not c.get("prompt")
                     and not c.get("output"), "invalid local batch")
             counts["local_batches"] += 1
             continue
@@ -114,6 +131,11 @@ def replay(row, case, pair):
                        if arm == "direct" or e.source in ("office", "chat", "edit"))
     require(first_pass == expected, "lost or duplicate first-pass input")
 
+    require(not awaiting, "missed confirmation")
+    if arm=="guarded":
+        pending_checks = {c["ids"][0] for c in row["calls"] if c.get("confirm")}
+        require(not any(a["incident"] in pending_checks - confirmed for a in row["alerts"]),
+                "rejected event was delivered")
     pending = windows.copy()
     for a in row["alerts"]:
         key = receipt(a)
@@ -177,7 +199,7 @@ def recompute(directory, events):
         for result in results.values():
             result["saved_pct"] = 100 * (1 - result["tokens"] / results["direct"]["tokens"])
         slots[str(n)] = {"all": results}
-    return {"runs": 8, "slots": slots}
+    return {"runs": 12, "slots": slots}
 
 
 def compare(raw, published, path="summary"):
@@ -204,7 +226,7 @@ def main():
         print(f"FAIL: {exc}", file=sys.stderr)
         return 2
     print(json.dumps(raw, ensure_ascii=False, indent=2, allow_nan=False) if args.json else
-          "PASS: 8 pressure replays agree on costs, notifications, expired targets and chat/edit latency.")
+          "PASS: 12 pressure replays agree on costs, notifications, expired targets and chat/edit latency.")
     return 0
 
 

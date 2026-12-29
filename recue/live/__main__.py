@@ -9,11 +9,19 @@ from .server import DEFAULT_SERVER, DEFAULT_MODEL
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(dest="command", required=True)
+    example = sub.add_parser("example", help="one live comparison using a fresh local server")
+    example.add_argument("--server", type=Path, default=DEFAULT_SERVER)
+    example.add_argument("--model", type=Path, default=DEFAULT_MODEL)
+    example.add_argument("--slots", type=int, choices=(1,2), help="default: try both")
+    example.add_argument("--case", default="willow", help="one L3 script, e.g. willow or meadow")
+    example.add_argument("--branch", default="A", choices=("A","B","C"))
     acquire = sub.add_parser("run")
     acquire.add_argument("--server", type=Path, default=DEFAULT_SERVER)
     acquire.add_argument("--model", type=Path, default=DEFAULT_MODEL)
     acquire.add_argument("--out", type=Path, required=True, help="new directory, never overwritten")
     choice = acquire.add_mutually_exclusive_group()
+    choice.add_argument("--confirm", action="store_true", help="L4: real single-candidate verification")
+    choice.add_argument("--fresh", action="store_true", help="L4: verification on fresh wording")
     choice.add_argument("--isolation", action="store_true", help="L3: grouped versus separate judgments")
     choice.add_argument("--transfer", action="store_true", help="L2: new office text and sparse adapter")
     acquire.add_argument("--smoke", action="store_true", help="separate development stream")
@@ -22,8 +30,13 @@ def main():
     audit.add_argument("path", type=Path, nargs="?", default=Path("results/local-v1"))
     audit.add_argument("--write", action="store_true")
     args = parser.parse_args()
-    if args.command == "run":
-        if args.isolation:
+    if args.command == "example":
+        from .example import run
+        run(args)
+    elif args.command == "run":
+        if args.confirm or args.fresh:
+            from .confirmation import run
+        elif args.isolation:
             from .isolation import run
         elif args.transfer:
             from .transfer import run

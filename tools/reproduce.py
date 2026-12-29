@@ -6,7 +6,8 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-STUDIES = ("local-v1", "transfer-v1", "chat-probe", "pressure-v1", "isolation-v1")
+STUDIES = ("local-v1", "transfer-v1", "chat-probe", "pressure-v1", "isolation-v1",
+           "confirm-v1", "fresh-v1")
 EXTRA = {"chat-probe": "recue.live.probe", "pressure-v1": "recue.live.pressure"}
 
 
@@ -24,7 +25,9 @@ def audit(base, studies):
                 python("tools/pressure-crosscheck.py", base/study)
             continue
         python("-m", "recue.live", "report", base/study)
-        if study == "isolation-v1":
+        if study in ("confirm-v1","fresh-v1"):
+            python("tools/confirm-crosscheck.py", base/study)
+        elif study == "isolation-v1":
             python("tools/isolation-crosscheck.py", base/study)
         else:
             python("tools/recount.py", base/study, "--check")
@@ -57,6 +60,7 @@ def main():
         if value:
             local.extend(["--"+key, value.resolve()])
     for folder, flags in [("local-v1", []), ("transfer-v1", ["--transfer"]),
+                          ("confirm-v1", ["--confirm"]), ("fresh-v1", ["--fresh"]),
                           ("isolation-v1", ["--isolation"])]:
         if folder not in selected:
             continue

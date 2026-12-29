@@ -27,3 +27,20 @@
 2. **独立换文案**。另请未读代码或此前消息的撰写者准备 132 条文字，包含间接陈述、不同分支、否定、恢复等。先固定全部干预，再接触文案。保持同一任务与事件时点，只跑 direct、recue、screen、guarded，共 576 次。不按结果改词表。另用独立一分钟连续输入检验拥塞，单独报告。
 
 并发分别判定，`guarded 总 Token × 5 ≤ 同流 direct 总 Token` 才算成本过线。分母包括前台请求。不用单个负载、最优轮次或舍入后的百分数判定。质量按同一轮、场景、用户分支、任务、规则、证据和时限逐项配对。单列双方共同命中、候选挽回、候选新增漏报、共同漏报，以及误扰数、实发数和误打扰率。**挽回其他目标不能抵消新增漏报**。核对是否新引入误报，误扰率没有分母时留空。另以 L2 原方案为参照说明复核可能放弃的真提醒。检查每个新增漏报的最早可定位原因、回答内容、聊天首段及完成 P95、按时提醒延迟、积压和过期。均保留反例。
+
+## 记录与复算
+
+新增调度逻辑和候选约定先在本地提交 `707d9e9`，随后接触[独立文字](../recue/data/fresh.json)，SHA-256 为 `325f9ec5c4a6a4db08f526e97d6b970a1342ec126d30ed3cee4a2e3ba7f1a322`。这组数据请撰写者安排了 4 条较含蓄的主线故障。隐藏分组和预设答案、随机重排后，Gemini Neon 选中 24 个正例，与事先确定的标签一致。该核对只用于检查文字与独立计数，不能替代真人打扰偏好。原 L2 文案和新文案会有同名脚本，配对时要区分试验。
+
+- [运行器](../recue/live/confirmation.py)和[复核队列](../recue/live/confirm_runtime.py)复用 L2 的状态机、调度队列和客户端。逐条与原 L2 两组直接执行原采集路径。
+- 复核记录为 `confirm=true`、`retry=false`，`parent` 指向同一次回放的原批次 `seq`。请求散列须等于单行 direct。预热不计入方法成本，所有复核均单列，包含被复核拒绝和来不及送达的请求。
+- 复核只处理合批选择出的正候选，不会补回漏选的行。条件通过需要同时核查召回与误扰。直接问一次和再次用相同模型核查可能犯相同错误。
+
+```sh
+python3 -m recue.live report results/confirm-v1
+python3 tools/confirm-crosscheck.py results/confirm-v1
+python3 -m recue.live report results/fresh-v1
+python3 tools/confirm-crosscheck.py results/fresh-v1
+```
+
+[总报告](local.md) · [机制复现](../results/confirm-v1) · [新文案复验](../results/fresh-v1) · [连续压力](pressure.md)

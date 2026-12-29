@@ -64,7 +64,7 @@ class SustainedInput(unittest.TestCase):
         for slots in (1,2):
             a,b = [methods for _,n,methods in order if n == slots]
             self.assertEqual(a,b[::-1])
-            self.assertEqual(set(a), {"direct","recue"})
+            self.assertEqual(set(a), {"direct","recue","guarded"})
 
 
 if __name__ == "__main__":

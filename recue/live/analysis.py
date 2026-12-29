@@ -9,9 +9,10 @@ import re
 from collections import Counter, defaultdict
 from dataclasses import asdict
 
-from . import isolation, runner, transfer
+from . import confirmation, isolation, runner, transfer
+from .confirm_runtime import SCREEN, VERIFY, needs_check
 from .eligibility import verify_qualified
-from .adapter import verify_call
+from .adapter import SYMPTOM, verify_call
 from .cases import METHODS, PROFILES, build, digest
 from .client import SEED, prompts, request_hash
 from .runtime import BATCH_MS, BATCH_SIZE, State, accepts_reply, local_action
@@ -79,24 +80,44 @@ def trace_check(run, events):
     invalid = 0
     workers = []
     retry_after = {}
+    confirmation_due = {}
+    arm = run.get("arm")
+    staged = arm in SCREEN or arm in VERIFY
     for call in calls:
         ids, kind = call["ids"], call["kind"]
         group = [by_id[i] for i in ids]
         require(0 < len(ids) <= BATCH_SIZE, "bad batch")
         require(kind == (group[0].source if group[0].source in ("chat", "edit") else "route"),
                 "wrong operation")
+        checking = call.get("confirm",False)
+        if checking:
+            require(arm in VERIFY and not call["retry"] and len(ids)==1
+                    and ids[0] in confirmation_due, "unexpected or recursive confirmation")
+            serial, released = confirmation_due.pop(ids[0])
+            require(call.get("parent") == serial and call["start"] >= released
+                    and call["seq"] > serial and call["finish"] != "local", "invalid confirmation")
+        else:
+            require(call.get("parent") is None, "orphaned confirmation parent")
         if call["retry"]:
             require(len(ids) == 1 and ids[0] in retry_after
                     and retry_after[ids[0]] <= call["start"], "retry before failed batch")
         if len(ids) > 1:
             require(method == "recue" and all(e.channel == "group" for e in group), "illegal batch")
         if (method == "recue" and group[0].channel == "group"
-                and not call["retry"] and len(ids) < BATCH_SIZE):
+                and not call["retry"] and not checking and len(ids) < BATCH_SIZE):
             require(call["start"] >= group[0].t + BATCH_MS, "partial batch released early")
         if len(ids) > 1:
             require([e.t for e in group] == sorted(e.t for e in group), "group order")
         prompt = prompts(kind, group, snapshots[ids[0]])
-        if run.get("arm") in ("isolated","pooled"):
+        if (arm in SCREEN and len(ids)==1 and group[0].channel=="group"
+                and not checking and not call["retry"] and not SYMPTOM.search(group[0].body)):
+            require(call["text"]=="N" and call["kept"]==[] and call["finish"]=="local"
+                    and call["prompt"]==call["output"]==0 and all(call[k] is None for k in
+                    ("raw","first","server_ms","cached","request")), "invalid single screening")
+            sent = False
+        elif staged:
+            sent = verify_call("direct" if checking else "recue",prompt,call)
+        elif run.get("arm") in ("isolated","pooled"):
             sent = verify_qualified(prompt, group, call)
         elif "arm" in run:
             sent = verify_call(run["arm"], prompt, call)
@@ -116,12 +137,20 @@ def trace_check(run, events):
         workers.extend([(call["start"], 1), (call["applied"], -1)])
         if sent:
             spans.extend([(call["start"], 1), (call["end"], -1)])
-        (retries if call["retry"] else originals).extend(ids)
+        if not checking:
+            (retries if call["retry"] else originals).extend(ids)
+        if arm in VERIFY and len(call["kept"]) > 1:
+            check_labels = accepts_reply(kind, call["text"], len(group))
+            for item,label in zip(group, check_labels or ""):
+                if label=="F":
+                    require(item.channel=="group" and item.id not in confirmation_due, "bad check source")
+                    confirmation_due[item.id] = call["seq"], call["applied"]
         if kind != "chat" and accepts_reply(kind, call["text"], len(group)) is None:
             invalid += 1
             if len(group) > 1:
                 need_retry.extend(ids)
                 retry_after.update({key:call["applied"] for key in ids})
+    require(not confirmation_due, "missing confirmation")
     require(sorted(originals) == sorted(expected), "missing or duplicate original request")
     require(sorted(retries) == sorted(need_retry) and run["invalid"] == invalid, "retry ledger")
     require(all(c["applied"] <= d["applied"] for c, d in zip(calls, calls[1:])), "apply order")
@@ -151,7 +180,8 @@ def trace_check(run, events):
             c = calls[i]
             labels = accepts_reply(c["kind"], c["text"], len(c["ids"]))
             for key, label in zip(c["ids"], labels or ""):
-                state.apply(by_id[key], label)
+                if arm not in VERIFY or not needs_check(arm, by_id[key], label, c):
+                    state.apply(by_id[key], label)
         state.commit(t)
     require(state.alerts == run["alerts"] and state.expired == run["expired"]
             and state.mode == run["mode"], "cannot reconstruct receipts")
@@ -193,6 +223,17 @@ def assess(run, events, truth):
                     stats["screened_goals"] += item.ref in important and pos not in c["kept"]
                     stats["many_goals"] += (item.ref in important and pos in c["kept"]
                                             and len(c["kept"]) >= 2)
+    if run.get("arm") in (*SCREEN,"verify"):
+        checks = [c for c in run["calls"] if c.get("confirm")]
+        stats["confirmations"] = len(checks)
+        stats["confirmation_tokens"] = sum(c["prompt"]+c["output"] for c in checks)
+        stats["confirmed_positive"] = sum(c["text"] == "F" for c in checks)
+        stats["screened_singles"] = sum(len(c["ids"]) == 1 and c["finish"] == "local"
+                                         for c in run["calls"])
+        stats["actual_multi"] = sum(len(c["kept"])>1 for c in run["calls"])
+        stats["screened"] = sum(len(c["ids"])-len(c["kept"]) for c in run["calls"]
+                                if not c.get("confirm") and not c["retry"]
+                                and by_id[c["ids"][0]].channel=="group")
     samples["arrival_lag"] = [t-e.t for e, t in zip(events, run["arrivals"])]
     samples["drain"] = [run["end"]-events[-1].t]
     samples["queue_peak"] = [run["queue_peak"]]
@@ -317,7 +358,7 @@ def summarize(groups):
                          ("fewer_calls_pct", "calls")):
             group[out] = pct(direct[col]-group[col], direct[col]) if key != "alone" else None
     remaining = values["direct"]["tokens"] // 5
-    for name in ("recue","isolated","pooled"):
+    for name in ("recue","isolated","pooled","guarded","screen","single","verify"):
         if name in values:
             r = values[name]
             r["target_tokens"] = remaining
@@ -337,7 +378,8 @@ def verified_rows(path, spec, done):
     require(spec["environment"]["weights_sha256"] == WEIGHT_HASH, "model mismatch")
     require("build 13797," in spec["environment"]["version"], "different llama.cpp build")
     require(spec["args"] == {str(n):flags(n) for n in (1, 2)}, "capacity flags changed")
-    study = {"initial":runner, "transfer":transfer, "isolation":isolation}.get(spec.get("study","initial"))
+    study = {"initial":runner, "transfer":transfer, "isolation":isolation,
+             "confirm":confirmation.CONFIRM, "fresh":confirmation.FRESH}.get(spec.get("study","initial"))
     require(study is not None, "unknown study")
     require(spec["source"] == study.code_hashes() and study.manifest() == spec["scenarios"],
             "source or input drift")
@@ -397,6 +439,10 @@ def compare_pairs(pairs):
     for (capacity, _, _, _), row in pairs.items():
         require(len({c["request"] for c in row.values()}) == 1, "chat prompts differ across arms")
         keys = [("recue","direct")]
+        if "guarded" in row:
+            keys.extend([("guarded","direct"),("guarded","recue")])
+            if "screen" in row:
+                keys.append(("guarded","screen"))
         if "isolated" in row:
             keys.extend([("isolated", "direct"), ("isolated", "pooled")])
         if "alone" in row:
@@ -424,7 +470,8 @@ def calculate(path):
     groups = {str(n):defaultdict(lambda:defaultdict(Group)) for n in (1, 2)}
     issues, per_run = [], []
     pairs = defaultdict(dict)
-    stream = {"initial":build, "transfer":transfer.build, "isolation":isolation.build}[spec.get("study","initial")]
+    stream = {"initial":build, "transfer":transfer.build, "isolation":isolation.build,
+              "confirm":transfer.build,"fresh":confirmation.fresh_build}[spec.get("study","initial")]
     screening = {}
     for run, i, b in verified_rows(path, spec, done):
         events, truth = stream(i, b)
@@ -433,6 +480,10 @@ def calculate(path):
             key = (run["rep"],run["slots"],run["scenario"])
             require(screening.setdefault(key, ids) == ids, "different first-pass candidates")
         counts, times, errors = assess(run, events, truth)
+        if spec.get("study") in ("confirm","fresh"):
+            counts.setdefault("confirmations",0)
+            counts.setdefault("confirmation_tokens",0)
+            require(not counts["cache_unknown"] and not counts["poll_errors"], "incomplete billing or slot trace")
         note_pair(pairs, run, events)
         capacity, method = str(run["slots"]), run.get("arm", run["method"])
         profile = PROFILES[i % len(PROFILES)]
@@ -446,6 +497,8 @@ def calculate(path):
                 ("external", "calls", "prompt", "output", "tokens", "route_tokens", "retries",
                  "invalid", "required", "visible", "hit", "false", "miss", "expired",
                  "chat_ok", "edit_ok", "peak_http", "peak_server", "poll_errors")}
+        if spec.get("study") in ("confirm","fresh"):
+            data.update({k:counts[k] for k in ("confirmations","confirmation_tokens","confirmed_positive")})
         latency = {name+"_ms":distribution(times[name])["max"] for name in
                    ("chat_ttft", "chat_complete", "edit_complete", "alert_bot",
                     "alert_group", "alert_telemetry", "drain")}
@@ -482,7 +535,8 @@ def report(path, write=False):
     print("slots method    tokens  saved%   chatTTFT95 / end95 (ms)  false/visible  hit/required")
     for n, groups in result["slots"].items():
         arms = {"transfer":(*transfer.ARMS,"alone"), "initial":(*METHODS,"alone"),
-                "isolation":isolation.ARMS}[result["study"]]
+                "isolation":isolation.ARMS, "confirm":confirmation.CONFIRM.arms,
+                "fresh":confirmation.FRESH.arms}[result["study"]]
         for name in arms:
             g = groups["all"][name]
             ms = g["ms"]
