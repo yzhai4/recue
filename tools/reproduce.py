@@ -7,8 +7,9 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 STUDIES = ("local-v1", "transfer-v1", "chat-probe", "pressure-v1", "isolation-v1",
-           "confirm-v1", "fresh-v1")
-EXTRA = {"chat-probe": "recue.live.probe", "pressure-v1": "recue.live.pressure"}
+           "confirm-v1", "fresh-v1", "context-v1")
+EXTRA = {"chat-probe": "recue.live.probe", "pressure-v1": "recue.live.pressure",
+         "context-v1":"recue.live.context"}
 
 
 def python(*args):

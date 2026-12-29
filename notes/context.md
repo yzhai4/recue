@@ -17,4 +17,4 @@ python3 tools/ledger.py results/context-v1
 python3 tools/reproduce.py --out runs/context --studies context-v1
 ```
 
-[受控结果](context-results.md) · [推理与重建](../recue/live/context.py) · [主报告](local.md)
+[受控结果](../results/context-v1/reading.md) · [推理与重建](../recue/live/context.py) · [主报告](local.md)
