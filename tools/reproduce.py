@@ -47,8 +47,10 @@ def main():
         python("-m", "recue")
         python("-m", "recue.export", "--check")
         audit(ROOT/"results", STUDIES)
+        python("-m", "recue.live.comparison", "--check")
         python("-m", "recue.live.tables", "--check")
         python("-m", "recue.live.replies", "--check")
+        python("-m", "recue.live.neighbors", "--check")
         python("-m", "recue.live.dashboard", "--check")
         return
     selected = [s for s in STUDIES if not args.studies or s in args.studies]
@@ -74,6 +76,9 @@ def main():
     for study in selected:
         python("tools/ledger.py", base/study, "--write")
     audit(base, selected)
+    for study in selected:
+        if study in ("confirm-v1", "fresh-v1", "pressure-v1"):
+            python("-m","recue.live.comparison","--study",base/study)
 
 
 if __name__ == "__main__":

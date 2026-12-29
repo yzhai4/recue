@@ -11,7 +11,7 @@ from .isolation import ARMS as ISOLATION
 
 DEST = Path("notes/tables.md")
 NAMES = {"alone":"仅聊天", "direct":"逐条", "dedup":"仅去重", "filtered":"去重＋过滤",
-         "recue":"ReCue", "original":"原逐条", "dense":"原合批", "indexed":"改行号"}
+         "recue":"ReCue", "original":"原逐条", "dense":"原合批", "indexed":"改行号", "guarded":"初筛＋复核"}
 CUTS = dict(quiet="稀疏", burst="突发", repeat="重投", rush="急件插队",
             r1="第一轮", r2="换序复测", A="补报", B="只记录", C="只报新增")
 
@@ -171,15 +171,17 @@ def render_diagnostics(lines, probe, extra):
         labels = fields.split()
         add("|"+"|".join(labels)+"|")
         add("|"+"---|"*left+"---:|"*(len(labels)-left))
-    require(extra["study"] == "pressure" and extra["runs"] == 8, "complete pressure study")
+    require(extra["study"] == "pressure" and extra["runs"] == 12, "complete pressure study")
     add("## 一分钟连续压力流")
     add("")
     add("[压力协议](pressure.md)固定每 50 毫秒一条订阅内办公消息，另有一条转写与 4 次本机更新。"
         "每种容量每种方法 2 次，共 2,400 条办公消息、24 个短问、2 次改口、52 项应报。"
         "重复使用复验文案，全部任务和修订不同。节省率只以压力流逐条为参照。")
     add("")
+    add("此处 ReCue 指原行号合批。带复核的主候选见[逐项对照](comparison.md)。")
+    add("")
     header("并发 方法 请求 输入 输出 总Token 省 重问 误扰/实发 按时/应报 因过期漏报")
-    rows = [(n,arm,extra["slots"][n]["all"][arm]) for n in ("1","2") for arm in ("direct","recue")]
+    rows = [(n,arm,extra["slots"][n]["all"][arm]) for n in ("1","2") for arm in ("direct","recue","guarded")]
     for n, arm, g in rows:
         add(f"|{n}|{NAMES[arm]}|{g['calls']}|{g['prompt']}|{g['output']}|{g['tokens']}|"
             f"{rate(g['saved_pct'])}|{g['retries']}|{g['false']}/{g['visible']} ({rate(g['false_pct'])})|"
@@ -198,7 +200,7 @@ def render_diagnostics(lines, probe, extra):
     header("并发 轮次 方法 Token 队列峰值 排空 机器人 普通群 本机 误扰/实发 提醒P95 过期拦截", 3)
     for n in ("1","2"):
         for rep in ("r1","r2"):
-            for arm in ("direct","recue"):
+            for arm in ("direct","recue","guarded"):
                 g = extra["slots"][n][rep][arm]
                 hits = "|".join(f"{g['hit_'+k]}/{g['required_'+k]}" for k in ("bot","group","telemetry"))
                 add(f"|{n}|{rep[-1]}|{NAMES[arm]}|{g['tokens']}|{g['queue_peak']['max']}|"
@@ -230,8 +232,8 @@ def render_diagnostics(lines, probe, extra):
 
 
 def export():
-    lines = ["# 本地模型对照 · 全部量化结果", "",
-             "[回到报告](local.md) · [交互对照](https://yzhai4.github.io/recue/bench.html) · "
+    lines = ["# 初版、行号合批、单问与两项诊断", "",
+             "[回到报告](local.md) · [L4 初筛与复核、换文案及压力结果](comparison.md) · [交互对照](https://yzhai4.github.io/recue/bench.html) · "
              "[离线记录](../results)", "",
              "时间单位为毫秒。总量为提示与输出之和。提醒延迟只包括按时命中的事项。"
              "首段是收到首段非空正文，答完是完整答复回到事件循环。P95 使用最近秩。"
