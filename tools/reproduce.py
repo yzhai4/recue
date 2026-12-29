@@ -51,6 +51,7 @@ def main():
         python("-m", "recue.export", "--check")
         audit(ROOT/"results", STUDIES)
         python("-m", "recue.live.comparison", "--check")
+        python("-m", "recue.live.overview", "--check")
         python("-m", "recue.live.branches", "--check")
         python("-m", "recue.live.costs", "--check")
         python("-m", "recue.live.withdrawal")
