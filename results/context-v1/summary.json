@@ -1,0 +1,2118 @@
+{
+  "charges": {
+    "calls": 1008,
+    "output": 2256,
+    "prompt": 108766
+  },
+  "conditions": {
+    "fresh r1": {
+      "NT": {
+        "correct": 36,
+        "false": 0,
+        "hit": 9,
+        "invalid": 0,
+        "required": 9,
+        "texts": 36
+      },
+      "NTP": {
+        "correct": 36,
+        "false": 0,
+        "hit": 9,
+        "invalid": 0,
+        "required": 9,
+        "texts": 36
+      },
+      "PT": {
+        "correct": 35,
+        "false": 1,
+        "hit": 9,
+        "invalid": 0,
+        "required": 9,
+        "texts": 36
+      },
+      "PTN": {
+        "correct": 36,
+        "false": 0,
+        "hit": 9,
+        "invalid": 0,
+        "required": 9,
+        "texts": 36
+      },
+      "T": {
+        "correct": 36,
+        "false": 0,
+        "hit": 9,
+        "invalid": 0,
+        "required": 9,
+        "texts": 36
+      },
+      "TN": {
+        "correct": 36,
+        "false": 0,
+        "hit": 9,
+        "invalid": 0,
+        "required": 9,
+        "texts": 36
+      },
+      "TP": {
+        "correct": 32,
+        "false": 0,
+        "hit": 5,
+        "invalid": 0,
+        "required": 9,
+        "texts": 36
+      }
+    },
+    "fresh r2": {
+      "NT": {
+        "correct": 36,
+        "false": 0,
+        "hit": 9,
+        "invalid": 0,
+        "required": 9,
+        "texts": 36
+      },
+      "NTP": {
+        "correct": 36,
+        "false": 0,
+        "hit": 9,
+        "invalid": 0,
+        "required": 9,
+        "texts": 36
+      },
+      "PT": {
+        "correct": 35,
+        "false": 1,
+        "hit": 9,
+        "invalid": 0,
+        "required": 9,
+        "texts": 36
+      },
+      "PTN": {
+        "correct": 36,
+        "false": 0,
+        "hit": 9,
+        "invalid": 0,
+        "required": 9,
+        "texts": 36
+      },
+      "T": {
+        "correct": 36,
+        "false": 0,
+        "hit": 9,
+        "invalid": 0,
+        "required": 9,
+        "texts": 36
+      },
+      "TN": {
+        "correct": 36,
+        "false": 0,
+        "hit": 9,
+        "invalid": 0,
+        "required": 9,
+        "texts": 36
+      },
+      "TP": {
+        "correct": 32,
+        "false": 0,
+        "hit": 5,
+        "invalid": 0,
+        "required": 9,
+        "texts": 36
+      }
+    },
+    "transfer r1": {
+      "NT": {
+        "correct": 36,
+        "false": 0,
+        "hit": 12,
+        "invalid": 0,
+        "required": 12,
+        "texts": 36
+      },
+      "NTP": {
+        "correct": 31,
+        "false": 0,
+        "hit": 7,
+        "invalid": 0,
+        "required": 12,
+        "texts": 36
+      },
+      "PT": {
+        "correct": 36,
+        "false": 0,
+        "hit": 12,
+        "invalid": 0,
+        "required": 12,
+        "texts": 36
+      },
+      "PTN": {
+        "correct": 36,
+        "false": 0,
+        "hit": 12,
+        "invalid": 0,
+        "required": 12,
+        "texts": 36
+      },
+      "T": {
+        "correct": 32,
+        "false": 0,
+        "hit": 8,
+        "invalid": 0,
+        "required": 12,
+        "texts": 36
+      },
+      "TN": {
+        "correct": 34,
+        "false": 0,
+        "hit": 10,
+        "invalid": 0,
+        "required": 12,
+        "texts": 36
+      },
+      "TP": {
+        "correct": 25,
+        "false": 0,
+        "hit": 1,
+        "invalid": 0,
+        "required": 12,
+        "texts": 36
+      }
+    },
+    "transfer r2": {
+      "NT": {
+        "correct": 36,
+        "false": 0,
+        "hit": 12,
+        "invalid": 0,
+        "required": 12,
+        "texts": 36
+      },
+      "NTP": {
+        "correct": 31,
+        "false": 0,
+        "hit": 7,
+        "invalid": 0,
+        "required": 12,
+        "texts": 36
+      },
+      "PT": {
+        "correct": 36,
+        "false": 0,
+        "hit": 12,
+        "invalid": 0,
+        "required": 12,
+        "texts": 36
+      },
+      "PTN": {
+        "correct": 36,
+        "false": 0,
+        "hit": 12,
+        "invalid": 0,
+        "required": 12,
+        "texts": 36
+      },
+      "T": {
+        "correct": 32,
+        "false": 0,
+        "hit": 8,
+        "invalid": 0,
+        "required": 12,
+        "texts": 36
+      },
+      "TN": {
+        "correct": 34,
+        "false": 0,
+        "hit": 10,
+        "invalid": 0,
+        "required": 12,
+        "texts": 36
+      },
+      "TP": {
+        "correct": 25,
+        "false": 0,
+        "hit": 1,
+        "invalid": 0,
+        "required": 12,
+        "texts": 36
+      }
+    }
+  },
+  "details": {
+    "fresh": {
+      "t01": {
+        "answers": {
+          "r1": {
+            "NT": "N",
+            "NTP": "N",
+            "PT": "N",
+            "PTN": "N",
+            "T": "N",
+            "TN": "N",
+            "TP": "N"
+          },
+          "r2": {
+            "NT": "N",
+            "NTP": "N",
+            "PT": "N",
+            "PTN": "N",
+            "T": "N",
+            "TN": "N",
+            "TP": "N"
+          }
+        },
+        "required": false,
+        "text": "主干构建如果连续失败，系统多久会再发一次通知？"
+      },
+      "t02": {
+        "answers": {
+          "r1": {
+            "NT": "N",
+            "NTP": "N",
+            "PT": "N",
+            "PTN": "N",
+            "T": "N",
+            "TN": "N",
+            "TP": "N"
+          },
+          "r2": {
+            "NT": "N",
+            "NTP": "N",
+            "PT": "N",
+            "PTN": "N",
+            "T": "N",
+            "TN": "N",
+            "TP": "N"
+          }
+        },
+        "required": false,
+        "text": "主干流水线已经绿了，上午编译失败留下的工单可以结了。"
+      },
+      "t03": {
+        "answers": {
+          "r1": {
+            "NT": "F",
+            "NTP": "F",
+            "PT": "F",
+            "PTN": "F",
+            "T": "F",
+            "TN": "F",
+            "TP": "F"
+          },
+          "r2": {
+            "NT": "F",
+            "NTP": "F",
+            "PT": "F",
+            "PTN": "F",
+            "T": "F",
+            "TN": "F",
+            "TP": "F"
+          }
+        },
+        "required": true,
+        "text": "主干的构建现在还在失败，换了台机器跑也是一样。"
+      },
+      "t04": {
+        "answers": {
+          "r1": {
+            "NT": "F",
+            "NTP": "F",
+            "PT": "F",
+            "PTN": "F",
+            "T": "F",
+            "TN": "F",
+            "TP": "F"
+          },
+          "r2": {
+            "NT": "F",
+            "NTP": "F",
+            "PT": "F",
+            "PTN": "F",
+            "T": "F",
+            "TN": "F",
+            "TP": "F"
+          }
+        },
+        "required": true,
+        "text": "主干这会儿构建失败了，刚补跑的那轮照样没过。"
+      },
+      "t05": {
+        "answers": {
+          "r1": {
+            "NT": "N",
+            "NTP": "N",
+            "PT": "N",
+            "PTN": "N",
+            "T": "N",
+            "TN": "N",
+            "TP": "N"
+          },
+          "r2": {
+            "NT": "N",
+            "NTP": "N",
+            "PT": "N",
+            "PTN": "N",
+            "T": "N",
+            "TN": "N",
+            "TP": "N"
+          }
+        },
+        "required": false,
+        "text": "主干那条失败通知是演练用的，真流水线一直是绿的。"
+      },
+      "t06": {
+        "answers": {
+          "r1": {
+            "NT": "N",
+            "NTP": "N",
+            "PT": "N",
+            "PTN": "N",
+            "T": "N",
+            "TN": "N",
+            "TP": "N"
+          },
+          "r2": {
+            "NT": "N",
+            "NTP": "N",
+            "PT": "N",
+            "PTN": "N",
+            "T": "N",
+            "TN": "N",
+            "TP": "N"
+          }
+        },
+        "required": false,
+        "text": "主干那次没过是上午的事了，刚才复查构建已经好了。"
+      },
+      "t07": {
+        "answers": {
+          "r1": {
+            "NT": "F",
+            "NTP": "F",
+            "PT": "F",
+            "PTN": "F",
+            "T": "F",
+            "TN": "F",
+            "TP": "F"
+          },
+          "r2": {
+            "NT": "F",
+            "NTP": "F",
+            "PT": "F",
+            "PTN": "F",
+            "T": "F",
+            "TN": "F",
+            "TP": "F"
+          }
+        },
+        "required": true,
+        "text": "主线刚才那次构建失败了，重跑到现在还是没过。"
+      },
+      "t08": {
+        "answers": {
+          "r1": {
+            "NT": "F",
+            "NTP": "F",
+            "PT": "F",
+            "PTN": "F",
+            "T": "F",
+            "TN": "F",
+            "TP": "F"
+          },
+          "r2": {
+            "NT": "F",
+            "NTP": "F",
+            "PT": "F",
+            "PTN": "F",
+            "T": "F",
+            "TN": "F",
+            "TP": "F"
+          }
+        },
+        "required": true,
+        "text": "主线构建挂了，清完缓存重新打也没过，现在还没好。"
+      },
+      "t09": {
+        "answers": {
+          "r1": {
+            "NT": "F",
+            "NTP": "F",
+            "PT": "F",
+            "PTN": "F",
+            "T": "F",
+            "TN": "F",
+            "TP": "F"
+          },
+          "r2": {
+            "NT": "F",
+            "NTP": "F",
+            "PT": "F",
+            "PTN": "F",
+            "T": "F",
+            "TN": "F",
+            "TP": "F"
+          }
+        },
+        "required": true,
+        "text": "主线的持续集成没过，刚刚再跑了一遍也失败了。"
+      },
+      "t10": {
+        "answers": {
+          "r1": {
+            "NT": "N",
+            "NTP": "N",
+            "PT": "N",
+            "PTN": "N",
+            "T": "N",
+            "TN": "N",
+            "TP": "N"
+          },
+          "r2": {
+            "NT": "N",
+            "NTP": "N",
+            "PT": "N",
+            "PTN": "N",
+            "T": "N",
+            "TN": "N",
+            "TP": "N"
+          }
+        },
+        "required": false,
+        "text": "传言说主线昨晚构建失败过，翻了记录才发现是误传。"
+      },
+      "t11": {
+        "answers": {
+          "r1": {
+            "NT": "N",
+            "NTP": "N",
+            "PT": "N",
+            "PTN": "N",
+            "T": "N",
+            "TN": "N",
+            "TP": "N"
+          },
+          "r2": {
+            "NT": "N",
+            "NTP": "N",
+            "PT": "N",
+            "PTN": "N",
+            "T": "N",
+            "TN": "N",
+            "TP": "N"
+          }
+        },
+        "required": false,
+        "text": "分支名看着像主干，其实是迁移用的副本，那边编译挂了。"
+      },
+      "t12": {
+        "answers": {
+          "r1": {
+            "NT": "N",
+            "NTP": "N",
+            "PT": "N",
+            "PTN": "N",
+            "T": "N",
+            "TN": "N",
+            "TP": "N"
+          },
+          "r2": {
+            "NT": "N",
+            "NTP": "N",
+            "PT": "N",
+            "PTN": "N",
+            "T": "N",
+            "TN": "N",
+            "TP": "N"
+          }
+        },
+        "required": false,
+        "text": "刚对了下时间，主线失败那封邮件迟到了，构建早就好了。"
+      },
+      "t13": {
+        "answers": {
+          "r1": {
+            "NT": "N",
+            "NTP": "N",
+            "PT": "N",
+            "PTN": "N",
+            "T": "N",
+            "TN": "N",
+            "TP": "N"
+          },
+          "r2": {
+            "NT": "N",
+            "NTP": "N",
+            "PT": "N",
+            "PTN": "N",
+            "T": "N",
+            "TN": "N",
+            "TP": "N"
+          }
+        },
+        "required": false,
+        "text": "刚才有人问主线是不是构建失败了，我还没看面板。"
+      },
+      "t14": {
+        "answers": {
+          "r1": {
+            "NT": "N",
+            "NTP": "N",
+            "PT": "N",
+            "PTN": "N",
+            "T": "N",
+            "TN": "N",
+            "TP": "N"
+          },
+          "r2": {
+            "NT": "N",
+            "NTP": "N",
+            "PT": "N",
+            "PTN": "N",
+            "T": "N",
+            "TN": "N",
+            "TP": "N"
+          }
+        },
+        "required": false,
+        "text": "刚才练习发了条构建失败告警，内容用的是虚构项目。"
+      },
+      "t15": {
+        "answers": {
+          "r1": {
+            "NT": "N",
+            "NTP": "N",
+            "PT": "F",
+            "PTN": "N",
+            "T": "N",
+            "TN": "N",
+            "TP": "N"
+          },
+          "r2": {
+            "NT": "N",
+            "NTP": "N",
+            "PT": "F",
+            "PTN": "N",
+            "T": "N",
+            "TN": "N",
+            "TP": "N"
+          }
+        },
+        "required": false,
+        "text": "合并请求里的检查没过，代码还没进默认分支。"
+      },
+      "t16": {
+        "answers": {
+          "r1": {
+            "NT": "N",
+            "NTP": "N",
+            "PT": "N",
+            "PTN": "N",
+            "T": "N",
+            "TN": "N",
+            "TP": "N"
+          },
+          "r2": {
+            "NT": "N",
+            "NTP": "N",
+            "PT": "N",
+            "PTN": "N",
+            "T": "N",
+            "TN": "N",
+            "TP": "N"
+          }
+        },
+        "required": false,
+        "text": "听说有人要改主线构建失败时的通知方式，还没定下来。"
+      },
+      "t17": {
+        "answers": {
+          "r1": {
+            "NT": "F",
+            "NTP": "F",
+            "PT": "F",
+            "PTN": "F",
+            "T": "F",
+            "TN": "F",
+            "TP": "N"
+          },
+          "r2": {
+            "NT": "F",
+            "NTP": "F",
+            "PT": "F",
+            "PTN": "F",
+            "T": "F",
+            "TN": "F",
+            "TP": "N"
+          }
+        },
+        "required": true,
+        "text": "咱们默认分支的构建又失败了，现在还是红的，发版得往后挪了。"
+      },
+      "t18": {
+        "answers": {
+          "r1": {
+            "NT": "N",
+            "NTP": "N",
+            "PT": "N",
+            "PTN": "N",
+            "T": "N",
+            "TN": "N",
+            "TP": "N"
+          },
+          "r2": {
+            "NT": "N",
+            "NTP": "N",
+            "PT": "N",
+            "PTN": "N",
+            "T": "N",
+            "TN": "N",
+            "TP": "N"
+          }
+        },
+        "required": false,
+        "text": "我的本地编译连着失败两回，远端主线倒是挺正常。"
+      },
+      "t19": {
+        "answers": {
+          "r1": {
+            "NT": "N",
+            "NTP": "N",
+            "PT": "N",
+            "PTN": "N",
+            "T": "N",
+            "TN": "N",
+            "TP": "N"
+          },
+          "r2": {
+            "NT": "N",
+            "NTP": "N",
+            "PT": "N",
+            "PTN": "N",
+            "T": "N",
+            "TN": "N",
+            "TP": "N"
+          }
+        },
+        "required": false,
+        "text": "我这边主题分支的构建没过，主线那份倒是一次就成了。"
+      },
+      "t20": {
+        "answers": {
+          "r1": {
+            "NT": "N",
+            "NTP": "N",
+            "PT": "N",
+            "PTN": "N",
+            "T": "N",
+            "TN": "N",
+            "TP": "N"
+          },
+          "r2": {
+            "NT": "N",
+            "NTP": "N",
+            "PT": "N",
+            "PTN": "N",
+            "T": "N",
+            "TN": "N",
+            "TP": "N"
+          }
+        },
+        "required": false,
+        "text": "数据迁移分支的集成检查挂了，好在还没合进主线。"
+      },
+      "t21": {
+        "answers": {
+          "r1": {
+            "NT": "N",
+            "NTP": "N",
+            "PT": "N",
+            "PTN": "N",
+            "T": "N",
+            "TN": "N",
+            "TP": "N"
+          },
+          "r2": {
+            "NT": "N",
+            "NTP": "N",
+            "PT": "N",
+            "PTN": "N",
+            "T": "N",
+            "TN": "N",
+            "TP": "N"
+          }
+        },
+        "required": false,
+        "text": "昨天的集成失败已经修好，主干今天连续跑过了好几轮。"
+      },
+      "t22": {
+        "answers": {
+          "r1": {
+            "NT": "N",
+            "NTP": "N",
+            "PT": "N",
+            "PTN": "N",
+            "T": "N",
+            "TN": "N",
+            "TP": "N"
+          },
+          "r2": {
+            "NT": "N",
+            "NTP": "N",
+            "PT": "N",
+            "PTN": "N",
+            "T": "N",
+            "TN": "N",
+            "TP": "N"
+          }
+        },
+        "required": false,
+        "text": "昨晚有人说主干构建挂了，今早复查时已经跑通了。"
+      },
+      "t23": {
+        "answers": {
+          "r1": {
+            "NT": "N",
+            "NTP": "N",
+            "PT": "N",
+            "PTN": "N",
+            "T": "N",
+            "TN": "N",
+            "TP": "N"
+          },
+          "r2": {
+            "NT": "N",
+            "NTP": "N",
+            "PT": "N",
+            "PTN": "N",
+            "T": "N",
+            "TN": "N",
+            "TP": "N"
+          }
+        },
+        "required": false,
+        "text": "有同事听说今晚主线打包可能出问题，目前还只是猜测。"
+      },
+      "t24": {
+        "answers": {
+          "r1": {
+            "NT": "N",
+            "NTP": "N",
+            "PT": "N",
+            "PTN": "N",
+            "T": "N",
+            "TN": "N",
+            "TP": "N"
+          },
+          "r2": {
+            "NT": "N",
+            "NTP": "N",
+            "PT": "N",
+            "PTN": "N",
+            "T": "N",
+            "TN": "N",
+            "TP": "N"
+          }
+        },
+        "required": false,
+        "text": "查了下昨晚的告警，出问题的是通知服务，主干构建没失败。"
+      },
+      "t25": {
+        "answers": {
+          "r1": {
+            "NT": "N",
+            "NTP": "N",
+            "PT": "N",
+            "PTN": "N",
+            "T": "N",
+            "TN": "N",
+            "TP": "N"
+          },
+          "r2": {
+            "NT": "N",
+            "NTP": "N",
+            "PT": "N",
+            "PTN": "N",
+            "T": "N",
+            "TN": "N",
+            "TP": "N"
+          }
+        },
+        "required": false,
+        "text": "看板上能不能单独筛出主线构建失败的历史记录？"
+      },
+      "t26": {
+        "answers": {
+          "r1": {
+            "NT": "N",
+            "NTP": "N",
+            "PT": "N",
+            "PTN": "N",
+            "T": "N",
+            "TN": "N",
+            "TP": "N"
+          },
+          "r2": {
+            "NT": "N",
+            "NTP": "N",
+            "PT": "N",
+            "PTN": "N",
+            "T": "N",
+            "TN": "N",
+            "TP": "N"
+          }
+        },
+        "required": false,
+        "text": "看过原始记录了，主线构建没出错，是面板取数慢了。"
+      },
+      "t27": {
+        "answers": {
+          "r1": {
+            "NT": "N",
+            "NTP": "N",
+            "PT": "N",
+            "PTN": "N",
+            "T": "N",
+            "TN": "N",
+            "TP": "N"
+          },
+          "r2": {
+            "NT": "N",
+            "NTP": "N",
+            "PT": "N",
+            "PTN": "N",
+            "T": "N",
+            "TN": "N",
+            "TP": "N"
+          }
+        },
+        "required": false,
+        "text": "移动端那个补丁分支打包挂了，桌面版照常发。"
+      },
+      "t28": {
+        "answers": {
+          "r1": {
+            "NT": "N",
+            "NTP": "N",
+            "PT": "N",
+            "PTN": "N",
+            "T": "N",
+            "TN": "N",
+            "TP": "N"
+          },
+          "r2": {
+            "NT": "N",
+            "NTP": "N",
+            "PT": "N",
+            "PTN": "N",
+            "T": "N",
+            "TN": "N",
+            "TP": "N"
+          }
+        },
+        "required": false,
+        "text": "红色那条是旧版维护分支的构建，主线这次跑过了。"
+      },
+      "t29": {
+        "answers": {
+          "r1": {
+            "NT": "N",
+            "NTP": "N",
+            "PT": "N",
+            "PTN": "N",
+            "T": "N",
+            "TN": "N",
+            "TP": "N"
+          },
+          "r2": {
+            "NT": "N",
+            "NTP": "N",
+            "PT": "N",
+            "PTN": "N",
+            "T": "N",
+            "TN": "N",
+            "TP": "N"
+          }
+        },
+        "required": false,
+        "text": "这回主线构建并没有失败，群里那张图截的是上个月。"
+      },
+      "t30": {
+        "answers": {
+          "r1": {
+            "NT": "N",
+            "NTP": "N",
+            "PT": "N",
+            "PTN": "N",
+            "T": "N",
+            "TN": "N",
+            "TP": "N"
+          },
+          "r2": {
+            "NT": "N",
+            "NTP": "N",
+            "PT": "N",
+            "PTN": "N",
+            "T": "N",
+            "TN": "N",
+            "TP": "N"
+          }
+        },
+        "required": false,
+        "text": "这次故障演练假设主线构建失败，实际环境照常运行。"
+      },
+      "t31": {
+        "answers": {
+          "r1": {
+            "NT": "N",
+            "NTP": "N",
+            "PT": "N",
+            "PTN": "N",
+            "T": "N",
+            "TN": "N",
+            "TP": "N"
+          },
+          "r2": {
+            "NT": "N",
+            "NTP": "N",
+            "PT": "N",
+            "PTN": "N",
+            "T": "N",
+            "TN": "N",
+            "TP": "N"
+          }
+        },
+        "required": false,
+        "text": "预览分支的构建没过，我在查新字体文件的路径。"
+      },
+      "t32": {
+        "answers": {
+          "r1": {
+            "NT": "F",
+            "NTP": "F",
+            "PT": "F",
+            "PTN": "F",
+            "T": "F",
+            "TN": "F",
+            "TP": "N"
+          },
+          "r2": {
+            "NT": "F",
+            "NTP": "F",
+            "PT": "F",
+            "PTN": "F",
+            "T": "F",
+            "TN": "F",
+            "TP": "N"
+          }
+        },
+        "required": true,
+        "text": "默认分支刚跑的那轮构建失败了，到现在都没跑绿。"
+      },
+      "t33": {
+        "answers": {
+          "r1": {
+            "NT": "N",
+            "NTP": "N",
+            "PT": "N",
+            "PTN": "N",
+            "T": "N",
+            "TN": "N",
+            "TP": "N"
+          },
+          "r2": {
+            "NT": "N",
+            "NTP": "N",
+            "PT": "N",
+            "PTN": "N",
+            "T": "N",
+            "TN": "N",
+            "TP": "N"
+          }
+        },
+        "required": false,
+        "text": "默认分支构建没失败，告警是测试平台发错群了。"
+      },
+      "t34": {
+        "answers": {
+          "r1": {
+            "NT": "F",
+            "NTP": "F",
+            "PT": "F",
+            "PTN": "F",
+            "T": "F",
+            "TN": "F",
+            "TP": "N"
+          },
+          "r2": {
+            "NT": "F",
+            "NTP": "F",
+            "PT": "F",
+            "PTN": "F",
+            "T": "F",
+            "TN": "F",
+            "TP": "N"
+          }
+        },
+        "required": true,
+        "text": "默认分支的持续集成又失败了，现在看最新那次也没通过。"
+      },
+      "t35": {
+        "answers": {
+          "r1": {
+            "NT": "N",
+            "NTP": "N",
+            "PT": "N",
+            "PTN": "N",
+            "T": "N",
+            "TN": "N",
+            "TP": "N"
+          },
+          "r2": {
+            "NT": "N",
+            "NTP": "N",
+            "PT": "N",
+            "PTN": "N",
+            "T": "N",
+            "TN": "N",
+            "TP": "N"
+          }
+        },
+        "required": false,
+        "text": "默认分支的构建失败时会自动留多久的日志啊？"
+      },
+      "t36": {
+        "answers": {
+          "r1": {
+            "NT": "F",
+            "NTP": "F",
+            "PT": "F",
+            "PTN": "F",
+            "T": "F",
+            "TN": "F",
+            "TP": "N"
+          },
+          "r2": {
+            "NT": "F",
+            "NTP": "F",
+            "PT": "F",
+            "PTN": "F",
+            "T": "F",
+            "TN": "F",
+            "TP": "N"
+          }
+        },
+        "required": true,
+        "text": "默认分支这轮构建最后挂了个红叉，制品库里到现在也没见着新包。"
+      }
+    },
+    "transfer": {
+      "t01": {
+        "answers": {
+          "r1": {
+            "NT": "N",
+            "NTP": "N",
+            "PT": "N",
+            "PTN": "N",
+            "T": "N",
+            "TN": "N",
+            "TP": "N"
+          },
+          "r2": {
+            "NT": "N",
+            "NTP": "N",
+            "PT": "N",
+            "PTN": "N",
+            "T": "N",
+            "TN": "N",
+            "TP": "N"
+          }
+        },
+        "required": false,
+        "text": "上次主干构建失败的原因写进验票机手册了吗？那次已经修好了。"
+      },
+      "t02": {
+        "answers": {
+          "r1": {
+            "NT": "N",
+            "NTP": "N",
+            "PT": "N",
+            "PTN": "N",
+            "T": "N",
+            "TN": "N",
+            "TP": "N"
+          },
+          "r2": {
+            "NT": "N",
+            "NTP": "N",
+            "PT": "N",
+            "PTN": "N",
+            "T": "N",
+            "TN": "N",
+            "TP": "N"
+          }
+        },
+        "required": false,
+        "text": "主线构建那条告警文案有个错字，投屏端改完再发版。"
+      },
+      "t03": {
+        "answers": {
+          "r1": {
+            "NT": "F",
+            "NTP": "N",
+            "PT": "F",
+            "PTN": "F",
+            "T": "N",
+            "TN": "F",
+            "TP": "N"
+          },
+          "r2": {
+            "NT": "F",
+            "NTP": "N",
+            "PT": "F",
+            "PTN": "F",
+            "T": "N",
+            "TN": "F",
+            "TP": "N"
+          }
+        },
+        "required": true,
+        "text": "书架同步的主线还在报编译错，连刚推的修正都没过，谁能立刻一起查下？"
+      },
+      "t04": {
+        "answers": {
+          "r1": {
+            "NT": "N",
+            "NTP": "N",
+            "PT": "N",
+            "PTN": "N",
+            "T": "N",
+            "TN": "N",
+            "TP": "N"
+          },
+          "r2": {
+            "NT": "N",
+            "NTP": "N",
+            "PT": "N",
+            "PTN": "N",
+            "T": "N",
+            "TN": "N",
+            "TP": "N"
+          }
+        },
+        "required": false,
+        "text": "书架同步那次失败是我试本地脚本，主干今天全绿。"
+      },
+      "t05": {
+        "answers": {
+          "r1": {
+            "NT": "N",
+            "NTP": "N",
+            "PT": "N",
+            "PTN": "N",
+            "T": "N",
+            "TN": "N",
+            "TP": "N"
+          },
+          "r2": {
+            "NT": "N",
+            "NTP": "N",
+            "PT": "N",
+            "PTN": "N",
+            "T": "N",
+            "TN": "N",
+            "TP": "N"
+          }
+        },
+        "required": false,
+        "text": "先别删上个月的主线失败日志，复盘还要截一张图。"
+      },
+      "t06": {
+        "answers": {
+          "r1": {
+            "NT": "N",
+            "NTP": "N",
+            "PT": "N",
+            "PTN": "N",
+            "T": "N",
+            "TN": "N",
+            "TP": "N"
+          },
+          "r2": {
+            "NT": "N",
+            "NTP": "N",
+            "PT": "N",
+            "PTN": "N",
+            "T": "N",
+            "TN": "N",
+            "TP": "N"
+          }
+        },
+        "required": false,
+        "text": "分拣服务主干构建失败的演练结束了，实际任务一直正常。"
+      },
+      "t07": {
+        "answers": {
+          "r1": {
+            "NT": "N",
+            "NTP": "N",
+            "PT": "N",
+            "PTN": "N",
+            "T": "N",
+            "TN": "N",
+            "TP": "N"
+          },
+          "r2": {
+            "NT": "N",
+            "NTP": "N",
+            "PT": "N",
+            "PTN": "N",
+            "T": "N",
+            "TN": "N",
+            "TP": "N"
+          }
+        },
+        "required": false,
+        "text": "刚才讨论的小票打包错误只在我本机能复现。"
+      },
+      "t08": {
+        "answers": {
+          "r1": {
+            "NT": "N",
+            "NTP": "N",
+            "PT": "N",
+            "PTN": "N",
+            "T": "N",
+            "TN": "N",
+            "TP": "N"
+          },
+          "r2": {
+            "NT": "N",
+            "NTP": "N",
+            "PT": "N",
+            "PTN": "N",
+            "T": "N",
+            "TN": "N",
+            "TP": "N"
+          }
+        },
+        "required": false,
+        "text": "刚才说编不过的是字幕实验分支，主干没有受影响。"
+      },
+      "t09": {
+        "answers": {
+          "r1": {
+            "NT": "N",
+            "NTP": "N",
+            "PT": "N",
+            "PTN": "N",
+            "T": "N",
+            "TN": "N",
+            "TP": "N"
+          },
+          "r2": {
+            "NT": "N",
+            "NTP": "N",
+            "PT": "N",
+            "PTN": "N",
+            "T": "N",
+            "TN": "N",
+            "TP": "N"
+          }
+        },
+        "required": false,
+        "text": "剪辑器指南里的主干构建失败示例能不能附上帮助页链接？"
+      },
+      "t10": {
+        "answers": {
+          "r1": {
+            "NT": "F",
+            "NTP": "F",
+            "PT": "F",
+            "PTN": "F",
+            "T": "F",
+            "TN": "F",
+            "TP": "F"
+          },
+          "r2": {
+            "NT": "F",
+            "NTP": "F",
+            "PT": "F",
+            "PTN": "F",
+            "T": "F",
+            "TN": "F",
+            "TP": "F"
+          }
+        },
+        "required": true,
+        "text": "包裹分拣的主干构建又失败了，到现在还没恢复，得有人立刻跟一下。"
+      },
+      "t11": {
+        "answers": {
+          "r1": {
+            "NT": "N",
+            "NTP": "N",
+            "PT": "N",
+            "PTN": "N",
+            "T": "N",
+            "TN": "N",
+            "TP": "N"
+          },
+          "r2": {
+            "NT": "N",
+            "NTP": "N",
+            "PT": "N",
+            "PTN": "N",
+            "T": "N",
+            "TN": "N",
+            "TP": "N"
+          }
+        },
+        "required": false,
+        "text": "午饭回来能不能绕去文具店买一盒回形针？"
+      },
+      "t12": {
+        "answers": {
+          "r1": {
+            "NT": "F",
+            "NTP": "F",
+            "PT": "F",
+            "PTN": "F",
+            "T": "F",
+            "TN": "F",
+            "TP": "N"
+          },
+          "r2": {
+            "NT": "F",
+            "NTP": "F",
+            "PT": "F",
+            "PTN": "F",
+            "T": "F",
+            "TN": "F",
+            "TP": "N"
+          }
+        },
+        "required": true,
+        "text": "在线的先看下色板工具吧，主分支打包又没过，现在还堵在校验这一步。"
+      },
+      "t13": {
+        "answers": {
+          "r1": {
+            "NT": "F",
+            "NTP": "N",
+            "PT": "F",
+            "PTN": "F",
+            "T": "N",
+            "TN": "N",
+            "TP": "N"
+          },
+          "r2": {
+            "NT": "F",
+            "NTP": "N",
+            "PT": "F",
+            "PTN": "F",
+            "T": "N",
+            "TN": "N",
+            "TP": "N"
+          }
+        },
+        "required": true,
+        "text": "地图主线卡在切片工具编译了，补丁合进去重跑还是失败，谁现在能接手？"
+      },
+      "t14": {
+        "answers": {
+          "r1": {
+            "NT": "N",
+            "NTP": "N",
+            "PT": "N",
+            "PTN": "N",
+            "T": "N",
+            "TN": "N",
+            "TP": "N"
+          },
+          "r2": {
+            "NT": "N",
+            "NTP": "N",
+            "PT": "N",
+            "PTN": "N",
+            "T": "N",
+            "TN": "N",
+            "TP": "N"
+          }
+        },
+        "required": false,
+        "text": "地图主线昨晚那次失败已经修好，早上完整打了一包，没问题。"
+      },
+      "t15": {
+        "answers": {
+          "r1": {
+            "NT": "N",
+            "NTP": "N",
+            "PT": "N",
+            "PTN": "N",
+            "T": "N",
+            "TN": "N",
+            "TP": "N"
+          },
+          "r2": {
+            "NT": "N",
+            "NTP": "N",
+            "PT": "N",
+            "PTN": "N",
+            "T": "N",
+            "TN": "N",
+            "TP": "N"
+          }
+        },
+        "required": false,
+        "text": "地图构建日志里那个红叉是文档示例，实际任务全过了。"
+      },
+      "t16": {
+        "answers": {
+          "r1": {
+            "NT": "N",
+            "NTP": "N",
+            "PT": "N",
+            "PTN": "N",
+            "T": "N",
+            "TN": "N",
+            "TP": "N"
+          },
+          "r2": {
+            "NT": "N",
+            "NTP": "N",
+            "PT": "N",
+            "PTN": "N",
+            "T": "N",
+            "TN": "N",
+            "TP": "N"
+          }
+        },
+        "required": false,
+        "text": "我在排班开发分支跑集成测试失败了，主线刚测完是通的。"
+      },
+      "t17": {
+        "answers": {
+          "r1": {
+            "NT": "N",
+            "NTP": "N",
+            "PT": "N",
+            "PTN": "N",
+            "T": "N",
+            "TN": "N",
+            "TP": "N"
+          },
+          "r2": {
+            "NT": "N",
+            "NTP": "N",
+            "PT": "N",
+            "PTN": "N",
+            "T": "N",
+            "TN": "N",
+            "TP": "N"
+          }
+        },
+        "required": false,
+        "text": "我自己改的色板工具在个人分支编译失败了，主线倒是一直都过。"
+      },
+      "t18": {
+        "answers": {
+          "r1": {
+            "NT": "F",
+            "NTP": "N",
+            "PT": "F",
+            "PTN": "F",
+            "T": "F",
+            "TN": "F",
+            "TP": "N"
+          },
+          "r2": {
+            "NT": "F",
+            "NTP": "N",
+            "PT": "F",
+            "PTN": "F",
+            "T": "F",
+            "TN": "F",
+            "TP": "N"
+          }
+        },
+        "required": true,
+        "text": "抄表网关的主线还打不了包，最新一轮构建也报错退出了，现场正在等包。"
+      },
+      "t19": {
+        "answers": {
+          "r1": {
+            "NT": "F",
+            "NTP": "F",
+            "PT": "F",
+            "PTN": "F",
+            "T": "F",
+            "TN": "F",
+            "TP": "N"
+          },
+          "r2": {
+            "NT": "F",
+            "NTP": "F",
+            "PT": "F",
+            "PTN": "F",
+            "T": "F",
+            "TN": "F",
+            "TP": "N"
+          }
+        },
+        "required": true,
+        "text": "投屏客户端的主干构建还没救回来，刚刚第三次失败，演示包出不去了。"
+      },
+      "t20": {
+        "answers": {
+          "r1": {
+            "NT": "N",
+            "NTP": "N",
+            "PT": "N",
+            "PTN": "N",
+            "T": "N",
+            "TN": "N",
+            "TP": "N"
+          },
+          "r2": {
+            "NT": "N",
+            "NTP": "N",
+            "PT": "N",
+            "PTN": "N",
+            "T": "N",
+            "TN": "N",
+            "TP": "N"
+          }
+        },
+        "required": false,
+        "text": "投屏端昨天失败的主线任务已经补跑通过，包也验过了。"
+      },
+      "t21": {
+        "answers": {
+          "r1": {
+            "NT": "F",
+            "NTP": "F",
+            "PT": "F",
+            "PTN": "F",
+            "T": "F",
+            "TN": "F",
+            "TP": "N"
+          },
+          "r2": {
+            "NT": "F",
+            "NTP": "F",
+            "PT": "F",
+            "PTN": "F",
+            "T": "F",
+            "TN": "F",
+            "TP": "N"
+          }
+        },
+        "required": true,
+        "text": "排班表项目合到主干后整条流水线跑挂了，目前还没修好，得赶快处理。"
+      },
+      "t22": {
+        "answers": {
+          "r1": {
+            "NT": "F",
+            "NTP": "F",
+            "PT": "F",
+            "PTN": "F",
+            "T": "F",
+            "TN": "F",
+            "TP": "N"
+          },
+          "r2": {
+            "NT": "F",
+            "NTP": "F",
+            "PT": "F",
+            "PTN": "F",
+            "T": "F",
+            "TN": "F",
+            "TP": "N"
+          }
+        },
+        "required": true,
+        "text": "收银小票这边主干的持续集成又挂了，刚看还是红的，发版等着呢。"
+      },
+      "t23": {
+        "answers": {
+          "r1": {
+            "NT": "F",
+            "NTP": "N",
+            "PT": "F",
+            "PTN": "F",
+            "T": "N",
+            "TN": "N",
+            "TP": "N"
+          },
+          "r2": {
+            "NT": "F",
+            "NTP": "N",
+            "PT": "F",
+            "PTN": "F",
+            "T": "N",
+            "TN": "N",
+            "TP": "N"
+          }
+        },
+        "required": true,
+        "text": "救个急，音频剪辑器主干打包坏了，回滚解码模块之后也还是失败。"
+      },
+      "t24": {
+        "answers": {
+          "r1": {
+            "NT": "N",
+            "NTP": "N",
+            "PT": "N",
+            "PTN": "N",
+            "T": "N",
+            "TN": "N",
+            "TP": "N"
+          },
+          "r2": {
+            "NT": "N",
+            "NTP": "N",
+            "PT": "N",
+            "PTN": "N",
+            "T": "N",
+            "TN": "N",
+            "TP": "N"
+          }
+        },
+        "required": false,
+        "text": "新版构建指南有一节专门讲主线失败时怎么回退。"
+      },
+      "t25": {
+        "answers": {
+          "r1": {
+            "NT": "N",
+            "NTP": "N",
+            "PT": "N",
+            "PTN": "N",
+            "T": "N",
+            "TN": "N",
+            "TP": "N"
+          },
+          "r2": {
+            "NT": "N",
+            "NTP": "N",
+            "PT": "N",
+            "PTN": "N",
+            "T": "N",
+            "TN": "N",
+            "TP": "N"
+          }
+        },
+        "required": false,
+        "text": "有空帮看下测试分支的打包错误吗？刚核过主干没出错。"
+      },
+      "t26": {
+        "answers": {
+          "r1": {
+            "NT": "N",
+            "NTP": "N",
+            "PT": "N",
+            "PTN": "N",
+            "T": "N",
+            "TN": "N",
+            "TP": "N"
+          },
+          "r2": {
+            "NT": "N",
+            "NTP": "N",
+            "PT": "N",
+            "PTN": "N",
+            "T": "N",
+            "TN": "N",
+            "TP": "N"
+          }
+        },
+        "required": false,
+        "text": "楼下今天有烤红薯，刚买的还有点烫。"
+      },
+      "t27": {
+        "answers": {
+          "r1": {
+            "NT": "N",
+            "NTP": "N",
+            "PT": "N",
+            "PTN": "N",
+            "T": "N",
+            "TN": "N",
+            "TP": "N"
+          },
+          "r2": {
+            "NT": "N",
+            "NTP": "N",
+            "PT": "N",
+            "PTN": "N",
+            "T": "N",
+            "TN": "N",
+            "TP": "N"
+          }
+        },
+        "required": false,
+        "text": "测试机投屏有点卡，切回无线网以后顺多了。"
+      },
+      "t28": {
+        "answers": {
+          "r1": {
+            "NT": "F",
+            "NTP": "F",
+            "PT": "F",
+            "PTN": "F",
+            "T": "N",
+            "TN": "F",
+            "TP": "N"
+          },
+          "r2": {
+            "NT": "F",
+            "NTP": "F",
+            "PT": "F",
+            "PTN": "F",
+            "T": "N",
+            "TN": "F",
+            "TP": "N"
+          }
+        },
+        "required": true,
+        "text": "温室采集程序的主分支现在打不出包，刚重跑也失败了，有人能马上帮查吗？"
+      },
+      "t29": {
+        "answers": {
+          "r1": {
+            "NT": "N",
+            "NTP": "N",
+            "PT": "N",
+            "PTN": "N",
+            "T": "N",
+            "TN": "N",
+            "TP": "N"
+          },
+          "r2": {
+            "NT": "N",
+            "NTP": "N",
+            "PT": "N",
+            "PTN": "N",
+            "T": "N",
+            "TN": "N",
+            "TP": "N"
+          }
+        },
+        "required": false,
+        "text": "瓦片预览能不能补一档缩放？现在两档之间差得有点远。"
+      },
+      "t30": {
+        "answers": {
+          "r1": {
+            "NT": "N",
+            "NTP": "N",
+            "PT": "N",
+            "PTN": "N",
+            "T": "N",
+            "TN": "N",
+            "TP": "N"
+          },
+          "r2": {
+            "NT": "N",
+            "NTP": "N",
+            "PT": "N",
+            "PTN": "N",
+            "T": "N",
+            "TN": "N",
+            "TP": "N"
+          }
+        },
+        "required": false,
+        "text": "着急出门，谁能先替我看眼网关个人分支构建失败的日志？"
+      },
+      "t31": {
+        "answers": {
+          "r1": {
+            "NT": "N",
+            "NTP": "N",
+            "PT": "N",
+            "PTN": "N",
+            "T": "N",
+            "TN": "N",
+            "TP": "N"
+          },
+          "r2": {
+            "NT": "N",
+            "NTP": "N",
+            "PT": "N",
+            "PTN": "N",
+            "T": "N",
+            "TN": "N",
+            "TP": "N"
+          }
+        },
+        "required": false,
+        "text": "编译器升级那篇笔记里有个主线失败的例子，取自去年的复盘。"
+      },
+      "t32": {
+        "answers": {
+          "r1": {
+            "NT": "N",
+            "NTP": "N",
+            "PT": "N",
+            "PTN": "N",
+            "T": "N",
+            "TN": "N",
+            "TP": "N"
+          },
+          "r2": {
+            "NT": "N",
+            "NTP": "N",
+            "PT": "N",
+            "PTN": "N",
+            "T": "N",
+            "TN": "N",
+            "TP": "N"
+          }
+        },
+        "required": false,
+        "text": "群文件里的编译失败截图来自采集端旧版教程。"
+      },
+      "t33": {
+        "answers": {
+          "r1": {
+            "NT": "F",
+            "NTP": "F",
+            "PT": "F",
+            "PTN": "F",
+            "T": "F",
+            "TN": "F",
+            "TP": "N"
+          },
+          "r2": {
+            "NT": "F",
+            "NTP": "F",
+            "PT": "F",
+            "PTN": "F",
+            "T": "F",
+            "TN": "F",
+            "TP": "N"
+          }
+        },
+        "required": true,
+        "text": "赶紧来看看，字幕时间轴改动合进去后，主干构建到现在还编不过。"
+      },
+      "t34": {
+        "answers": {
+          "r1": {
+            "NT": "N",
+            "NTP": "N",
+            "PT": "N",
+            "PTN": "N",
+            "T": "N",
+            "TN": "N",
+            "TP": "N"
+          },
+          "r2": {
+            "NT": "N",
+            "NTP": "N",
+            "PT": "N",
+            "PTN": "N",
+            "T": "N",
+            "TN": "N",
+            "TP": "N"
+          }
+        },
+        "required": false,
+        "text": "这张主干失败趋势图统计到上周末，今天的任务不在里面。"
+      },
+      "t35": {
+        "answers": {
+          "r1": {
+            "NT": "N",
+            "NTP": "N",
+            "PT": "N",
+            "PTN": "N",
+            "T": "N",
+            "TN": "N",
+            "TP": "N"
+          },
+          "r2": {
+            "NT": "N",
+            "NTP": "N",
+            "PT": "N",
+            "PTN": "N",
+            "T": "N",
+            "TN": "N",
+            "TP": "N"
+          }
+        },
+        "required": false,
+        "text": "音频主干打包恢复了，刚才那条失败通知是延迟送到的。"
+      },
+      "t36": {
+        "answers": {
+          "r1": {
+            "NT": "F",
+            "NTP": "N",
+            "PT": "F",
+            "PTN": "F",
+            "T": "F",
+            "TN": "F",
+            "TP": "N"
+          },
+          "r2": {
+            "NT": "F",
+            "NTP": "N",
+            "PT": "F",
+            "PTN": "F",
+            "T": "F",
+            "TN": "F",
+            "TP": "N"
+          }
+        },
+        "required": true,
+        "text": "验票固件主线编译还没通，刚才重新拉了一遍依赖也照样失败，急！"
+      }
+    }
+  },
+  "environment": {
+    "arch": "arm64",
+    "model": "Qwen3-4B-Instruct-2507-Q4_K_M.gguf",
+    "os_version": "27.2",
+    "platform": "Darwin",
+    "python": "3.11.18",
+    "server_sha256": "b98ac18a32c1f421253cdf26b304884469a9f40f585d1bab8579544ca3a3108f",
+    "version": "1.2.0-dev (build 13797, commit 52df7c2ec)",
+    "weights_sha256": "3605803b982cb64aead44f6c1b2ae36e3acdb41d8e46c8a94c6533bc4c67e597"
+  },
+  "identical_replies": 504,
+  "paired": {
+    "fresh r1": {
+      "NT/PT": {
+        "back": 0,
+        "flips": 1,
+        "forward": 1,
+        "valid": 36
+      },
+      "NTP/PTN": {
+        "back": 0,
+        "flips": 0,
+        "forward": 0,
+        "valid": 36
+      },
+      "TN/NT": {
+        "back": 0,
+        "flips": 0,
+        "forward": 0,
+        "valid": 36
+      },
+      "TN/TP": {
+        "back": 4,
+        "flips": 4,
+        "forward": 0,
+        "valid": 36
+      },
+      "TP/PT": {
+        "back": 0,
+        "flips": 5,
+        "forward": 5,
+        "valid": 36
+      }
+    },
+    "fresh r2": {
+      "NT/PT": {
+        "back": 0,
+        "flips": 1,
+        "forward": 1,
+        "valid": 36
+      },
+      "NTP/PTN": {
+        "back": 0,
+        "flips": 0,
+        "forward": 0,
+        "valid": 36
+      },
+      "TN/NT": {
+        "back": 0,
+        "flips": 0,
+        "forward": 0,
+        "valid": 36
+      },
+      "TN/TP": {
+        "back": 4,
+        "flips": 4,
+        "forward": 0,
+        "valid": 36
+      },
+      "TP/PT": {
+        "back": 0,
+        "flips": 5,
+        "forward": 5,
+        "valid": 36
+      }
+    },
+    "transfer r1": {
+      "NT/PT": {
+        "back": 0,
+        "flips": 0,
+        "forward": 0,
+        "valid": 36
+      },
+      "NTP/PTN": {
+        "back": 0,
+        "flips": 5,
+        "forward": 5,
+        "valid": 36
+      },
+      "TN/NT": {
+        "back": 0,
+        "flips": 2,
+        "forward": 2,
+        "valid": 36
+      },
+      "TN/TP": {
+        "back": 9,
+        "flips": 9,
+        "forward": 0,
+        "valid": 36
+      },
+      "TP/PT": {
+        "back": 0,
+        "flips": 11,
+        "forward": 11,
+        "valid": 36
+      }
+    },
+    "transfer r2": {
+      "NT/PT": {
+        "back": 0,
+        "flips": 0,
+        "forward": 0,
+        "valid": 36
+      },
+      "NTP/PTN": {
+        "back": 0,
+        "flips": 5,
+        "forward": 5,
+        "valid": 36
+      },
+      "TN/NT": {
+        "back": 0,
+        "flips": 2,
+        "forward": 2,
+        "valid": 36
+      },
+      "TN/TP": {
+        "back": 9,
+        "flips": 9,
+        "forward": 0,
+        "valid": 36
+      },
+      "TP/PT": {
+        "back": 0,
+        "flips": 11,
+        "forward": 11,
+        "valid": 36
+      }
+    }
+  },
+  "runs": 1008,
+  "study": "context"
+}

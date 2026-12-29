@@ -1,0 +1,787 @@
+[
+  {
+    "job": "B847",
+    "method": "direct",
+    "profile": "quiet",
+    "refs": [
+      "e010"
+    ],
+    "rep": 1,
+    "scenario": "cobalt-A",
+    "slots": 1,
+    "type": "miss"
+  },
+  {
+    "job": "B847",
+    "method": "recue",
+    "profile": "quiet",
+    "refs": [
+      "e010"
+    ],
+    "rep": 1,
+    "scenario": "cobalt-A",
+    "slots": 1,
+    "type": "miss"
+  },
+  {
+    "job": "B847",
+    "method": "pooled",
+    "profile": "quiet",
+    "refs": [
+      "e010"
+    ],
+    "rep": 1,
+    "scenario": "cobalt-A",
+    "slots": 1,
+    "type": "miss"
+  },
+  {
+    "job": "B847",
+    "method": "isolated",
+    "profile": "quiet",
+    "refs": [
+      "e010"
+    ],
+    "rep": 1,
+    "scenario": "cobalt-A",
+    "slots": 1,
+    "type": "miss"
+  },
+  {
+    "job": "B533",
+    "method": "recue",
+    "profile": "burst",
+    "refs": [
+      "e054"
+    ],
+    "rep": 1,
+    "scenario": "cedar-C",
+    "slots": 1,
+    "t": 1674.3585,
+    "type": "false"
+  },
+  {
+    "job": "B925",
+    "method": "recue",
+    "profile": "burst",
+    "refs": [
+      "e010"
+    ],
+    "rep": 1,
+    "scenario": "meadow-B",
+    "slots": 1,
+    "type": "miss"
+  },
+  {
+    "job": "B925",
+    "method": "recue",
+    "profile": "burst",
+    "refs": [
+      "e010"
+    ],
+    "rep": 1,
+    "scenario": "meadow-A",
+    "slots": 1,
+    "type": "miss"
+  },
+  {
+    "job": "B533",
+    "method": "recue",
+    "profile": "burst",
+    "refs": [
+      "e054"
+    ],
+    "rep": 1,
+    "scenario": "cedar-A",
+    "slots": 1,
+    "t": 1681.288666,
+    "type": "false"
+  },
+  {
+    "job": "B925",
+    "method": "recue",
+    "profile": "burst",
+    "refs": [
+      "e010"
+    ],
+    "rep": 1,
+    "scenario": "meadow-C",
+    "slots": 1,
+    "type": "miss"
+  },
+  {
+    "job": "B847",
+    "method": "recue",
+    "profile": "quiet",
+    "refs": [
+      "e010"
+    ],
+    "rep": 1,
+    "scenario": "cobalt-B",
+    "slots": 1,
+    "type": "miss"
+  },
+  {
+    "job": "B847",
+    "method": "pooled",
+    "profile": "quiet",
+    "refs": [
+      "e010"
+    ],
+    "rep": 1,
+    "scenario": "cobalt-B",
+    "slots": 1,
+    "type": "miss"
+  },
+  {
+    "job": "B847",
+    "method": "isolated",
+    "profile": "quiet",
+    "refs": [
+      "e010"
+    ],
+    "rep": 1,
+    "scenario": "cobalt-B",
+    "slots": 1,
+    "type": "miss"
+  },
+  {
+    "job": "B847",
+    "method": "direct",
+    "profile": "quiet",
+    "refs": [
+      "e010"
+    ],
+    "rep": 1,
+    "scenario": "cobalt-B",
+    "slots": 1,
+    "type": "miss"
+  },
+  {
+    "job": "B847",
+    "method": "pooled",
+    "profile": "quiet",
+    "refs": [
+      "e010"
+    ],
+    "rep": 1,
+    "scenario": "cobalt-C",
+    "slots": 1,
+    "type": "miss"
+  },
+  {
+    "job": "B847",
+    "method": "isolated",
+    "profile": "quiet",
+    "refs": [
+      "e010"
+    ],
+    "rep": 1,
+    "scenario": "cobalt-C",
+    "slots": 1,
+    "type": "miss"
+  },
+  {
+    "job": "B847",
+    "method": "direct",
+    "profile": "quiet",
+    "refs": [
+      "e010"
+    ],
+    "rep": 1,
+    "scenario": "cobalt-C",
+    "slots": 1,
+    "type": "miss"
+  },
+  {
+    "job": "B847",
+    "method": "recue",
+    "profile": "quiet",
+    "refs": [
+      "e010"
+    ],
+    "rep": 1,
+    "scenario": "cobalt-C",
+    "slots": 1,
+    "type": "miss"
+  },
+  {
+    "job": "B533",
+    "method": "recue",
+    "profile": "burst",
+    "refs": [
+      "e054"
+    ],
+    "rep": 1,
+    "scenario": "cedar-B",
+    "slots": 1,
+    "t": 1673.96775,
+    "type": "false"
+  },
+  {
+    "job": "B847",
+    "method": "recue",
+    "profile": "quiet",
+    "refs": [
+      "e010"
+    ],
+    "rep": 1,
+    "scenario": "cobalt-A",
+    "slots": 2,
+    "type": "miss"
+  },
+  {
+    "job": "B847",
+    "method": "pooled",
+    "profile": "quiet",
+    "refs": [
+      "e010"
+    ],
+    "rep": 1,
+    "scenario": "cobalt-A",
+    "slots": 2,
+    "type": "miss"
+  },
+  {
+    "job": "B847",
+    "method": "isolated",
+    "profile": "quiet",
+    "refs": [
+      "e010"
+    ],
+    "rep": 1,
+    "scenario": "cobalt-A",
+    "slots": 2,
+    "type": "miss"
+  },
+  {
+    "job": "B847",
+    "method": "direct",
+    "profile": "quiet",
+    "refs": [
+      "e010"
+    ],
+    "rep": 1,
+    "scenario": "cobalt-A",
+    "slots": 2,
+    "type": "miss"
+  },
+  {
+    "job": "B925",
+    "method": "recue",
+    "profile": "burst",
+    "refs": [
+      "e010"
+    ],
+    "rep": 1,
+    "scenario": "meadow-B",
+    "slots": 2,
+    "type": "miss"
+  },
+  {
+    "job": "B925",
+    "method": "recue",
+    "profile": "burst",
+    "refs": [
+      "e010"
+    ],
+    "rep": 1,
+    "scenario": "meadow-A",
+    "slots": 2,
+    "type": "miss"
+  },
+  {
+    "job": "B925",
+    "method": "recue",
+    "profile": "burst",
+    "refs": [
+      "e010"
+    ],
+    "rep": 1,
+    "scenario": "meadow-C",
+    "slots": 2,
+    "type": "miss"
+  },
+  {
+    "job": "B847",
+    "method": "pooled",
+    "profile": "quiet",
+    "refs": [
+      "e010"
+    ],
+    "rep": 1,
+    "scenario": "cobalt-B",
+    "slots": 2,
+    "type": "miss"
+  },
+  {
+    "job": "B847",
+    "method": "isolated",
+    "profile": "quiet",
+    "refs": [
+      "e010"
+    ],
+    "rep": 1,
+    "scenario": "cobalt-B",
+    "slots": 2,
+    "type": "miss"
+  },
+  {
+    "job": "B847",
+    "method": "direct",
+    "profile": "quiet",
+    "refs": [
+      "e010"
+    ],
+    "rep": 1,
+    "scenario": "cobalt-B",
+    "slots": 2,
+    "type": "miss"
+  },
+  {
+    "job": "B847",
+    "method": "recue",
+    "profile": "quiet",
+    "refs": [
+      "e010"
+    ],
+    "rep": 1,
+    "scenario": "cobalt-B",
+    "slots": 2,
+    "type": "miss"
+  },
+  {
+    "job": "B847",
+    "method": "isolated",
+    "profile": "quiet",
+    "refs": [
+      "e010"
+    ],
+    "rep": 1,
+    "scenario": "cobalt-C",
+    "slots": 2,
+    "type": "miss"
+  },
+  {
+    "job": "B847",
+    "method": "direct",
+    "profile": "quiet",
+    "refs": [
+      "e010"
+    ],
+    "rep": 1,
+    "scenario": "cobalt-C",
+    "slots": 2,
+    "type": "miss"
+  },
+  {
+    "job": "B847",
+    "method": "recue",
+    "profile": "quiet",
+    "refs": [
+      "e010"
+    ],
+    "rep": 1,
+    "scenario": "cobalt-C",
+    "slots": 2,
+    "type": "miss"
+  },
+  {
+    "job": "B847",
+    "method": "pooled",
+    "profile": "quiet",
+    "refs": [
+      "e010"
+    ],
+    "rep": 1,
+    "scenario": "cobalt-C",
+    "slots": 2,
+    "type": "miss"
+  },
+  {
+    "job": "B847",
+    "method": "direct",
+    "profile": "quiet",
+    "refs": [
+      "e010"
+    ],
+    "rep": 2,
+    "scenario": "cobalt-A",
+    "slots": 2,
+    "type": "miss"
+  },
+  {
+    "job": "B847",
+    "method": "isolated",
+    "profile": "quiet",
+    "refs": [
+      "e010"
+    ],
+    "rep": 2,
+    "scenario": "cobalt-A",
+    "slots": 2,
+    "type": "miss"
+  },
+  {
+    "job": "B847",
+    "method": "pooled",
+    "profile": "quiet",
+    "refs": [
+      "e010"
+    ],
+    "rep": 2,
+    "scenario": "cobalt-A",
+    "slots": 2,
+    "type": "miss"
+  },
+  {
+    "job": "B847",
+    "method": "recue",
+    "profile": "quiet",
+    "refs": [
+      "e010"
+    ],
+    "rep": 2,
+    "scenario": "cobalt-A",
+    "slots": 2,
+    "type": "miss"
+  },
+  {
+    "job": "B847",
+    "method": "recue",
+    "profile": "quiet",
+    "refs": [
+      "e010"
+    ],
+    "rep": 2,
+    "scenario": "cobalt-B",
+    "slots": 2,
+    "type": "miss"
+  },
+  {
+    "job": "B847",
+    "method": "direct",
+    "profile": "quiet",
+    "refs": [
+      "e010"
+    ],
+    "rep": 2,
+    "scenario": "cobalt-B",
+    "slots": 2,
+    "type": "miss"
+  },
+  {
+    "job": "B847",
+    "method": "isolated",
+    "profile": "quiet",
+    "refs": [
+      "e010"
+    ],
+    "rep": 2,
+    "scenario": "cobalt-B",
+    "slots": 2,
+    "type": "miss"
+  },
+  {
+    "job": "B847",
+    "method": "pooled",
+    "profile": "quiet",
+    "refs": [
+      "e010"
+    ],
+    "rep": 2,
+    "scenario": "cobalt-B",
+    "slots": 2,
+    "type": "miss"
+  },
+  {
+    "job": "B847",
+    "method": "pooled",
+    "profile": "quiet",
+    "refs": [
+      "e010"
+    ],
+    "rep": 2,
+    "scenario": "cobalt-C",
+    "slots": 2,
+    "type": "miss"
+  },
+  {
+    "job": "B847",
+    "method": "recue",
+    "profile": "quiet",
+    "refs": [
+      "e010"
+    ],
+    "rep": 2,
+    "scenario": "cobalt-C",
+    "slots": 2,
+    "type": "miss"
+  },
+  {
+    "job": "B847",
+    "method": "direct",
+    "profile": "quiet",
+    "refs": [
+      "e010"
+    ],
+    "rep": 2,
+    "scenario": "cobalt-C",
+    "slots": 2,
+    "type": "miss"
+  },
+  {
+    "job": "B847",
+    "method": "isolated",
+    "profile": "quiet",
+    "refs": [
+      "e010"
+    ],
+    "rep": 2,
+    "scenario": "cobalt-C",
+    "slots": 2,
+    "type": "miss"
+  },
+  {
+    "job": "B925",
+    "method": "recue",
+    "profile": "burst",
+    "refs": [
+      "e010"
+    ],
+    "rep": 2,
+    "scenario": "meadow-A",
+    "slots": 2,
+    "type": "miss"
+  },
+  {
+    "job": "B925",
+    "method": "recue",
+    "profile": "burst",
+    "refs": [
+      "e010"
+    ],
+    "rep": 2,
+    "scenario": "meadow-B",
+    "slots": 2,
+    "type": "miss"
+  },
+  {
+    "job": "B925",
+    "method": "recue",
+    "profile": "burst",
+    "refs": [
+      "e010"
+    ],
+    "rep": 2,
+    "scenario": "meadow-C",
+    "slots": 2,
+    "type": "miss"
+  },
+  {
+    "job": "B847",
+    "method": "isolated",
+    "profile": "quiet",
+    "refs": [
+      "e010"
+    ],
+    "rep": 2,
+    "scenario": "cobalt-A",
+    "slots": 1,
+    "type": "miss"
+  },
+  {
+    "job": "B847",
+    "method": "pooled",
+    "profile": "quiet",
+    "refs": [
+      "e010"
+    ],
+    "rep": 2,
+    "scenario": "cobalt-A",
+    "slots": 1,
+    "type": "miss"
+  },
+  {
+    "job": "B847",
+    "method": "recue",
+    "profile": "quiet",
+    "refs": [
+      "e010"
+    ],
+    "rep": 2,
+    "scenario": "cobalt-A",
+    "slots": 1,
+    "type": "miss"
+  },
+  {
+    "job": "B847",
+    "method": "direct",
+    "profile": "quiet",
+    "refs": [
+      "e010"
+    ],
+    "rep": 2,
+    "scenario": "cobalt-A",
+    "slots": 1,
+    "type": "miss"
+  },
+  {
+    "job": "B847",
+    "method": "direct",
+    "profile": "quiet",
+    "refs": [
+      "e010"
+    ],
+    "rep": 2,
+    "scenario": "cobalt-B",
+    "slots": 1,
+    "type": "miss"
+  },
+  {
+    "job": "B847",
+    "method": "isolated",
+    "profile": "quiet",
+    "refs": [
+      "e010"
+    ],
+    "rep": 2,
+    "scenario": "cobalt-B",
+    "slots": 1,
+    "type": "miss"
+  },
+  {
+    "job": "B847",
+    "method": "pooled",
+    "profile": "quiet",
+    "refs": [
+      "e010"
+    ],
+    "rep": 2,
+    "scenario": "cobalt-B",
+    "slots": 1,
+    "type": "miss"
+  },
+  {
+    "job": "B847",
+    "method": "recue",
+    "profile": "quiet",
+    "refs": [
+      "e010"
+    ],
+    "rep": 2,
+    "scenario": "cobalt-B",
+    "slots": 1,
+    "type": "miss"
+  },
+  {
+    "job": "B847",
+    "method": "recue",
+    "profile": "quiet",
+    "refs": [
+      "e010"
+    ],
+    "rep": 2,
+    "scenario": "cobalt-C",
+    "slots": 1,
+    "type": "miss"
+  },
+  {
+    "job": "B847",
+    "method": "direct",
+    "profile": "quiet",
+    "refs": [
+      "e010"
+    ],
+    "rep": 2,
+    "scenario": "cobalt-C",
+    "slots": 1,
+    "type": "miss"
+  },
+  {
+    "job": "B847",
+    "method": "isolated",
+    "profile": "quiet",
+    "refs": [
+      "e010"
+    ],
+    "rep": 2,
+    "scenario": "cobalt-C",
+    "slots": 1,
+    "type": "miss"
+  },
+  {
+    "job": "B847",
+    "method": "pooled",
+    "profile": "quiet",
+    "refs": [
+      "e010"
+    ],
+    "rep": 2,
+    "scenario": "cobalt-C",
+    "slots": 1,
+    "type": "miss"
+  },
+  {
+    "job": "B533",
+    "method": "recue",
+    "profile": "burst",
+    "refs": [
+      "e054"
+    ],
+    "rep": 2,
+    "scenario": "cedar-B",
+    "slots": 1,
+    "t": 1691.448667,
+    "type": "false"
+  },
+  {
+    "job": "B533",
+    "method": "recue",
+    "profile": "burst",
+    "refs": [
+      "e054"
+    ],
+    "rep": 2,
+    "scenario": "cedar-A",
+    "slots": 1,
+    "t": 1673.224334,
+    "type": "false"
+  },
+  {
+    "job": "B925",
+    "method": "recue",
+    "profile": "burst",
+    "refs": [
+      "e010"
+    ],
+    "rep": 2,
+    "scenario": "meadow-A",
+    "slots": 1,
+    "type": "miss"
+  },
+  {
+    "job": "B925",
+    "method": "recue",
+    "profile": "burst",
+    "refs": [
+      "e010"
+    ],
+    "rep": 2,
+    "scenario": "meadow-B",
+    "slots": 1,
+    "type": "miss"
+  },
+  {
+    "job": "B925",
+    "method": "recue",
+    "profile": "burst",
+    "refs": [
+      "e010"
+    ],
+    "rep": 2,
+    "scenario": "meadow-C",
+    "slots": 1,
+    "type": "miss"
+  }
+]
