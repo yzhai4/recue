@@ -1,0 +1,2102 @@
+[
+  {
+    "job": "B156",
+    "method": "recue",
+    "profile": "burst",
+    "refs": [
+      "e051"
+    ],
+    "rep": 1,
+    "scenario": "harbor-B",
+    "slots": 1,
+    "t": 1480.546458,
+    "type": "false"
+  },
+  {
+    "job": "B263",
+    "method": "recue",
+    "profile": "burst",
+    "refs": [
+      "e010"
+    ],
+    "rep": 1,
+    "scenario": "harbor-B",
+    "slots": 1,
+    "type": "miss"
+  },
+  {
+    "job": "B156",
+    "method": "screen",
+    "profile": "burst",
+    "refs": [
+      "e051"
+    ],
+    "rep": 1,
+    "scenario": "harbor-B",
+    "slots": 1,
+    "t": 1480.715792,
+    "type": "false"
+  },
+  {
+    "job": "B263",
+    "method": "screen",
+    "profile": "burst",
+    "refs": [
+      "e010"
+    ],
+    "rep": 1,
+    "scenario": "harbor-B",
+    "slots": 1,
+    "type": "miss"
+  },
+  {
+    "job": "B263",
+    "method": "guarded",
+    "profile": "burst",
+    "refs": [
+      "e010"
+    ],
+    "rep": 1,
+    "scenario": "harbor-B",
+    "slots": 1,
+    "type": "miss"
+  },
+  {
+    "job": "B661",
+    "method": "recue",
+    "profile": "burst",
+    "refs": [
+      "e030"
+    ],
+    "rep": 1,
+    "scenario": "summit-A",
+    "slots": 1,
+    "t": 1240.846208,
+    "type": "false"
+  },
+  {
+    "job": "B646",
+    "method": "recue",
+    "profile": "rush",
+    "refs": [
+      "e024"
+    ],
+    "rep": 1,
+    "scenario": "delta-C",
+    "slots": 1,
+    "t": 1287.512125,
+    "type": "false"
+  },
+  {
+    "job": "B646",
+    "method": "screen",
+    "profile": "rush",
+    "refs": [
+      "e024"
+    ],
+    "rep": 1,
+    "scenario": "delta-C",
+    "slots": 1,
+    "t": 1309.844167,
+    "type": "false"
+  },
+  {
+    "job": "B661",
+    "method": "recue",
+    "profile": "burst",
+    "refs": [
+      "e030"
+    ],
+    "rep": 1,
+    "scenario": "summit-C",
+    "slots": 1,
+    "t": 1241.946917,
+    "type": "false"
+  },
+  {
+    "job": "B164",
+    "method": "screen",
+    "profile": "repeat",
+    "refs": [
+      "e010"
+    ],
+    "rep": 1,
+    "scenario": "hazel-C",
+    "slots": 1,
+    "type": "miss"
+  },
+  {
+    "job": "B164",
+    "method": "guarded",
+    "profile": "repeat",
+    "refs": [
+      "e010"
+    ],
+    "rep": 1,
+    "scenario": "hazel-C",
+    "slots": 1,
+    "type": "miss"
+  },
+  {
+    "job": "B164",
+    "method": "screen",
+    "profile": "repeat",
+    "refs": [
+      "e010"
+    ],
+    "rep": 1,
+    "scenario": "hazel-A",
+    "slots": 1,
+    "type": "miss"
+  },
+  {
+    "job": "B164",
+    "method": "guarded",
+    "profile": "repeat",
+    "refs": [
+      "e010"
+    ],
+    "rep": 1,
+    "scenario": "hazel-A",
+    "slots": 1,
+    "type": "miss"
+  },
+  {
+    "job": "B505",
+    "method": "screen",
+    "profile": "rush",
+    "refs": [
+      "e040"
+    ],
+    "rep": 1,
+    "scenario": "granite-B",
+    "slots": 1,
+    "t": 1467.739667,
+    "type": "false"
+  },
+  {
+    "job": "B505",
+    "method": "recue",
+    "profile": "rush",
+    "refs": [
+      "e040"
+    ],
+    "rep": 1,
+    "scenario": "granite-B",
+    "slots": 1,
+    "t": 1467.289291,
+    "type": "false"
+  },
+  {
+    "job": "B514",
+    "method": "screen",
+    "profile": "quiet",
+    "refs": [
+      "e010"
+    ],
+    "rep": 1,
+    "scenario": "maple-B",
+    "slots": 1,
+    "type": "miss"
+  },
+  {
+    "job": "B514",
+    "method": "guarded",
+    "profile": "quiet",
+    "refs": [
+      "e010"
+    ],
+    "rep": 1,
+    "scenario": "maple-B",
+    "slots": 1,
+    "type": "miss"
+  },
+  {
+    "job": "B164",
+    "method": "guarded",
+    "profile": "repeat",
+    "refs": [
+      "e010"
+    ],
+    "rep": 1,
+    "scenario": "hazel-B",
+    "slots": 1,
+    "type": "miss"
+  },
+  {
+    "job": "B164",
+    "method": "screen",
+    "profile": "repeat",
+    "refs": [
+      "e010"
+    ],
+    "rep": 1,
+    "scenario": "hazel-B",
+    "slots": 1,
+    "type": "miss"
+  },
+  {
+    "job": "B514",
+    "method": "screen",
+    "profile": "quiet",
+    "refs": [
+      "e010"
+    ],
+    "rep": 1,
+    "scenario": "maple-C",
+    "slots": 1,
+    "type": "miss"
+  },
+  {
+    "job": "B514",
+    "method": "guarded",
+    "profile": "quiet",
+    "refs": [
+      "e010"
+    ],
+    "rep": 1,
+    "scenario": "maple-C",
+    "slots": 1,
+    "type": "miss"
+  },
+  {
+    "job": "B156",
+    "method": "recue",
+    "profile": "burst",
+    "refs": [
+      "e051"
+    ],
+    "rep": 1,
+    "scenario": "harbor-C",
+    "slots": 1,
+    "t": 1471.682292,
+    "type": "false"
+  },
+  {
+    "job": "B263",
+    "method": "recue",
+    "profile": "burst",
+    "refs": [
+      "e010"
+    ],
+    "rep": 1,
+    "scenario": "harbor-C",
+    "slots": 1,
+    "type": "miss"
+  },
+  {
+    "job": "B156",
+    "method": "screen",
+    "profile": "burst",
+    "refs": [
+      "e051"
+    ],
+    "rep": 1,
+    "scenario": "harbor-C",
+    "slots": 1,
+    "t": 1485.815916,
+    "type": "false"
+  },
+  {
+    "job": "B263",
+    "method": "screen",
+    "profile": "burst",
+    "refs": [
+      "e010"
+    ],
+    "rep": 1,
+    "scenario": "harbor-C",
+    "slots": 1,
+    "type": "miss"
+  },
+  {
+    "job": "B263",
+    "method": "guarded",
+    "profile": "burst",
+    "refs": [
+      "e010"
+    ],
+    "rep": 1,
+    "scenario": "harbor-C",
+    "slots": 1,
+    "type": "miss"
+  },
+  {
+    "job": "B514",
+    "method": "screen",
+    "profile": "quiet",
+    "refs": [
+      "e010"
+    ],
+    "rep": 1,
+    "scenario": "maple-A",
+    "slots": 1,
+    "type": "miss"
+  },
+  {
+    "job": "B514",
+    "method": "guarded",
+    "profile": "quiet",
+    "refs": [
+      "e010"
+    ],
+    "rep": 1,
+    "scenario": "maple-A",
+    "slots": 1,
+    "type": "miss"
+  },
+  {
+    "job": "B646",
+    "method": "recue",
+    "profile": "rush",
+    "refs": [
+      "e024"
+    ],
+    "rep": 1,
+    "scenario": "delta-A",
+    "slots": 1,
+    "t": 1307.732042,
+    "type": "false"
+  },
+  {
+    "job": "B646",
+    "method": "screen",
+    "profile": "rush",
+    "refs": [
+      "e024"
+    ],
+    "rep": 1,
+    "scenario": "delta-A",
+    "slots": 1,
+    "t": 1300.211417,
+    "type": "false"
+  },
+  {
+    "job": "B263",
+    "method": "guarded",
+    "profile": "burst",
+    "refs": [
+      "e010"
+    ],
+    "rep": 1,
+    "scenario": "harbor-A",
+    "slots": 1,
+    "type": "miss"
+  },
+  {
+    "job": "B156",
+    "method": "recue",
+    "profile": "burst",
+    "refs": [
+      "e051"
+    ],
+    "rep": 1,
+    "scenario": "harbor-A",
+    "slots": 1,
+    "t": 1472.299375,
+    "type": "false"
+  },
+  {
+    "job": "B263",
+    "method": "recue",
+    "profile": "burst",
+    "refs": [
+      "e010"
+    ],
+    "rep": 1,
+    "scenario": "harbor-A",
+    "slots": 1,
+    "type": "miss"
+  },
+  {
+    "job": "B156",
+    "method": "screen",
+    "profile": "burst",
+    "refs": [
+      "e051"
+    ],
+    "rep": 1,
+    "scenario": "harbor-A",
+    "slots": 1,
+    "t": 1484.277875,
+    "type": "false"
+  },
+  {
+    "job": "B263",
+    "method": "screen",
+    "profile": "burst",
+    "refs": [
+      "e010"
+    ],
+    "rep": 1,
+    "scenario": "harbor-A",
+    "slots": 1,
+    "type": "miss"
+  },
+  {
+    "job": "B505",
+    "method": "recue",
+    "profile": "rush",
+    "refs": [
+      "e040"
+    ],
+    "rep": 1,
+    "scenario": "granite-C",
+    "slots": 1,
+    "t": 1434.887208,
+    "type": "false"
+  },
+  {
+    "job": "B505",
+    "method": "screen",
+    "profile": "rush",
+    "refs": [
+      "e040"
+    ],
+    "rep": 1,
+    "scenario": "granite-C",
+    "slots": 1,
+    "t": 1451.690375,
+    "type": "false"
+  },
+  {
+    "job": "B505",
+    "method": "recue",
+    "profile": "rush",
+    "refs": [
+      "e040"
+    ],
+    "rep": 1,
+    "scenario": "granite-A",
+    "slots": 1,
+    "t": 1466.934667,
+    "type": "false"
+  },
+  {
+    "job": "B505",
+    "method": "screen",
+    "profile": "rush",
+    "refs": [
+      "e040"
+    ],
+    "rep": 1,
+    "scenario": "granite-A",
+    "slots": 1,
+    "t": 1469.930208,
+    "type": "false"
+  },
+  {
+    "job": "B646",
+    "method": "screen",
+    "profile": "rush",
+    "refs": [
+      "e024"
+    ],
+    "rep": 1,
+    "scenario": "delta-B",
+    "slots": 1,
+    "t": 1307.816916,
+    "type": "false"
+  },
+  {
+    "job": "B646",
+    "method": "recue",
+    "profile": "rush",
+    "refs": [
+      "e024"
+    ],
+    "rep": 1,
+    "scenario": "delta-B",
+    "slots": 1,
+    "t": 1287.513042,
+    "type": "false"
+  },
+  {
+    "job": "B533",
+    "method": "recue",
+    "profile": "burst",
+    "refs": [
+      "e054"
+    ],
+    "rep": 1,
+    "scenario": "orchid-C",
+    "slots": 2,
+    "t": 1571.609667,
+    "type": "false"
+  },
+  {
+    "job": "B661",
+    "method": "recue",
+    "profile": "burst",
+    "refs": [
+      "e030"
+    ],
+    "rep": 1,
+    "scenario": "summit-B",
+    "slots": 2,
+    "t": 1158.730834,
+    "type": "false"
+  },
+  {
+    "job": "B661",
+    "method": "screen",
+    "profile": "burst",
+    "refs": [
+      "e030"
+    ],
+    "rep": 1,
+    "scenario": "summit-B",
+    "slots": 2,
+    "t": 1163.229541,
+    "type": "false"
+  },
+  {
+    "job": "B263",
+    "method": "recue",
+    "profile": "burst",
+    "refs": [
+      "e010"
+    ],
+    "rep": 1,
+    "scenario": "harbor-B",
+    "slots": 2,
+    "type": "miss"
+  },
+  {
+    "job": "B263",
+    "method": "screen",
+    "profile": "burst",
+    "refs": [
+      "e010"
+    ],
+    "rep": 1,
+    "scenario": "harbor-B",
+    "slots": 2,
+    "type": "miss"
+  },
+  {
+    "job": "B263",
+    "method": "guarded",
+    "profile": "burst",
+    "refs": [
+      "e010"
+    ],
+    "rep": 1,
+    "scenario": "harbor-B",
+    "slots": 2,
+    "type": "miss"
+  },
+  {
+    "job": "B661",
+    "method": "recue",
+    "profile": "burst",
+    "refs": [
+      "e030"
+    ],
+    "rep": 1,
+    "scenario": "summit-A",
+    "slots": 2,
+    "t": 1158.046333,
+    "type": "false"
+  },
+  {
+    "job": "B661",
+    "method": "screen",
+    "profile": "burst",
+    "refs": [
+      "e030"
+    ],
+    "rep": 1,
+    "scenario": "summit-A",
+    "slots": 2,
+    "t": 1165.342125,
+    "type": "false"
+  },
+  {
+    "job": "B533",
+    "method": "recue",
+    "profile": "burst",
+    "refs": [
+      "e054"
+    ],
+    "rep": 1,
+    "scenario": "orchid-A",
+    "slots": 2,
+    "t": 1568.924291,
+    "type": "false"
+  },
+  {
+    "job": "B533",
+    "method": "screen",
+    "profile": "burst",
+    "refs": [
+      "e054"
+    ],
+    "rep": 1,
+    "scenario": "orchid-A",
+    "slots": 2,
+    "t": 1570.519417,
+    "type": "false"
+  },
+  {
+    "job": "B646",
+    "method": "recue",
+    "profile": "rush",
+    "refs": [
+      "e024"
+    ],
+    "rep": 1,
+    "scenario": "delta-C",
+    "slots": 2,
+    "t": 1131.349167,
+    "type": "false"
+  },
+  {
+    "job": "B646",
+    "method": "screen",
+    "profile": "rush",
+    "refs": [
+      "e024"
+    ],
+    "rep": 1,
+    "scenario": "delta-C",
+    "slots": 2,
+    "t": 1126.259958,
+    "type": "false"
+  },
+  {
+    "job": "B661",
+    "method": "screen",
+    "profile": "burst",
+    "refs": [
+      "e030"
+    ],
+    "rep": 1,
+    "scenario": "summit-C",
+    "slots": 2,
+    "t": 1163.105083,
+    "type": "false"
+  },
+  {
+    "job": "B661",
+    "method": "recue",
+    "profile": "burst",
+    "refs": [
+      "e030"
+    ],
+    "rep": 1,
+    "scenario": "summit-C",
+    "slots": 2,
+    "t": 1156.762583,
+    "type": "false"
+  },
+  {
+    "job": "B164",
+    "method": "screen",
+    "profile": "repeat",
+    "refs": [
+      "e010"
+    ],
+    "rep": 1,
+    "scenario": "hazel-C",
+    "slots": 2,
+    "type": "miss"
+  },
+  {
+    "job": "B164",
+    "method": "guarded",
+    "profile": "repeat",
+    "refs": [
+      "e010"
+    ],
+    "rep": 1,
+    "scenario": "hazel-C",
+    "slots": 2,
+    "type": "miss"
+  },
+  {
+    "job": "B164",
+    "method": "guarded",
+    "profile": "repeat",
+    "refs": [
+      "e010"
+    ],
+    "rep": 1,
+    "scenario": "hazel-A",
+    "slots": 2,
+    "type": "miss"
+  },
+  {
+    "job": "B164",
+    "method": "screen",
+    "profile": "repeat",
+    "refs": [
+      "e010"
+    ],
+    "rep": 1,
+    "scenario": "hazel-A",
+    "slots": 2,
+    "type": "miss"
+  },
+  {
+    "job": "B505",
+    "method": "recue",
+    "profile": "rush",
+    "refs": [
+      "e040"
+    ],
+    "rep": 1,
+    "scenario": "granite-B",
+    "slots": 2,
+    "t": 1388.465208,
+    "type": "false"
+  },
+  {
+    "job": "B505",
+    "method": "screen",
+    "profile": "rush",
+    "refs": [
+      "e040"
+    ],
+    "rep": 1,
+    "scenario": "granite-B",
+    "slots": 2,
+    "t": 1365.421375,
+    "type": "false"
+  },
+  {
+    "job": "B514",
+    "method": "screen",
+    "profile": "quiet",
+    "refs": [
+      "e010"
+    ],
+    "rep": 1,
+    "scenario": "maple-B",
+    "slots": 2,
+    "type": "miss"
+  },
+  {
+    "job": "B514",
+    "method": "guarded",
+    "profile": "quiet",
+    "refs": [
+      "e010"
+    ],
+    "rep": 1,
+    "scenario": "maple-B",
+    "slots": 2,
+    "type": "miss"
+  },
+  {
+    "job": "B164",
+    "method": "screen",
+    "profile": "repeat",
+    "refs": [
+      "e010"
+    ],
+    "rep": 1,
+    "scenario": "hazel-B",
+    "slots": 2,
+    "type": "miss"
+  },
+  {
+    "job": "B164",
+    "method": "guarded",
+    "profile": "repeat",
+    "refs": [
+      "e010"
+    ],
+    "rep": 1,
+    "scenario": "hazel-B",
+    "slots": 2,
+    "type": "miss"
+  },
+  {
+    "job": "B514",
+    "method": "guarded",
+    "profile": "quiet",
+    "refs": [
+      "e010"
+    ],
+    "rep": 1,
+    "scenario": "maple-C",
+    "slots": 2,
+    "type": "miss"
+  },
+  {
+    "job": "B514",
+    "method": "screen",
+    "profile": "quiet",
+    "refs": [
+      "e010"
+    ],
+    "rep": 1,
+    "scenario": "maple-C",
+    "slots": 2,
+    "type": "miss"
+  },
+  {
+    "job": "B263",
+    "method": "screen",
+    "profile": "burst",
+    "refs": [
+      "e010"
+    ],
+    "rep": 1,
+    "scenario": "harbor-C",
+    "slots": 2,
+    "type": "miss"
+  },
+  {
+    "job": "B263",
+    "method": "guarded",
+    "profile": "burst",
+    "refs": [
+      "e010"
+    ],
+    "rep": 1,
+    "scenario": "harbor-C",
+    "slots": 2,
+    "type": "miss"
+  },
+  {
+    "job": "B263",
+    "method": "recue",
+    "profile": "burst",
+    "refs": [
+      "e010"
+    ],
+    "rep": 1,
+    "scenario": "harbor-C",
+    "slots": 2,
+    "type": "miss"
+  },
+  {
+    "job": "B514",
+    "method": "screen",
+    "profile": "quiet",
+    "refs": [
+      "e010"
+    ],
+    "rep": 1,
+    "scenario": "maple-A",
+    "slots": 2,
+    "type": "miss"
+  },
+  {
+    "job": "B514",
+    "method": "guarded",
+    "profile": "quiet",
+    "refs": [
+      "e010"
+    ],
+    "rep": 1,
+    "scenario": "maple-A",
+    "slots": 2,
+    "type": "miss"
+  },
+  {
+    "job": "B646",
+    "method": "screen",
+    "profile": "rush",
+    "refs": [
+      "e024"
+    ],
+    "rep": 1,
+    "scenario": "delta-A",
+    "slots": 2,
+    "t": 1136.268708,
+    "type": "false"
+  },
+  {
+    "job": "B646",
+    "method": "recue",
+    "profile": "rush",
+    "refs": [
+      "e024"
+    ],
+    "rep": 1,
+    "scenario": "delta-A",
+    "slots": 2,
+    "t": 1132.924291,
+    "type": "false"
+  },
+  {
+    "job": "B263",
+    "method": "recue",
+    "profile": "burst",
+    "refs": [
+      "e010"
+    ],
+    "rep": 1,
+    "scenario": "harbor-A",
+    "slots": 2,
+    "type": "miss"
+  },
+  {
+    "job": "B263",
+    "method": "screen",
+    "profile": "burst",
+    "refs": [
+      "e010"
+    ],
+    "rep": 1,
+    "scenario": "harbor-A",
+    "slots": 2,
+    "type": "miss"
+  },
+  {
+    "job": "B263",
+    "method": "guarded",
+    "profile": "burst",
+    "refs": [
+      "e010"
+    ],
+    "rep": 1,
+    "scenario": "harbor-A",
+    "slots": 2,
+    "type": "miss"
+  },
+  {
+    "job": "B505",
+    "method": "recue",
+    "profile": "rush",
+    "refs": [
+      "e040"
+    ],
+    "rep": 1,
+    "scenario": "granite-C",
+    "slots": 2,
+    "t": 1380.144417,
+    "type": "false"
+  },
+  {
+    "job": "B505",
+    "method": "screen",
+    "profile": "rush",
+    "refs": [
+      "e040"
+    ],
+    "rep": 1,
+    "scenario": "granite-C",
+    "slots": 2,
+    "t": 1361.453584,
+    "type": "false"
+  },
+  {
+    "job": "B533",
+    "method": "recue",
+    "profile": "burst",
+    "refs": [
+      "e054"
+    ],
+    "rep": 1,
+    "scenario": "orchid-B",
+    "slots": 2,
+    "t": 1571.040334,
+    "type": "false"
+  },
+  {
+    "job": "B533",
+    "method": "screen",
+    "profile": "burst",
+    "refs": [
+      "e054"
+    ],
+    "rep": 1,
+    "scenario": "orchid-B",
+    "slots": 2,
+    "t": 1570.49275,
+    "type": "false"
+  },
+  {
+    "job": "B505",
+    "method": "screen",
+    "profile": "rush",
+    "refs": [
+      "e040"
+    ],
+    "rep": 1,
+    "scenario": "granite-A",
+    "slots": 2,
+    "t": 1386.635916,
+    "type": "false"
+  },
+  {
+    "job": "B505",
+    "method": "recue",
+    "profile": "rush",
+    "refs": [
+      "e040"
+    ],
+    "rep": 1,
+    "scenario": "granite-A",
+    "slots": 2,
+    "t": 1379.151708,
+    "type": "false"
+  },
+  {
+    "job": "B646",
+    "method": "recue",
+    "profile": "rush",
+    "refs": [
+      "e024"
+    ],
+    "rep": 1,
+    "scenario": "delta-B",
+    "slots": 2,
+    "t": 1136.232833,
+    "type": "false"
+  },
+  {
+    "job": "B646",
+    "method": "screen",
+    "profile": "rush",
+    "refs": [
+      "e024"
+    ],
+    "rep": 1,
+    "scenario": "delta-B",
+    "slots": 2,
+    "t": 1131.115709,
+    "type": "false"
+  },
+  {
+    "job": "B514",
+    "method": "guarded",
+    "profile": "quiet",
+    "refs": [
+      "e010"
+    ],
+    "rep": 2,
+    "scenario": "maple-A",
+    "slots": 2,
+    "type": "miss"
+  },
+  {
+    "job": "B514",
+    "method": "screen",
+    "profile": "quiet",
+    "refs": [
+      "e010"
+    ],
+    "rep": 2,
+    "scenario": "maple-A",
+    "slots": 2,
+    "type": "miss"
+  },
+  {
+    "job": "B646",
+    "method": "screen",
+    "profile": "rush",
+    "refs": [
+      "e024"
+    ],
+    "rep": 2,
+    "scenario": "delta-C",
+    "slots": 2,
+    "t": 1127.713125,
+    "type": "false"
+  },
+  {
+    "job": "B646",
+    "method": "recue",
+    "profile": "rush",
+    "refs": [
+      "e024"
+    ],
+    "rep": 2,
+    "scenario": "delta-C",
+    "slots": 2,
+    "t": 1123.795167,
+    "type": "false"
+  },
+  {
+    "job": "B514",
+    "method": "screen",
+    "profile": "quiet",
+    "refs": [
+      "e010"
+    ],
+    "rep": 2,
+    "scenario": "maple-C",
+    "slots": 2,
+    "type": "miss"
+  },
+  {
+    "job": "B514",
+    "method": "guarded",
+    "profile": "quiet",
+    "refs": [
+      "e010"
+    ],
+    "rep": 2,
+    "scenario": "maple-C",
+    "slots": 2,
+    "type": "miss"
+  },
+  {
+    "job": "B514",
+    "method": "guarded",
+    "profile": "quiet",
+    "refs": [
+      "e010"
+    ],
+    "rep": 2,
+    "scenario": "maple-B",
+    "slots": 2,
+    "type": "miss"
+  },
+  {
+    "job": "B514",
+    "method": "screen",
+    "profile": "quiet",
+    "refs": [
+      "e010"
+    ],
+    "rep": 2,
+    "scenario": "maple-B",
+    "slots": 2,
+    "type": "miss"
+  },
+  {
+    "job": "B505",
+    "method": "screen",
+    "profile": "rush",
+    "refs": [
+      "e040"
+    ],
+    "rep": 2,
+    "scenario": "granite-B",
+    "slots": 2,
+    "t": 1389.19175,
+    "type": "false"
+  },
+  {
+    "job": "B505",
+    "method": "recue",
+    "profile": "rush",
+    "refs": [
+      "e040"
+    ],
+    "rep": 2,
+    "scenario": "granite-B",
+    "slots": 2,
+    "t": 1359.283875,
+    "type": "false"
+  },
+  {
+    "job": "B164",
+    "method": "screen",
+    "profile": "repeat",
+    "refs": [
+      "e010"
+    ],
+    "rep": 2,
+    "scenario": "hazel-A",
+    "slots": 2,
+    "type": "miss"
+  },
+  {
+    "job": "B164",
+    "method": "guarded",
+    "profile": "repeat",
+    "refs": [
+      "e010"
+    ],
+    "rep": 2,
+    "scenario": "hazel-A",
+    "slots": 2,
+    "type": "miss"
+  },
+  {
+    "job": "B164",
+    "method": "guarded",
+    "profile": "repeat",
+    "refs": [
+      "e010"
+    ],
+    "rep": 2,
+    "scenario": "hazel-C",
+    "slots": 2,
+    "type": "miss"
+  },
+  {
+    "job": "B164",
+    "method": "screen",
+    "profile": "repeat",
+    "refs": [
+      "e010"
+    ],
+    "rep": 2,
+    "scenario": "hazel-C",
+    "slots": 2,
+    "type": "miss"
+  },
+  {
+    "job": "B646",
+    "method": "screen",
+    "profile": "rush",
+    "refs": [
+      "e024"
+    ],
+    "rep": 2,
+    "scenario": "delta-B",
+    "slots": 2,
+    "t": 1122.367959,
+    "type": "false"
+  },
+  {
+    "job": "B646",
+    "method": "recue",
+    "profile": "rush",
+    "refs": [
+      "e024"
+    ],
+    "rep": 2,
+    "scenario": "delta-B",
+    "slots": 2,
+    "t": 1132.001958,
+    "type": "false"
+  },
+  {
+    "job": "B505",
+    "method": "recue",
+    "profile": "rush",
+    "refs": [
+      "e040"
+    ],
+    "rep": 2,
+    "scenario": "granite-A",
+    "slots": 2,
+    "t": 1354.306083,
+    "type": "false"
+  },
+  {
+    "job": "B505",
+    "method": "screen",
+    "profile": "rush",
+    "refs": [
+      "e040"
+    ],
+    "rep": 2,
+    "scenario": "granite-A",
+    "slots": 2,
+    "t": 1365.912292,
+    "type": "false"
+  },
+  {
+    "job": "B164",
+    "method": "guarded",
+    "profile": "repeat",
+    "refs": [
+      "e010"
+    ],
+    "rep": 2,
+    "scenario": "hazel-B",
+    "slots": 2,
+    "type": "miss"
+  },
+  {
+    "job": "B164",
+    "method": "screen",
+    "profile": "repeat",
+    "refs": [
+      "e010"
+    ],
+    "rep": 2,
+    "scenario": "hazel-B",
+    "slots": 2,
+    "type": "miss"
+  },
+  {
+    "job": "B533",
+    "method": "recue",
+    "profile": "burst",
+    "refs": [
+      "e054"
+    ],
+    "rep": 2,
+    "scenario": "orchid-C",
+    "slots": 2,
+    "t": 1570.333542,
+    "type": "false"
+  },
+  {
+    "job": "B263",
+    "method": "guarded",
+    "profile": "burst",
+    "refs": [
+      "e010"
+    ],
+    "rep": 2,
+    "scenario": "harbor-A",
+    "slots": 2,
+    "type": "miss"
+  },
+  {
+    "job": "B263",
+    "method": "screen",
+    "profile": "burst",
+    "refs": [
+      "e010"
+    ],
+    "rep": 2,
+    "scenario": "harbor-A",
+    "slots": 2,
+    "type": "miss"
+  },
+  {
+    "job": "B263",
+    "method": "recue",
+    "profile": "burst",
+    "refs": [
+      "e010"
+    ],
+    "rep": 2,
+    "scenario": "harbor-A",
+    "slots": 2,
+    "type": "miss"
+  },
+  {
+    "job": "B533",
+    "method": "recue",
+    "profile": "burst",
+    "refs": [
+      "e054"
+    ],
+    "rep": 2,
+    "scenario": "orchid-B",
+    "slots": 2,
+    "t": 1566.67675,
+    "type": "false"
+  },
+  {
+    "job": "B646",
+    "method": "recue",
+    "profile": "rush",
+    "refs": [
+      "e024"
+    ],
+    "rep": 2,
+    "scenario": "delta-A",
+    "slots": 2,
+    "t": 1126.063875,
+    "type": "false"
+  },
+  {
+    "job": "B646",
+    "method": "screen",
+    "profile": "rush",
+    "refs": [
+      "e024"
+    ],
+    "rep": 2,
+    "scenario": "delta-A",
+    "slots": 2,
+    "t": 1122.792375,
+    "type": "false"
+  },
+  {
+    "job": "B505",
+    "method": "screen",
+    "profile": "rush",
+    "refs": [
+      "e040"
+    ],
+    "rep": 2,
+    "scenario": "granite-C",
+    "slots": 2,
+    "t": 1362.563041,
+    "type": "false"
+  },
+  {
+    "job": "B505",
+    "method": "recue",
+    "profile": "rush",
+    "refs": [
+      "e040"
+    ],
+    "rep": 2,
+    "scenario": "granite-C",
+    "slots": 2,
+    "t": 1366.105875,
+    "type": "false"
+  },
+  {
+    "job": "B661",
+    "method": "screen",
+    "profile": "burst",
+    "refs": [
+      "e030"
+    ],
+    "rep": 2,
+    "scenario": "summit-A",
+    "slots": 2,
+    "t": 1155.017541,
+    "type": "false"
+  },
+  {
+    "job": "B661",
+    "method": "recue",
+    "profile": "burst",
+    "refs": [
+      "e030"
+    ],
+    "rep": 2,
+    "scenario": "summit-A",
+    "slots": 2,
+    "t": 1156.73875,
+    "type": "false"
+  },
+  {
+    "job": "B661",
+    "method": "screen",
+    "profile": "burst",
+    "refs": [
+      "e030"
+    ],
+    "rep": 2,
+    "scenario": "summit-B",
+    "slots": 2,
+    "t": 1158.60875,
+    "type": "false"
+  },
+  {
+    "job": "B661",
+    "method": "recue",
+    "profile": "burst",
+    "refs": [
+      "e030"
+    ],
+    "rep": 2,
+    "scenario": "summit-B",
+    "slots": 2,
+    "t": 1169.335791,
+    "type": "false"
+  },
+  {
+    "job": "B661",
+    "method": "recue",
+    "profile": "burst",
+    "refs": [
+      "e030"
+    ],
+    "rep": 2,
+    "scenario": "summit-C",
+    "slots": 2,
+    "t": 1154.302667,
+    "type": "false"
+  },
+  {
+    "job": "B661",
+    "method": "screen",
+    "profile": "burst",
+    "refs": [
+      "e030"
+    ],
+    "rep": 2,
+    "scenario": "summit-C",
+    "slots": 2,
+    "t": 1153.601583,
+    "type": "false"
+  },
+  {
+    "job": "B263",
+    "method": "guarded",
+    "profile": "burst",
+    "refs": [
+      "e010"
+    ],
+    "rep": 2,
+    "scenario": "harbor-B",
+    "slots": 2,
+    "type": "miss"
+  },
+  {
+    "job": "B263",
+    "method": "screen",
+    "profile": "burst",
+    "refs": [
+      "e010"
+    ],
+    "rep": 2,
+    "scenario": "harbor-B",
+    "slots": 2,
+    "type": "miss"
+  },
+  {
+    "job": "B263",
+    "method": "recue",
+    "profile": "burst",
+    "refs": [
+      "e010"
+    ],
+    "rep": 2,
+    "scenario": "harbor-B",
+    "slots": 2,
+    "type": "miss"
+  },
+  {
+    "job": "B263",
+    "method": "recue",
+    "profile": "burst",
+    "refs": [
+      "e010"
+    ],
+    "rep": 2,
+    "scenario": "harbor-C",
+    "slots": 2,
+    "type": "miss"
+  },
+  {
+    "job": "B263",
+    "method": "guarded",
+    "profile": "burst",
+    "refs": [
+      "e010"
+    ],
+    "rep": 2,
+    "scenario": "harbor-C",
+    "slots": 2,
+    "type": "miss"
+  },
+  {
+    "job": "B263",
+    "method": "screen",
+    "profile": "burst",
+    "refs": [
+      "e010"
+    ],
+    "rep": 2,
+    "scenario": "harbor-C",
+    "slots": 2,
+    "type": "miss"
+  },
+  {
+    "job": "B514",
+    "method": "guarded",
+    "profile": "quiet",
+    "refs": [
+      "e010"
+    ],
+    "rep": 2,
+    "scenario": "maple-A",
+    "slots": 1,
+    "type": "miss"
+  },
+  {
+    "job": "B514",
+    "method": "screen",
+    "profile": "quiet",
+    "refs": [
+      "e010"
+    ],
+    "rep": 2,
+    "scenario": "maple-A",
+    "slots": 1,
+    "type": "miss"
+  },
+  {
+    "job": "B646",
+    "method": "screen",
+    "profile": "rush",
+    "refs": [
+      "e024"
+    ],
+    "rep": 2,
+    "scenario": "delta-C",
+    "slots": 1,
+    "t": 1302.54375,
+    "type": "false"
+  },
+  {
+    "job": "B646",
+    "method": "recue",
+    "profile": "rush",
+    "refs": [
+      "e024"
+    ],
+    "rep": 2,
+    "scenario": "delta-C",
+    "slots": 1,
+    "t": 1312.762542,
+    "type": "false"
+  },
+  {
+    "job": "B514",
+    "method": "guarded",
+    "profile": "quiet",
+    "refs": [
+      "e010"
+    ],
+    "rep": 2,
+    "scenario": "maple-C",
+    "slots": 1,
+    "type": "miss"
+  },
+  {
+    "job": "B514",
+    "method": "screen",
+    "profile": "quiet",
+    "refs": [
+      "e010"
+    ],
+    "rep": 2,
+    "scenario": "maple-C",
+    "slots": 1,
+    "type": "miss"
+  },
+  {
+    "job": "B514",
+    "method": "guarded",
+    "profile": "quiet",
+    "refs": [
+      "e010"
+    ],
+    "rep": 2,
+    "scenario": "maple-B",
+    "slots": 1,
+    "type": "miss"
+  },
+  {
+    "job": "B514",
+    "method": "screen",
+    "profile": "quiet",
+    "refs": [
+      "e010"
+    ],
+    "rep": 2,
+    "scenario": "maple-B",
+    "slots": 1,
+    "type": "miss"
+  },
+  {
+    "job": "B505",
+    "method": "recue",
+    "profile": "rush",
+    "refs": [
+      "e040"
+    ],
+    "rep": 2,
+    "scenario": "granite-B",
+    "slots": 1,
+    "t": 1461.193917,
+    "type": "false"
+  },
+  {
+    "job": "B505",
+    "method": "screen",
+    "profile": "rush",
+    "refs": [
+      "e040"
+    ],
+    "rep": 2,
+    "scenario": "granite-B",
+    "slots": 1,
+    "t": 1473.574625,
+    "type": "false"
+  },
+  {
+    "job": "B164",
+    "method": "guarded",
+    "profile": "repeat",
+    "refs": [
+      "e010"
+    ],
+    "rep": 2,
+    "scenario": "hazel-A",
+    "slots": 1,
+    "type": "miss"
+  },
+  {
+    "job": "B164",
+    "method": "screen",
+    "profile": "repeat",
+    "refs": [
+      "e010"
+    ],
+    "rep": 2,
+    "scenario": "hazel-A",
+    "slots": 1,
+    "type": "miss"
+  },
+  {
+    "job": "B164",
+    "method": "guarded",
+    "profile": "repeat",
+    "refs": [
+      "e010"
+    ],
+    "rep": 2,
+    "scenario": "hazel-C",
+    "slots": 1,
+    "type": "miss"
+  },
+  {
+    "job": "B164",
+    "method": "screen",
+    "profile": "repeat",
+    "refs": [
+      "e010"
+    ],
+    "rep": 2,
+    "scenario": "hazel-C",
+    "slots": 1,
+    "type": "miss"
+  },
+  {
+    "job": "B646",
+    "method": "recue",
+    "profile": "rush",
+    "refs": [
+      "e024"
+    ],
+    "rep": 2,
+    "scenario": "delta-B",
+    "slots": 1,
+    "t": 1313.198041,
+    "type": "false"
+  },
+  {
+    "job": "B646",
+    "method": "screen",
+    "profile": "rush",
+    "refs": [
+      "e024"
+    ],
+    "rep": 2,
+    "scenario": "delta-B",
+    "slots": 1,
+    "t": 1318.92825,
+    "type": "false"
+  },
+  {
+    "job": "B505",
+    "method": "screen",
+    "profile": "rush",
+    "refs": [
+      "e040"
+    ],
+    "rep": 2,
+    "scenario": "granite-A",
+    "slots": 1,
+    "t": 1467.356667,
+    "type": "false"
+  },
+  {
+    "job": "B505",
+    "method": "recue",
+    "profile": "rush",
+    "refs": [
+      "e040"
+    ],
+    "rep": 2,
+    "scenario": "granite-A",
+    "slots": 1,
+    "t": 1473.6995,
+    "type": "false"
+  },
+  {
+    "job": "B164",
+    "method": "screen",
+    "profile": "repeat",
+    "refs": [
+      "e010"
+    ],
+    "rep": 2,
+    "scenario": "hazel-B",
+    "slots": 1,
+    "type": "miss"
+  },
+  {
+    "job": "B164",
+    "method": "guarded",
+    "profile": "repeat",
+    "refs": [
+      "e010"
+    ],
+    "rep": 2,
+    "scenario": "hazel-B",
+    "slots": 1,
+    "type": "miss"
+  },
+  {
+    "job": "B533",
+    "method": "recue",
+    "profile": "burst",
+    "refs": [
+      "e054"
+    ],
+    "rep": 2,
+    "scenario": "orchid-C",
+    "slots": 1,
+    "t": 1667.896709,
+    "type": "false"
+  },
+  {
+    "job": "B263",
+    "method": "screen",
+    "profile": "burst",
+    "refs": [
+      "e010"
+    ],
+    "rep": 2,
+    "scenario": "harbor-A",
+    "slots": 1,
+    "type": "miss"
+  },
+  {
+    "job": "B156",
+    "method": "recue",
+    "profile": "burst",
+    "refs": [
+      "e051"
+    ],
+    "rep": 2,
+    "scenario": "harbor-A",
+    "slots": 1,
+    "t": 1484.826167,
+    "type": "false"
+  },
+  {
+    "job": "B263",
+    "method": "recue",
+    "profile": "burst",
+    "refs": [
+      "e010"
+    ],
+    "rep": 2,
+    "scenario": "harbor-A",
+    "slots": 1,
+    "type": "miss"
+  },
+  {
+    "job": "B263",
+    "method": "guarded",
+    "profile": "burst",
+    "refs": [
+      "e010"
+    ],
+    "rep": 2,
+    "scenario": "harbor-A",
+    "slots": 1,
+    "type": "miss"
+  },
+  {
+    "job": "B646",
+    "method": "screen",
+    "profile": "rush",
+    "refs": [
+      "e024"
+    ],
+    "rep": 2,
+    "scenario": "delta-A",
+    "slots": 1,
+    "t": 1314.143625,
+    "type": "false"
+  },
+  {
+    "job": "B646",
+    "method": "recue",
+    "profile": "rush",
+    "refs": [
+      "e024"
+    ],
+    "rep": 2,
+    "scenario": "delta-A",
+    "slots": 1,
+    "t": 1310.349209,
+    "type": "false"
+  },
+  {
+    "job": "B505",
+    "method": "screen",
+    "profile": "rush",
+    "refs": [
+      "e040"
+    ],
+    "rep": 2,
+    "scenario": "granite-C",
+    "slots": 1,
+    "t": 1471.645458,
+    "type": "false"
+  },
+  {
+    "job": "B505",
+    "method": "recue",
+    "profile": "rush",
+    "refs": [
+      "e040"
+    ],
+    "rep": 2,
+    "scenario": "granite-C",
+    "slots": 1,
+    "t": 1465.353875,
+    "type": "false"
+  },
+  {
+    "job": "B661",
+    "method": "screen",
+    "profile": "burst",
+    "refs": [
+      "e030"
+    ],
+    "rep": 2,
+    "scenario": "summit-A",
+    "slots": 1,
+    "t": 1245.39775,
+    "type": "false"
+  },
+  {
+    "job": "B661",
+    "method": "recue",
+    "profile": "burst",
+    "refs": [
+      "e030"
+    ],
+    "rep": 2,
+    "scenario": "summit-A",
+    "slots": 1,
+    "t": 1244.708708,
+    "type": "false"
+  },
+  {
+    "job": "B661",
+    "method": "recue",
+    "profile": "burst",
+    "refs": [
+      "e030"
+    ],
+    "rep": 2,
+    "scenario": "summit-B",
+    "slots": 1,
+    "t": 1242.206375,
+    "type": "false"
+  },
+  {
+    "job": "B661",
+    "method": "screen",
+    "profile": "burst",
+    "refs": [
+      "e030"
+    ],
+    "rep": 2,
+    "scenario": "summit-C",
+    "slots": 1,
+    "t": 1248.843584,
+    "type": "false"
+  },
+  {
+    "job": "B263",
+    "method": "guarded",
+    "profile": "burst",
+    "refs": [
+      "e010"
+    ],
+    "rep": 2,
+    "scenario": "harbor-B",
+    "slots": 1,
+    "type": "miss"
+  },
+  {
+    "job": "B156",
+    "method": "screen",
+    "profile": "burst",
+    "refs": [
+      "e051"
+    ],
+    "rep": 2,
+    "scenario": "harbor-B",
+    "slots": 1,
+    "t": 1485.712209,
+    "type": "false"
+  },
+  {
+    "job": "B263",
+    "method": "screen",
+    "profile": "burst",
+    "refs": [
+      "e010"
+    ],
+    "rep": 2,
+    "scenario": "harbor-B",
+    "slots": 1,
+    "type": "miss"
+  },
+  {
+    "job": "B156",
+    "method": "recue",
+    "profile": "burst",
+    "refs": [
+      "e051"
+    ],
+    "rep": 2,
+    "scenario": "harbor-B",
+    "slots": 1,
+    "t": 1483.809291,
+    "type": "false"
+  },
+  {
+    "job": "B263",
+    "method": "recue",
+    "profile": "burst",
+    "refs": [
+      "e010"
+    ],
+    "rep": 2,
+    "scenario": "harbor-B",
+    "slots": 1,
+    "type": "miss"
+  },
+  {
+    "job": "B263",
+    "method": "guarded",
+    "profile": "burst",
+    "refs": [
+      "e010"
+    ],
+    "rep": 2,
+    "scenario": "harbor-C",
+    "slots": 1,
+    "type": "miss"
+  },
+  {
+    "job": "B263",
+    "method": "screen",
+    "profile": "burst",
+    "refs": [
+      "e010"
+    ],
+    "rep": 2,
+    "scenario": "harbor-C",
+    "slots": 1,
+    "type": "miss"
+  },
+  {
+    "job": "B156",
+    "method": "recue",
+    "profile": "burst",
+    "refs": [
+      "e051"
+    ],
+    "rep": 2,
+    "scenario": "harbor-C",
+    "slots": 1,
+    "t": 1488.164583,
+    "type": "false"
+  },
+  {
+    "job": "B263",
+    "method": "recue",
+    "profile": "burst",
+    "refs": [
+      "e010"
+    ],
+    "rep": 2,
+    "scenario": "harbor-C",
+    "slots": 1,
+    "type": "miss"
+  }
+]

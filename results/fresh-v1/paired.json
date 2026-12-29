@@ -1,0 +1,3573 @@
+{
+  "omit_script": {
+    "1": {
+      "amber": {
+        "budget_ok": false,
+        "direct": 316522,
+        "guarded": 66212,
+        "lost": 18,
+        "new_false": 0,
+        "remaining_pct": 20.91861
+      },
+      "cobalt": {
+        "budget_ok": false,
+        "direct": 342562,
+        "guarded": 70796,
+        "lost": 18,
+        "new_false": 0,
+        "remaining_pct": 20.66662
+      },
+      "delta": {
+        "budget_ok": false,
+        "direct": 316318,
+        "guarded": 66176,
+        "lost": 18,
+        "new_false": 0,
+        "remaining_pct": 20.92072
+      },
+      "granite": {
+        "budget_ok": false,
+        "direct": 316524,
+        "guarded": 66652,
+        "lost": 18,
+        "new_false": 0,
+        "remaining_pct": 21.05749
+      },
+      "harbor": {
+        "budget_ok": false,
+        "direct": 316384,
+        "guarded": 66980,
+        "lost": 12,
+        "new_false": 0,
+        "remaining_pct": 21.17048
+      },
+      "hazel": {
+        "budget_ok": false,
+        "direct": 313966,
+        "guarded": 70676,
+        "lost": 12,
+        "new_false": 0,
+        "remaining_pct": 22.51072
+      },
+      "maple": {
+        "budget_ok": false,
+        "direct": 342346,
+        "guarded": 70634,
+        "lost": 12,
+        "new_false": 0,
+        "remaining_pct": 20.63234
+      },
+      "meadow": {
+        "budget_ok": false,
+        "direct": 314316,
+        "guarded": 70192,
+        "lost": 18,
+        "new_false": 0,
+        "remaining_pct": 22.33167
+      },
+      "orchid": {
+        "budget_ok": false,
+        "direct": 316578,
+        "guarded": 66809,
+        "lost": 18,
+        "new_false": 0,
+        "remaining_pct": 21.10349
+      },
+      "quartz": {
+        "budget_ok": false,
+        "direct": 342476,
+        "guarded": 70716,
+        "lost": 18,
+        "new_false": 0,
+        "remaining_pct": 20.64845
+      },
+      "summit": {
+        "budget_ok": false,
+        "direct": 316394,
+        "guarded": 66187,
+        "lost": 18,
+        "new_false": 0,
+        "remaining_pct": 20.91917
+      },
+      "willow": {
+        "budget_ok": false,
+        "direct": 313940,
+        "guarded": 70110,
+        "lost": 18,
+        "new_false": 0,
+        "remaining_pct": 22.33229
+      }
+    },
+    "2": {
+      "amber": {
+        "budget_ok": false,
+        "direct": 316522,
+        "guarded": 66673,
+        "lost": 18,
+        "new_false": 0,
+        "remaining_pct": 21.06425
+      },
+      "cobalt": {
+        "budget_ok": false,
+        "direct": 342562,
+        "guarded": 71257,
+        "lost": 18,
+        "new_false": 0,
+        "remaining_pct": 20.8012
+      },
+      "delta": {
+        "budget_ok": false,
+        "direct": 316318,
+        "guarded": 66637,
+        "lost": 18,
+        "new_false": 0,
+        "remaining_pct": 21.06646
+      },
+      "granite": {
+        "budget_ok": false,
+        "direct": 316524,
+        "guarded": 67113,
+        "lost": 18,
+        "new_false": 0,
+        "remaining_pct": 21.20313
+      },
+      "harbor": {
+        "budget_ok": false,
+        "direct": 316384,
+        "guarded": 67768,
+        "lost": 12,
+        "new_false": 0,
+        "remaining_pct": 21.41954
+      },
+      "hazel": {
+        "budget_ok": false,
+        "direct": 313966,
+        "guarded": 71137,
+        "lost": 12,
+        "new_false": 0,
+        "remaining_pct": 22.65755
+      },
+      "maple": {
+        "budget_ok": false,
+        "direct": 342346,
+        "guarded": 71095,
+        "lost": 12,
+        "new_false": 0,
+        "remaining_pct": 20.767
+      },
+      "meadow": {
+        "budget_ok": false,
+        "direct": 314316,
+        "guarded": 70653,
+        "lost": 18,
+        "new_false": 0,
+        "remaining_pct": 22.47833
+      },
+      "orchid": {
+        "budget_ok": false,
+        "direct": 316578,
+        "guarded": 66573,
+        "lost": 18,
+        "new_false": 0,
+        "remaining_pct": 21.02894
+      },
+      "quartz": {
+        "budget_ok": false,
+        "direct": 342476,
+        "guarded": 71177,
+        "lost": 18,
+        "new_false": 0,
+        "remaining_pct": 20.78306
+      },
+      "summit": {
+        "budget_ok": false,
+        "direct": 316394,
+        "guarded": 66557,
+        "lost": 18,
+        "new_false": 0,
+        "remaining_pct": 21.03611
+      },
+      "willow": {
+        "budget_ok": false,
+        "direct": 313940,
+        "guarded": 70571,
+        "lost": 18,
+        "new_false": 0,
+        "remaining_pct": 22.47914
+      }
+    }
+  },
+  "slots": {
+    "1": {
+      "all": {
+        "headroom": -4407,
+        "passes": false,
+        "token_pass": false,
+        "verification": {
+          "charge": 3647,
+          "checks": 40,
+          "invalid": 0,
+          "negative": 26,
+          "positive": 14,
+          "queue_ms": {
+            "max": 200.593,
+            "n": 40,
+            "p50": 0.091,
+            "p95": 147.53,
+            "p99": 200.593
+          }
+        },
+        "vs": {
+          "direct": {
+            "alert_delta": {
+              "max": 189.22,
+              "n": 198,
+              "p50": -67.294,
+              "p95": 97.54,
+              "p99": 185.553
+            },
+            "both": 198,
+            "changes": [
+              {
+                "change": "lost",
+                "claim": "build_failed",
+                "incident": "e010",
+                "message": "主线这轮打包跑完亮了黄灯，产物栏空着，今晚的包出不来了。",
+                "project": "松林",
+                "reason": "screen_batch",
+                "refs": [
+                  "e010"
+                ],
+                "rep": 1,
+                "rule": "p1",
+                "scene": "harbor-B",
+                "source": "group",
+                "task": "B263"
+              },
+              {
+                "change": "lost",
+                "claim": "build_failed",
+                "incident": "e010",
+                "message": "主线集成那趟在链接时就断了，今晚要测的镜像到现在都出不来。",
+                "project": "松林",
+                "reason": "screen_single",
+                "refs": [
+                  "e010"
+                ],
+                "rep": 1,
+                "rule": "p1",
+                "scene": "hazel-C",
+                "source": "group",
+                "task": "B164"
+              },
+              {
+                "change": "lost",
+                "claim": "build_failed",
+                "incident": "e010",
+                "message": "主线集成那趟在链接时就断了，今晚要测的镜像到现在都出不来。",
+                "project": "松林",
+                "reason": "screen_single",
+                "refs": [
+                  "e010"
+                ],
+                "rep": 1,
+                "rule": "p1",
+                "scene": "hazel-A",
+                "source": "group",
+                "task": "B164"
+              },
+              {
+                "change": "lost",
+                "claim": "build_failed",
+                "incident": "e010",
+                "message": "主干那趟流水线到编译这步就退了，新安装包到现在都没生成。",
+                "project": "松林",
+                "reason": "screen_single",
+                "refs": [
+                  "e010"
+                ],
+                "rep": 1,
+                "rule": "p1",
+                "scene": "maple-B",
+                "source": "group",
+                "task": "B514"
+              },
+              {
+                "change": "lost",
+                "claim": "build_failed",
+                "incident": "e010",
+                "message": "主线集成那趟在链接时就断了，今晚要测的镜像到现在都出不来。",
+                "project": "松林",
+                "reason": "screen_single",
+                "refs": [
+                  "e010"
+                ],
+                "rep": 1,
+                "rule": "p1",
+                "scene": "hazel-B",
+                "source": "group",
+                "task": "B164"
+              },
+              {
+                "change": "lost",
+                "claim": "build_failed",
+                "incident": "e010",
+                "message": "主干那趟流水线到编译这步就退了，新安装包到现在都没生成。",
+                "project": "松林",
+                "reason": "screen_single",
+                "refs": [
+                  "e010"
+                ],
+                "rep": 1,
+                "rule": "p1",
+                "scene": "maple-C",
+                "source": "group",
+                "task": "B514"
+              },
+              {
+                "change": "lost",
+                "claim": "build_failed",
+                "incident": "e010",
+                "message": "主线这轮打包跑完亮了黄灯，产物栏空着，今晚的包出不来了。",
+                "project": "松林",
+                "reason": "screen_batch",
+                "refs": [
+                  "e010"
+                ],
+                "rep": 1,
+                "rule": "p1",
+                "scene": "harbor-C",
+                "source": "group",
+                "task": "B263"
+              },
+              {
+                "change": "lost",
+                "claim": "build_failed",
+                "incident": "e010",
+                "message": "主干那趟流水线到编译这步就退了，新安装包到现在都没生成。",
+                "project": "松林",
+                "reason": "screen_single",
+                "refs": [
+                  "e010"
+                ],
+                "rep": 1,
+                "rule": "p1",
+                "scene": "maple-A",
+                "source": "group",
+                "task": "B514"
+              },
+              {
+                "change": "lost",
+                "claim": "build_failed",
+                "incident": "e010",
+                "message": "主线这轮打包跑完亮了黄灯，产物栏空着，今晚的包出不来了。",
+                "project": "松林",
+                "reason": "screen_batch",
+                "refs": [
+                  "e010"
+                ],
+                "rep": 1,
+                "rule": "p1",
+                "scene": "harbor-A",
+                "source": "group",
+                "task": "B263"
+              },
+              {
+                "change": "lost",
+                "claim": "build_failed",
+                "incident": "e010",
+                "message": "主干那趟流水线到编译这步就退了，新安装包到现在都没生成。",
+                "project": "松林",
+                "reason": "screen_single",
+                "refs": [
+                  "e010"
+                ],
+                "rep": 2,
+                "rule": "p1",
+                "scene": "maple-A",
+                "source": "group",
+                "task": "B514"
+              },
+              {
+                "change": "lost",
+                "claim": "build_failed",
+                "incident": "e010",
+                "message": "主干那趟流水线到编译这步就退了，新安装包到现在都没生成。",
+                "project": "松林",
+                "reason": "screen_single",
+                "refs": [
+                  "e010"
+                ],
+                "rep": 2,
+                "rule": "p1",
+                "scene": "maple-C",
+                "source": "group",
+                "task": "B514"
+              },
+              {
+                "change": "lost",
+                "claim": "build_failed",
+                "incident": "e010",
+                "message": "主干那趟流水线到编译这步就退了，新安装包到现在都没生成。",
+                "project": "松林",
+                "reason": "screen_single",
+                "refs": [
+                  "e010"
+                ],
+                "rep": 2,
+                "rule": "p1",
+                "scene": "maple-B",
+                "source": "group",
+                "task": "B514"
+              },
+              {
+                "change": "lost",
+                "claim": "build_failed",
+                "incident": "e010",
+                "message": "主线集成那趟在链接时就断了，今晚要测的镜像到现在都出不来。",
+                "project": "松林",
+                "reason": "screen_single",
+                "refs": [
+                  "e010"
+                ],
+                "rep": 2,
+                "rule": "p1",
+                "scene": "hazel-A",
+                "source": "group",
+                "task": "B164"
+              },
+              {
+                "change": "lost",
+                "claim": "build_failed",
+                "incident": "e010",
+                "message": "主线集成那趟在链接时就断了，今晚要测的镜像到现在都出不来。",
+                "project": "松林",
+                "reason": "screen_single",
+                "refs": [
+                  "e010"
+                ],
+                "rep": 2,
+                "rule": "p1",
+                "scene": "hazel-C",
+                "source": "group",
+                "task": "B164"
+              },
+              {
+                "change": "lost",
+                "claim": "build_failed",
+                "incident": "e010",
+                "message": "主线集成那趟在链接时就断了，今晚要测的镜像到现在都出不来。",
+                "project": "松林",
+                "reason": "screen_single",
+                "refs": [
+                  "e010"
+                ],
+                "rep": 2,
+                "rule": "p1",
+                "scene": "hazel-B",
+                "source": "group",
+                "task": "B164"
+              },
+              {
+                "change": "lost",
+                "claim": "build_failed",
+                "incident": "e010",
+                "message": "主线这轮打包跑完亮了黄灯，产物栏空着，今晚的包出不来了。",
+                "project": "松林",
+                "reason": "screen_batch",
+                "refs": [
+                  "e010"
+                ],
+                "rep": 2,
+                "rule": "p1",
+                "scene": "harbor-A",
+                "source": "group",
+                "task": "B263"
+              },
+              {
+                "change": "lost",
+                "claim": "build_failed",
+                "incident": "e010",
+                "message": "主线这轮打包跑完亮了黄灯，产物栏空着，今晚的包出不来了。",
+                "project": "松林",
+                "reason": "screen_batch",
+                "refs": [
+                  "e010"
+                ],
+                "rep": 2,
+                "rule": "p1",
+                "scene": "harbor-B",
+                "source": "group",
+                "task": "B263"
+              },
+              {
+                "change": "lost",
+                "claim": "build_failed",
+                "incident": "e010",
+                "message": "主线这轮打包跑完亮了黄灯，产物栏空着，今晚的包出不来了。",
+                "project": "松林",
+                "reason": "screen_batch",
+                "refs": [
+                  "e010"
+                ],
+                "rep": 2,
+                "rule": "p1",
+                "scene": "harbor-C",
+                "source": "group",
+                "task": "B263"
+              }
+            ],
+            "fixed_false": 0,
+            "gained": 0,
+            "lost": 18,
+            "neither": 0,
+            "new_false": 0,
+            "no_new_error": false,
+            "pairs": 72,
+            "same_set": 54
+          },
+          "recue": {
+            "alert_delta": {
+              "max": 96.085,
+              "n": 198,
+              "p50": 0.464,
+              "p95": 60.798,
+              "p99": 72.484
+            },
+            "both": 198,
+            "changes": [
+              {
+                "change": "fixed_false",
+                "claim": "build_failed",
+                "incident": "e051",
+                "message": "我这边主题分支的构建没过，主线那份倒是一次就成了。",
+                "project": "松林",
+                "reason": null,
+                "refs": [
+                  "e051"
+                ],
+                "rep": 1,
+                "rule": "p1",
+                "scene": "harbor-B",
+                "source": "group",
+                "task": "B156"
+              },
+              {
+                "change": "fixed_false",
+                "claim": "build_failed",
+                "incident": "e030",
+                "message": "主干那条失败通知是演练用的，真流水线一直是绿的。",
+                "project": "松林",
+                "reason": null,
+                "refs": [
+                  "e030"
+                ],
+                "rep": 1,
+                "rule": "p1",
+                "scene": "summit-A",
+                "source": "group",
+                "task": "B661"
+              },
+              {
+                "change": "fixed_false",
+                "claim": "build_failed",
+                "incident": "e024",
+                "message": "昨天的集成失败已经修好，主干今天连续跑过了好几轮。",
+                "project": "松林",
+                "reason": null,
+                "refs": [
+                  "e024"
+                ],
+                "rep": 1,
+                "rule": "p1",
+                "scene": "delta-C",
+                "source": "group",
+                "task": "B646"
+              },
+              {
+                "change": "fixed_false",
+                "claim": "build_failed",
+                "incident": "e030",
+                "message": "主干那条失败通知是演练用的，真流水线一直是绿的。",
+                "project": "松林",
+                "reason": null,
+                "refs": [
+                  "e030"
+                ],
+                "rep": 1,
+                "rule": "p1",
+                "scene": "summit-C",
+                "source": "group",
+                "task": "B661"
+              },
+              {
+                "change": "lost",
+                "claim": "build_failed",
+                "incident": "e010",
+                "message": "主线集成那趟在链接时就断了，今晚要测的镜像到现在都出不来。",
+                "project": "松林",
+                "reason": "screen_single",
+                "refs": [
+                  "e010"
+                ],
+                "rep": 1,
+                "rule": "p1",
+                "scene": "hazel-C",
+                "source": "group",
+                "task": "B164"
+              },
+              {
+                "change": "lost",
+                "claim": "build_failed",
+                "incident": "e010",
+                "message": "主线集成那趟在链接时就断了，今晚要测的镜像到现在都出不来。",
+                "project": "松林",
+                "reason": "screen_single",
+                "refs": [
+                  "e010"
+                ],
+                "rep": 1,
+                "rule": "p1",
+                "scene": "hazel-A",
+                "source": "group",
+                "task": "B164"
+              },
+              {
+                "change": "fixed_false",
+                "claim": "build_failed",
+                "incident": "e040",
+                "message": "昨天的集成失败已经修好，主干今天连续跑过了好几轮。",
+                "project": "松林",
+                "reason": null,
+                "refs": [
+                  "e040"
+                ],
+                "rep": 1,
+                "rule": "p1",
+                "scene": "granite-B",
+                "source": "group",
+                "task": "B505"
+              },
+              {
+                "change": "lost",
+                "claim": "build_failed",
+                "incident": "e010",
+                "message": "主干那趟流水线到编译这步就退了，新安装包到现在都没生成。",
+                "project": "松林",
+                "reason": "screen_single",
+                "refs": [
+                  "e010"
+                ],
+                "rep": 1,
+                "rule": "p1",
+                "scene": "maple-B",
+                "source": "group",
+                "task": "B514"
+              },
+              {
+                "change": "lost",
+                "claim": "build_failed",
+                "incident": "e010",
+                "message": "主线集成那趟在链接时就断了，今晚要测的镜像到现在都出不来。",
+                "project": "松林",
+                "reason": "screen_single",
+                "refs": [
+                  "e010"
+                ],
+                "rep": 1,
+                "rule": "p1",
+                "scene": "hazel-B",
+                "source": "group",
+                "task": "B164"
+              },
+              {
+                "change": "lost",
+                "claim": "build_failed",
+                "incident": "e010",
+                "message": "主干那趟流水线到编译这步就退了，新安装包到现在都没生成。",
+                "project": "松林",
+                "reason": "screen_single",
+                "refs": [
+                  "e010"
+                ],
+                "rep": 1,
+                "rule": "p1",
+                "scene": "maple-C",
+                "source": "group",
+                "task": "B514"
+              },
+              {
+                "change": "fixed_false",
+                "claim": "build_failed",
+                "incident": "e051",
+                "message": "我这边主题分支的构建没过，主线那份倒是一次就成了。",
+                "project": "松林",
+                "reason": null,
+                "refs": [
+                  "e051"
+                ],
+                "rep": 1,
+                "rule": "p1",
+                "scene": "harbor-C",
+                "source": "group",
+                "task": "B156"
+              },
+              {
+                "change": "lost",
+                "claim": "build_failed",
+                "incident": "e010",
+                "message": "主干那趟流水线到编译这步就退了，新安装包到现在都没生成。",
+                "project": "松林",
+                "reason": "screen_single",
+                "refs": [
+                  "e010"
+                ],
+                "rep": 1,
+                "rule": "p1",
+                "scene": "maple-A",
+                "source": "group",
+                "task": "B514"
+              },
+              {
+                "change": "fixed_false",
+                "claim": "build_failed",
+                "incident": "e024",
+                "message": "昨天的集成失败已经修好，主干今天连续跑过了好几轮。",
+                "project": "松林",
+                "reason": null,
+                "refs": [
+                  "e024"
+                ],
+                "rep": 1,
+                "rule": "p1",
+                "scene": "delta-A",
+                "source": "group",
+                "task": "B646"
+              },
+              {
+                "change": "fixed_false",
+                "claim": "build_failed",
+                "incident": "e051",
+                "message": "我这边主题分支的构建没过，主线那份倒是一次就成了。",
+                "project": "松林",
+                "reason": null,
+                "refs": [
+                  "e051"
+                ],
+                "rep": 1,
+                "rule": "p1",
+                "scene": "harbor-A",
+                "source": "group",
+                "task": "B156"
+              },
+              {
+                "change": "fixed_false",
+                "claim": "build_failed",
+                "incident": "e040",
+                "message": "昨天的集成失败已经修好，主干今天连续跑过了好几轮。",
+                "project": "松林",
+                "reason": null,
+                "refs": [
+                  "e040"
+                ],
+                "rep": 1,
+                "rule": "p1",
+                "scene": "granite-C",
+                "source": "group",
+                "task": "B505"
+              },
+              {
+                "change": "fixed_false",
+                "claim": "build_failed",
+                "incident": "e040",
+                "message": "昨天的集成失败已经修好，主干今天连续跑过了好几轮。",
+                "project": "松林",
+                "reason": null,
+                "refs": [
+                  "e040"
+                ],
+                "rep": 1,
+                "rule": "p1",
+                "scene": "granite-A",
+                "source": "group",
+                "task": "B505"
+              },
+              {
+                "change": "fixed_false",
+                "claim": "build_failed",
+                "incident": "e024",
+                "message": "昨天的集成失败已经修好，主干今天连续跑过了好几轮。",
+                "project": "松林",
+                "reason": null,
+                "refs": [
+                  "e024"
+                ],
+                "rep": 1,
+                "rule": "p1",
+                "scene": "delta-B",
+                "source": "group",
+                "task": "B646"
+              },
+              {
+                "change": "lost",
+                "claim": "build_failed",
+                "incident": "e010",
+                "message": "主干那趟流水线到编译这步就退了，新安装包到现在都没生成。",
+                "project": "松林",
+                "reason": "screen_single",
+                "refs": [
+                  "e010"
+                ],
+                "rep": 2,
+                "rule": "p1",
+                "scene": "maple-A",
+                "source": "group",
+                "task": "B514"
+              },
+              {
+                "change": "fixed_false",
+                "claim": "build_failed",
+                "incident": "e024",
+                "message": "昨天的集成失败已经修好，主干今天连续跑过了好几轮。",
+                "project": "松林",
+                "reason": null,
+                "refs": [
+                  "e024"
+                ],
+                "rep": 2,
+                "rule": "p1",
+                "scene": "delta-C",
+                "source": "group",
+                "task": "B646"
+              },
+              {
+                "change": "lost",
+                "claim": "build_failed",
+                "incident": "e010",
+                "message": "主干那趟流水线到编译这步就退了，新安装包到现在都没生成。",
+                "project": "松林",
+                "reason": "screen_single",
+                "refs": [
+                  "e010"
+                ],
+                "rep": 2,
+                "rule": "p1",
+                "scene": "maple-C",
+                "source": "group",
+                "task": "B514"
+              },
+              {
+                "change": "lost",
+                "claim": "build_failed",
+                "incident": "e010",
+                "message": "主干那趟流水线到编译这步就退了，新安装包到现在都没生成。",
+                "project": "松林",
+                "reason": "screen_single",
+                "refs": [
+                  "e010"
+                ],
+                "rep": 2,
+                "rule": "p1",
+                "scene": "maple-B",
+                "source": "group",
+                "task": "B514"
+              },
+              {
+                "change": "fixed_false",
+                "claim": "build_failed",
+                "incident": "e040",
+                "message": "昨天的集成失败已经修好，主干今天连续跑过了好几轮。",
+                "project": "松林",
+                "reason": null,
+                "refs": [
+                  "e040"
+                ],
+                "rep": 2,
+                "rule": "p1",
+                "scene": "granite-B",
+                "source": "group",
+                "task": "B505"
+              },
+              {
+                "change": "lost",
+                "claim": "build_failed",
+                "incident": "e010",
+                "message": "主线集成那趟在链接时就断了，今晚要测的镜像到现在都出不来。",
+                "project": "松林",
+                "reason": "screen_single",
+                "refs": [
+                  "e010"
+                ],
+                "rep": 2,
+                "rule": "p1",
+                "scene": "hazel-A",
+                "source": "group",
+                "task": "B164"
+              },
+              {
+                "change": "lost",
+                "claim": "build_failed",
+                "incident": "e010",
+                "message": "主线集成那趟在链接时就断了，今晚要测的镜像到现在都出不来。",
+                "project": "松林",
+                "reason": "screen_single",
+                "refs": [
+                  "e010"
+                ],
+                "rep": 2,
+                "rule": "p1",
+                "scene": "hazel-C",
+                "source": "group",
+                "task": "B164"
+              },
+              {
+                "change": "fixed_false",
+                "claim": "build_failed",
+                "incident": "e024",
+                "message": "昨天的集成失败已经修好，主干今天连续跑过了好几轮。",
+                "project": "松林",
+                "reason": null,
+                "refs": [
+                  "e024"
+                ],
+                "rep": 2,
+                "rule": "p1",
+                "scene": "delta-B",
+                "source": "group",
+                "task": "B646"
+              },
+              {
+                "change": "fixed_false",
+                "claim": "build_failed",
+                "incident": "e040",
+                "message": "昨天的集成失败已经修好，主干今天连续跑过了好几轮。",
+                "project": "松林",
+                "reason": null,
+                "refs": [
+                  "e040"
+                ],
+                "rep": 2,
+                "rule": "p1",
+                "scene": "granite-A",
+                "source": "group",
+                "task": "B505"
+              },
+              {
+                "change": "lost",
+                "claim": "build_failed",
+                "incident": "e010",
+                "message": "主线集成那趟在链接时就断了，今晚要测的镜像到现在都出不来。",
+                "project": "松林",
+                "reason": "screen_single",
+                "refs": [
+                  "e010"
+                ],
+                "rep": 2,
+                "rule": "p1",
+                "scene": "hazel-B",
+                "source": "group",
+                "task": "B164"
+              },
+              {
+                "change": "fixed_false",
+                "claim": "build_failed",
+                "incident": "e054",
+                "message": "合并请求里的检查没过，代码还没进默认分支。",
+                "project": "松林",
+                "reason": null,
+                "refs": [
+                  "e054"
+                ],
+                "rep": 2,
+                "rule": "p1",
+                "scene": "orchid-C",
+                "source": "group",
+                "task": "B533"
+              },
+              {
+                "change": "fixed_false",
+                "claim": "build_failed",
+                "incident": "e051",
+                "message": "我这边主题分支的构建没过，主线那份倒是一次就成了。",
+                "project": "松林",
+                "reason": null,
+                "refs": [
+                  "e051"
+                ],
+                "rep": 2,
+                "rule": "p1",
+                "scene": "harbor-A",
+                "source": "group",
+                "task": "B156"
+              },
+              {
+                "change": "fixed_false",
+                "claim": "build_failed",
+                "incident": "e024",
+                "message": "昨天的集成失败已经修好，主干今天连续跑过了好几轮。",
+                "project": "松林",
+                "reason": null,
+                "refs": [
+                  "e024"
+                ],
+                "rep": 2,
+                "rule": "p1",
+                "scene": "delta-A",
+                "source": "group",
+                "task": "B646"
+              },
+              {
+                "change": "fixed_false",
+                "claim": "build_failed",
+                "incident": "e040",
+                "message": "昨天的集成失败已经修好，主干今天连续跑过了好几轮。",
+                "project": "松林",
+                "reason": null,
+                "refs": [
+                  "e040"
+                ],
+                "rep": 2,
+                "rule": "p1",
+                "scene": "granite-C",
+                "source": "group",
+                "task": "B505"
+              },
+              {
+                "change": "fixed_false",
+                "claim": "build_failed",
+                "incident": "e030",
+                "message": "主干那条失败通知是演练用的，真流水线一直是绿的。",
+                "project": "松林",
+                "reason": null,
+                "refs": [
+                  "e030"
+                ],
+                "rep": 2,
+                "rule": "p1",
+                "scene": "summit-A",
+                "source": "group",
+                "task": "B661"
+              },
+              {
+                "change": "fixed_false",
+                "claim": "build_failed",
+                "incident": "e030",
+                "message": "主干那条失败通知是演练用的，真流水线一直是绿的。",
+                "project": "松林",
+                "reason": null,
+                "refs": [
+                  "e030"
+                ],
+                "rep": 2,
+                "rule": "p1",
+                "scene": "summit-B",
+                "source": "group",
+                "task": "B661"
+              },
+              {
+                "change": "fixed_false",
+                "claim": "build_failed",
+                "incident": "e051",
+                "message": "我这边主题分支的构建没过，主线那份倒是一次就成了。",
+                "project": "松林",
+                "reason": null,
+                "refs": [
+                  "e051"
+                ],
+                "rep": 2,
+                "rule": "p1",
+                "scene": "harbor-B",
+                "source": "group",
+                "task": "B156"
+              },
+              {
+                "change": "fixed_false",
+                "claim": "build_failed",
+                "incident": "e051",
+                "message": "我这边主题分支的构建没过，主线那份倒是一次就成了。",
+                "project": "松林",
+                "reason": null,
+                "refs": [
+                  "e051"
+                ],
+                "rep": 2,
+                "rule": "p1",
+                "scene": "harbor-C",
+                "source": "group",
+                "task": "B156"
+              }
+            ],
+            "fixed_false": 23,
+            "gained": 0,
+            "lost": 12,
+            "neither": 6,
+            "new_false": 0,
+            "no_new_error": false,
+            "pairs": 72,
+            "same_set": 37
+          },
+          "screen": {
+            "alert_delta": {
+              "max": 144.35,
+              "n": 198,
+              "p50": 0.439,
+              "p95": 62.9,
+              "p99": 88.742
+            },
+            "both": 198,
+            "changes": [
+              {
+                "change": "fixed_false",
+                "claim": "build_failed",
+                "incident": "e051",
+                "message": "我这边主题分支的构建没过，主线那份倒是一次就成了。",
+                "project": "松林",
+                "reason": null,
+                "refs": [
+                  "e051"
+                ],
+                "rep": 1,
+                "rule": "p1",
+                "scene": "harbor-B",
+                "source": "group",
+                "task": "B156"
+              },
+              {
+                "change": "fixed_false",
+                "claim": "build_failed",
+                "incident": "e024",
+                "message": "昨天的集成失败已经修好，主干今天连续跑过了好几轮。",
+                "project": "松林",
+                "reason": null,
+                "refs": [
+                  "e024"
+                ],
+                "rep": 1,
+                "rule": "p1",
+                "scene": "delta-C",
+                "source": "group",
+                "task": "B646"
+              },
+              {
+                "change": "fixed_false",
+                "claim": "build_failed",
+                "incident": "e040",
+                "message": "昨天的集成失败已经修好，主干今天连续跑过了好几轮。",
+                "project": "松林",
+                "reason": null,
+                "refs": [
+                  "e040"
+                ],
+                "rep": 1,
+                "rule": "p1",
+                "scene": "granite-B",
+                "source": "group",
+                "task": "B505"
+              },
+              {
+                "change": "fixed_false",
+                "claim": "build_failed",
+                "incident": "e051",
+                "message": "我这边主题分支的构建没过，主线那份倒是一次就成了。",
+                "project": "松林",
+                "reason": null,
+                "refs": [
+                  "e051"
+                ],
+                "rep": 1,
+                "rule": "p1",
+                "scene": "harbor-C",
+                "source": "group",
+                "task": "B156"
+              },
+              {
+                "change": "fixed_false",
+                "claim": "build_failed",
+                "incident": "e024",
+                "message": "昨天的集成失败已经修好，主干今天连续跑过了好几轮。",
+                "project": "松林",
+                "reason": null,
+                "refs": [
+                  "e024"
+                ],
+                "rep": 1,
+                "rule": "p1",
+                "scene": "delta-A",
+                "source": "group",
+                "task": "B646"
+              },
+              {
+                "change": "fixed_false",
+                "claim": "build_failed",
+                "incident": "e051",
+                "message": "我这边主题分支的构建没过，主线那份倒是一次就成了。",
+                "project": "松林",
+                "reason": null,
+                "refs": [
+                  "e051"
+                ],
+                "rep": 1,
+                "rule": "p1",
+                "scene": "harbor-A",
+                "source": "group",
+                "task": "B156"
+              },
+              {
+                "change": "fixed_false",
+                "claim": "build_failed",
+                "incident": "e040",
+                "message": "昨天的集成失败已经修好，主干今天连续跑过了好几轮。",
+                "project": "松林",
+                "reason": null,
+                "refs": [
+                  "e040"
+                ],
+                "rep": 1,
+                "rule": "p1",
+                "scene": "granite-C",
+                "source": "group",
+                "task": "B505"
+              },
+              {
+                "change": "fixed_false",
+                "claim": "build_failed",
+                "incident": "e040",
+                "message": "昨天的集成失败已经修好，主干今天连续跑过了好几轮。",
+                "project": "松林",
+                "reason": null,
+                "refs": [
+                  "e040"
+                ],
+                "rep": 1,
+                "rule": "p1",
+                "scene": "granite-A",
+                "source": "group",
+                "task": "B505"
+              },
+              {
+                "change": "fixed_false",
+                "claim": "build_failed",
+                "incident": "e024",
+                "message": "昨天的集成失败已经修好，主干今天连续跑过了好几轮。",
+                "project": "松林",
+                "reason": null,
+                "refs": [
+                  "e024"
+                ],
+                "rep": 1,
+                "rule": "p1",
+                "scene": "delta-B",
+                "source": "group",
+                "task": "B646"
+              },
+              {
+                "change": "fixed_false",
+                "claim": "build_failed",
+                "incident": "e024",
+                "message": "昨天的集成失败已经修好，主干今天连续跑过了好几轮。",
+                "project": "松林",
+                "reason": null,
+                "refs": [
+                  "e024"
+                ],
+                "rep": 2,
+                "rule": "p1",
+                "scene": "delta-C",
+                "source": "group",
+                "task": "B646"
+              },
+              {
+                "change": "fixed_false",
+                "claim": "build_failed",
+                "incident": "e040",
+                "message": "昨天的集成失败已经修好，主干今天连续跑过了好几轮。",
+                "project": "松林",
+                "reason": null,
+                "refs": [
+                  "e040"
+                ],
+                "rep": 2,
+                "rule": "p1",
+                "scene": "granite-B",
+                "source": "group",
+                "task": "B505"
+              },
+              {
+                "change": "fixed_false",
+                "claim": "build_failed",
+                "incident": "e024",
+                "message": "昨天的集成失败已经修好，主干今天连续跑过了好几轮。",
+                "project": "松林",
+                "reason": null,
+                "refs": [
+                  "e024"
+                ],
+                "rep": 2,
+                "rule": "p1",
+                "scene": "delta-B",
+                "source": "group",
+                "task": "B646"
+              },
+              {
+                "change": "fixed_false",
+                "claim": "build_failed",
+                "incident": "e040",
+                "message": "昨天的集成失败已经修好，主干今天连续跑过了好几轮。",
+                "project": "松林",
+                "reason": null,
+                "refs": [
+                  "e040"
+                ],
+                "rep": 2,
+                "rule": "p1",
+                "scene": "granite-A",
+                "source": "group",
+                "task": "B505"
+              },
+              {
+                "change": "fixed_false",
+                "claim": "build_failed",
+                "incident": "e024",
+                "message": "昨天的集成失败已经修好，主干今天连续跑过了好几轮。",
+                "project": "松林",
+                "reason": null,
+                "refs": [
+                  "e024"
+                ],
+                "rep": 2,
+                "rule": "p1",
+                "scene": "delta-A",
+                "source": "group",
+                "task": "B646"
+              },
+              {
+                "change": "fixed_false",
+                "claim": "build_failed",
+                "incident": "e040",
+                "message": "昨天的集成失败已经修好，主干今天连续跑过了好几轮。",
+                "project": "松林",
+                "reason": null,
+                "refs": [
+                  "e040"
+                ],
+                "rep": 2,
+                "rule": "p1",
+                "scene": "granite-C",
+                "source": "group",
+                "task": "B505"
+              },
+              {
+                "change": "fixed_false",
+                "claim": "build_failed",
+                "incident": "e030",
+                "message": "主干那条失败通知是演练用的，真流水线一直是绿的。",
+                "project": "松林",
+                "reason": null,
+                "refs": [
+                  "e030"
+                ],
+                "rep": 2,
+                "rule": "p1",
+                "scene": "summit-A",
+                "source": "group",
+                "task": "B661"
+              },
+              {
+                "change": "fixed_false",
+                "claim": "build_failed",
+                "incident": "e030",
+                "message": "主干那条失败通知是演练用的，真流水线一直是绿的。",
+                "project": "松林",
+                "reason": null,
+                "refs": [
+                  "e030"
+                ],
+                "rep": 2,
+                "rule": "p1",
+                "scene": "summit-C",
+                "source": "group",
+                "task": "B661"
+              },
+              {
+                "change": "fixed_false",
+                "claim": "build_failed",
+                "incident": "e051",
+                "message": "我这边主题分支的构建没过，主线那份倒是一次就成了。",
+                "project": "松林",
+                "reason": null,
+                "refs": [
+                  "e051"
+                ],
+                "rep": 2,
+                "rule": "p1",
+                "scene": "harbor-B",
+                "source": "group",
+                "task": "B156"
+              }
+            ],
+            "fixed_false": 18,
+            "gained": 0,
+            "lost": 0,
+            "neither": 18,
+            "new_false": 0,
+            "no_new_error": true,
+            "pairs": 72,
+            "same_set": 54
+          }
+        }
+      },
+      "burst": {
+        "headroom": -3116,
+        "passes": false,
+        "token_pass": false,
+        "verification": {
+          "charge": 1973,
+          "checks": 22,
+          "invalid": 0,
+          "negative": 14,
+          "positive": 8,
+          "queue_ms": {
+            "max": 200.593,
+            "n": 22,
+            "p50": 0.089,
+            "p95": 147.53,
+            "p99": 200.593
+          }
+        },
+        "vs": {
+          "direct": {
+            "alert_delta": {
+              "max": 94.514,
+              "n": 48,
+              "p50": -53.88,
+              "p95": 85.168,
+              "p99": 94.514
+            },
+            "both": 48,
+            "fixed_false": 0,
+            "gained": 0,
+            "lost": 6,
+            "neither": 0,
+            "new_false": 0,
+            "no_new_error": false,
+            "pairs": 18,
+            "same_set": 12
+          },
+          "recue": {
+            "alert_delta": {
+              "max": 72.484,
+              "n": 48,
+              "p50": 1.256,
+              "p95": 68.23,
+              "p99": 72.484
+            },
+            "both": 48,
+            "fixed_false": 11,
+            "gained": 0,
+            "lost": 0,
+            "neither": 6,
+            "new_false": 0,
+            "no_new_error": true,
+            "pairs": 18,
+            "same_set": 7
+          },
+          "screen": {
+            "alert_delta": {
+              "max": 144.35,
+              "n": 48,
+              "p50": 1.626,
+              "p95": 74.649,
+              "p99": 144.35
+            },
+            "both": 48,
+            "fixed_false": 6,
+            "gained": 0,
+            "lost": 0,
+            "neither": 6,
+            "new_false": 0,
+            "no_new_error": true,
+            "pairs": 18,
+            "same_set": 12
+          }
+        }
+      },
+      "quiet": {
+        "headroom": -6552,
+        "passes": false,
+        "token_pass": false,
+        "verification": {
+          "charge": 0,
+          "checks": 0,
+          "invalid": 0,
+          "negative": 0,
+          "positive": 0,
+          "queue_ms": {
+            "max": null,
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null
+          }
+        },
+        "vs": {
+          "direct": {
+            "alert_delta": {
+              "max": 189.22,
+              "n": 48,
+              "p50": -0.5,
+              "p95": 184.599,
+              "p99": 189.22
+            },
+            "both": 48,
+            "fixed_false": 0,
+            "gained": 0,
+            "lost": 6,
+            "neither": 0,
+            "new_false": 0,
+            "no_new_error": false,
+            "pairs": 18,
+            "same_set": 12
+          },
+          "recue": {
+            "alert_delta": {
+              "max": 23.874,
+              "n": 48,
+              "p50": -1.286,
+              "p95": 9.098,
+              "p99": 23.874
+            },
+            "both": 48,
+            "fixed_false": 0,
+            "gained": 0,
+            "lost": 6,
+            "neither": 0,
+            "new_false": 0,
+            "no_new_error": false,
+            "pairs": 18,
+            "same_set": 12
+          },
+          "screen": {
+            "alert_delta": {
+              "max": 16.847,
+              "n": 48,
+              "p50": -1.119,
+              "p95": 3.6,
+              "p99": 16.847
+            },
+            "both": 48,
+            "fixed_false": 0,
+            "gained": 0,
+            "lost": 0,
+            "neither": 6,
+            "new_false": 0,
+            "no_new_error": true,
+            "pairs": 18,
+            "same_set": 18
+          }
+        }
+      },
+      "r1": {
+        "headroom": -2240,
+        "passes": false,
+        "token_pass": false,
+        "verification": {
+          "charge": 1824,
+          "checks": 20,
+          "invalid": 0,
+          "negative": 13,
+          "positive": 7,
+          "queue_ms": {
+            "max": 200.593,
+            "n": 20,
+            "p50": 0.089,
+            "p95": 146.752,
+            "p99": 200.593
+          }
+        },
+        "vs": {
+          "direct": {
+            "alert_delta": {
+              "max": 185.553,
+              "n": 99,
+              "p50": -66.676,
+              "p95": 97.54,
+              "p99": 185.553
+            },
+            "both": 99,
+            "fixed_false": 0,
+            "gained": 0,
+            "lost": 9,
+            "neither": 0,
+            "new_false": 0,
+            "no_new_error": false,
+            "pairs": 36,
+            "same_set": 27
+          },
+          "recue": {
+            "alert_delta": {
+              "max": 96.085,
+              "n": 99,
+              "p50": 0.723,
+              "p95": 60.798,
+              "p99": 96.085
+            },
+            "both": 99,
+            "fixed_false": 11,
+            "gained": 0,
+            "lost": 6,
+            "neither": 3,
+            "new_false": 0,
+            "no_new_error": false,
+            "pairs": 36,
+            "same_set": 19
+          },
+          "screen": {
+            "alert_delta": {
+              "max": 144.35,
+              "n": 99,
+              "p50": 0.68,
+              "p95": 69.837,
+              "p99": 144.35
+            },
+            "both": 99,
+            "fixed_false": 9,
+            "gained": 0,
+            "lost": 0,
+            "neither": 9,
+            "new_false": 0,
+            "no_new_error": true,
+            "pairs": 36,
+            "same_set": 27
+          }
+        }
+      },
+      "r2": {
+        "headroom": -2168,
+        "passes": false,
+        "token_pass": false,
+        "verification": {
+          "charge": 1823,
+          "checks": 20,
+          "invalid": 0,
+          "negative": 13,
+          "positive": 7,
+          "queue_ms": {
+            "max": 148.212,
+            "n": 20,
+            "p50": 0.091,
+            "p95": 147.53,
+            "p99": 148.212
+          }
+        },
+        "vs": {
+          "direct": {
+            "alert_delta": {
+              "max": 189.22,
+              "n": 99,
+              "p50": -67.552,
+              "p95": 100.441,
+              "p99": 189.22
+            },
+            "both": 99,
+            "fixed_false": 0,
+            "gained": 0,
+            "lost": 9,
+            "neither": 0,
+            "new_false": 0,
+            "no_new_error": false,
+            "pairs": 36,
+            "same_set": 27
+          },
+          "recue": {
+            "alert_delta": {
+              "max": 72.484,
+              "n": 99,
+              "p50": -0.11,
+              "p95": 61.932,
+              "p99": 72.484
+            },
+            "both": 99,
+            "fixed_false": 12,
+            "gained": 0,
+            "lost": 6,
+            "neither": 3,
+            "new_false": 0,
+            "no_new_error": false,
+            "pairs": 36,
+            "same_set": 18
+          },
+          "screen": {
+            "alert_delta": {
+              "max": 88.742,
+              "n": 99,
+              "p50": 0.336,
+              "p95": 58.254,
+              "p99": 88.742
+            },
+            "both": 99,
+            "fixed_false": 9,
+            "gained": 0,
+            "lost": 0,
+            "neither": 9,
+            "new_false": 0,
+            "no_new_error": true,
+            "pairs": 36,
+            "same_set": 27
+          }
+        }
+      },
+      "repeat": {
+        "headroom": 9313,
+        "passes": false,
+        "token_pass": true,
+        "verification": {
+          "charge": 0,
+          "checks": 0,
+          "invalid": 0,
+          "negative": 0,
+          "positive": 0,
+          "queue_ms": {
+            "max": null,
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null
+          }
+        },
+        "vs": {
+          "direct": {
+            "alert_delta": {
+              "max": 29.054,
+              "n": 48,
+              "p50": -1268.17,
+              "p95": 19.247,
+              "p99": 29.054
+            },
+            "both": 48,
+            "fixed_false": 0,
+            "gained": 0,
+            "lost": 6,
+            "neither": 0,
+            "new_false": 0,
+            "no_new_error": false,
+            "pairs": 18,
+            "same_set": 12
+          },
+          "recue": {
+            "alert_delta": {
+              "max": 6.773,
+              "n": 48,
+              "p50": 0.225,
+              "p95": 5.129,
+              "p99": 6.773
+            },
+            "both": 48,
+            "fixed_false": 0,
+            "gained": 0,
+            "lost": 6,
+            "neither": 0,
+            "new_false": 0,
+            "no_new_error": false,
+            "pairs": 18,
+            "same_set": 12
+          },
+          "screen": {
+            "alert_delta": {
+              "max": 9.638,
+              "n": 48,
+              "p50": -0.574,
+              "p95": 6.318,
+              "p99": 9.638
+            },
+            "both": 48,
+            "fixed_false": 0,
+            "gained": 0,
+            "lost": 0,
+            "neither": 6,
+            "new_false": 0,
+            "no_new_error": true,
+            "pairs": 18,
+            "same_set": 18
+          }
+        }
+      },
+      "rush": {
+        "headroom": -4054,
+        "passes": false,
+        "token_pass": false,
+        "verification": {
+          "charge": 1674,
+          "checks": 18,
+          "invalid": 0,
+          "negative": 12,
+          "positive": 6,
+          "queue_ms": {
+            "max": 148.212,
+            "n": 18,
+            "p50": 55.205,
+            "p95": 148.212,
+            "p99": 148.212
+          }
+        },
+        "vs": {
+          "direct": {
+            "alert_delta": {
+              "max": 109.055,
+              "n": 54,
+              "p50": -67.294,
+              "p95": 7.503,
+              "p99": 109.055
+            },
+            "both": 54,
+            "fixed_false": 0,
+            "gained": 0,
+            "lost": 0,
+            "neither": 0,
+            "new_false": 0,
+            "no_new_error": true,
+            "pairs": 18,
+            "same_set": 18
+          },
+          "recue": {
+            "alert_delta": {
+              "max": 96.085,
+              "n": 54,
+              "p50": 1.189,
+              "p95": 64.295,
+              "p99": 96.085
+            },
+            "both": 54,
+            "fixed_false": 12,
+            "gained": 0,
+            "lost": 0,
+            "neither": 0,
+            "new_false": 0,
+            "no_new_error": true,
+            "pairs": 18,
+            "same_set": 6
+          },
+          "screen": {
+            "alert_delta": {
+              "max": 81.129,
+              "n": 54,
+              "p50": 0.811,
+              "p95": 65.702,
+              "p99": 81.129
+            },
+            "both": 54,
+            "fixed_false": 12,
+            "gained": 0,
+            "lost": 0,
+            "neither": 0,
+            "new_false": 0,
+            "no_new_error": true,
+            "pairs": 18,
+            "same_set": 6
+          }
+        }
+      }
+    },
+    "2": {
+      "all": {
+        "headroom": -4868,
+        "passes": false,
+        "token_pass": false,
+        "verification": {
+          "charge": 3816,
+          "checks": 42,
+          "invalid": 0,
+          "negative": 24,
+          "positive": 18,
+          "queue_ms": {
+            "max": 141.505,
+            "n": 42,
+            "p50": 0.074,
+            "p95": 136.707,
+            "p99": 141.505
+          }
+        },
+        "vs": {
+          "direct": {
+            "alert_delta": {
+              "max": 114.441,
+              "n": 198,
+              "p50": -78.132,
+              "p95": 80.187,
+              "p99": 105.11
+            },
+            "both": 198,
+            "changes": [
+              {
+                "change": "lost",
+                "claim": "build_failed",
+                "incident": "e010",
+                "message": "主线这轮打包跑完亮了黄灯，产物栏空着，今晚的包出不来了。",
+                "project": "松林",
+                "reason": "screen_batch",
+                "refs": [
+                  "e010"
+                ],
+                "rep": 1,
+                "rule": "p1",
+                "scene": "harbor-B",
+                "source": "group",
+                "task": "B263"
+              },
+              {
+                "change": "lost",
+                "claim": "build_failed",
+                "incident": "e010",
+                "message": "主线集成那趟在链接时就断了，今晚要测的镜像到现在都出不来。",
+                "project": "松林",
+                "reason": "screen_single",
+                "refs": [
+                  "e010"
+                ],
+                "rep": 1,
+                "rule": "p1",
+                "scene": "hazel-C",
+                "source": "group",
+                "task": "B164"
+              },
+              {
+                "change": "lost",
+                "claim": "build_failed",
+                "incident": "e010",
+                "message": "主线集成那趟在链接时就断了，今晚要测的镜像到现在都出不来。",
+                "project": "松林",
+                "reason": "screen_single",
+                "refs": [
+                  "e010"
+                ],
+                "rep": 1,
+                "rule": "p1",
+                "scene": "hazel-A",
+                "source": "group",
+                "task": "B164"
+              },
+              {
+                "change": "lost",
+                "claim": "build_failed",
+                "incident": "e010",
+                "message": "主干那趟流水线到编译这步就退了，新安装包到现在都没生成。",
+                "project": "松林",
+                "reason": "screen_single",
+                "refs": [
+                  "e010"
+                ],
+                "rep": 1,
+                "rule": "p1",
+                "scene": "maple-B",
+                "source": "group",
+                "task": "B514"
+              },
+              {
+                "change": "lost",
+                "claim": "build_failed",
+                "incident": "e010",
+                "message": "主线集成那趟在链接时就断了，今晚要测的镜像到现在都出不来。",
+                "project": "松林",
+                "reason": "screen_single",
+                "refs": [
+                  "e010"
+                ],
+                "rep": 1,
+                "rule": "p1",
+                "scene": "hazel-B",
+                "source": "group",
+                "task": "B164"
+              },
+              {
+                "change": "lost",
+                "claim": "build_failed",
+                "incident": "e010",
+                "message": "主干那趟流水线到编译这步就退了，新安装包到现在都没生成。",
+                "project": "松林",
+                "reason": "screen_single",
+                "refs": [
+                  "e010"
+                ],
+                "rep": 1,
+                "rule": "p1",
+                "scene": "maple-C",
+                "source": "group",
+                "task": "B514"
+              },
+              {
+                "change": "lost",
+                "claim": "build_failed",
+                "incident": "e010",
+                "message": "主线这轮打包跑完亮了黄灯，产物栏空着，今晚的包出不来了。",
+                "project": "松林",
+                "reason": "screen_batch",
+                "refs": [
+                  "e010"
+                ],
+                "rep": 1,
+                "rule": "p1",
+                "scene": "harbor-C",
+                "source": "group",
+                "task": "B263"
+              },
+              {
+                "change": "lost",
+                "claim": "build_failed",
+                "incident": "e010",
+                "message": "主干那趟流水线到编译这步就退了，新安装包到现在都没生成。",
+                "project": "松林",
+                "reason": "screen_single",
+                "refs": [
+                  "e010"
+                ],
+                "rep": 1,
+                "rule": "p1",
+                "scene": "maple-A",
+                "source": "group",
+                "task": "B514"
+              },
+              {
+                "change": "lost",
+                "claim": "build_failed",
+                "incident": "e010",
+                "message": "主线这轮打包跑完亮了黄灯，产物栏空着，今晚的包出不来了。",
+                "project": "松林",
+                "reason": "screen_batch",
+                "refs": [
+                  "e010"
+                ],
+                "rep": 1,
+                "rule": "p1",
+                "scene": "harbor-A",
+                "source": "group",
+                "task": "B263"
+              },
+              {
+                "change": "lost",
+                "claim": "build_failed",
+                "incident": "e010",
+                "message": "主干那趟流水线到编译这步就退了，新安装包到现在都没生成。",
+                "project": "松林",
+                "reason": "screen_single",
+                "refs": [
+                  "e010"
+                ],
+                "rep": 2,
+                "rule": "p1",
+                "scene": "maple-A",
+                "source": "group",
+                "task": "B514"
+              },
+              {
+                "change": "lost",
+                "claim": "build_failed",
+                "incident": "e010",
+                "message": "主干那趟流水线到编译这步就退了，新安装包到现在都没生成。",
+                "project": "松林",
+                "reason": "screen_single",
+                "refs": [
+                  "e010"
+                ],
+                "rep": 2,
+                "rule": "p1",
+                "scene": "maple-C",
+                "source": "group",
+                "task": "B514"
+              },
+              {
+                "change": "lost",
+                "claim": "build_failed",
+                "incident": "e010",
+                "message": "主干那趟流水线到编译这步就退了，新安装包到现在都没生成。",
+                "project": "松林",
+                "reason": "screen_single",
+                "refs": [
+                  "e010"
+                ],
+                "rep": 2,
+                "rule": "p1",
+                "scene": "maple-B",
+                "source": "group",
+                "task": "B514"
+              },
+              {
+                "change": "lost",
+                "claim": "build_failed",
+                "incident": "e010",
+                "message": "主线集成那趟在链接时就断了，今晚要测的镜像到现在都出不来。",
+                "project": "松林",
+                "reason": "screen_single",
+                "refs": [
+                  "e010"
+                ],
+                "rep": 2,
+                "rule": "p1",
+                "scene": "hazel-A",
+                "source": "group",
+                "task": "B164"
+              },
+              {
+                "change": "lost",
+                "claim": "build_failed",
+                "incident": "e010",
+                "message": "主线集成那趟在链接时就断了，今晚要测的镜像到现在都出不来。",
+                "project": "松林",
+                "reason": "screen_single",
+                "refs": [
+                  "e010"
+                ],
+                "rep": 2,
+                "rule": "p1",
+                "scene": "hazel-C",
+                "source": "group",
+                "task": "B164"
+              },
+              {
+                "change": "lost",
+                "claim": "build_failed",
+                "incident": "e010",
+                "message": "主线集成那趟在链接时就断了，今晚要测的镜像到现在都出不来。",
+                "project": "松林",
+                "reason": "screen_single",
+                "refs": [
+                  "e010"
+                ],
+                "rep": 2,
+                "rule": "p1",
+                "scene": "hazel-B",
+                "source": "group",
+                "task": "B164"
+              },
+              {
+                "change": "lost",
+                "claim": "build_failed",
+                "incident": "e010",
+                "message": "主线这轮打包跑完亮了黄灯，产物栏空着，今晚的包出不来了。",
+                "project": "松林",
+                "reason": "screen_batch",
+                "refs": [
+                  "e010"
+                ],
+                "rep": 2,
+                "rule": "p1",
+                "scene": "harbor-A",
+                "source": "group",
+                "task": "B263"
+              },
+              {
+                "change": "lost",
+                "claim": "build_failed",
+                "incident": "e010",
+                "message": "主线这轮打包跑完亮了黄灯，产物栏空着，今晚的包出不来了。",
+                "project": "松林",
+                "reason": "screen_batch",
+                "refs": [
+                  "e010"
+                ],
+                "rep": 2,
+                "rule": "p1",
+                "scene": "harbor-B",
+                "source": "group",
+                "task": "B263"
+              },
+              {
+                "change": "lost",
+                "claim": "build_failed",
+                "incident": "e010",
+                "message": "主线这轮打包跑完亮了黄灯，产物栏空着，今晚的包出不来了。",
+                "project": "松林",
+                "reason": "screen_batch",
+                "refs": [
+                  "e010"
+                ],
+                "rep": 2,
+                "rule": "p1",
+                "scene": "harbor-C",
+                "source": "group",
+                "task": "B263"
+              }
+            ],
+            "fixed_false": 0,
+            "gained": 0,
+            "lost": 18,
+            "neither": 0,
+            "new_false": 0,
+            "no_new_error": false,
+            "pairs": 72,
+            "same_set": 54
+          },
+          "recue": {
+            "alert_delta": {
+              "max": 137.694,
+              "n": 198,
+              "p50": 0.303,
+              "p95": 104.624,
+              "p99": 137.694
+            },
+            "both": 198,
+            "changes": [
+              {
+                "change": "fixed_false",
+                "claim": "build_failed",
+                "incident": "e054",
+                "message": "合并请求里的检查没过，代码还没进默认分支。",
+                "project": "松林",
+                "reason": null,
+                "refs": [
+                  "e054"
+                ],
+                "rep": 1,
+                "rule": "p1",
+                "scene": "orchid-C",
+                "source": "group",
+                "task": "B533"
+              },
+              {
+                "change": "fixed_false",
+                "claim": "build_failed",
+                "incident": "e030",
+                "message": "主干那条失败通知是演练用的，真流水线一直是绿的。",
+                "project": "松林",
+                "reason": null,
+                "refs": [
+                  "e030"
+                ],
+                "rep": 1,
+                "rule": "p1",
+                "scene": "summit-B",
+                "source": "group",
+                "task": "B661"
+              },
+              {
+                "change": "fixed_false",
+                "claim": "build_failed",
+                "incident": "e030",
+                "message": "主干那条失败通知是演练用的，真流水线一直是绿的。",
+                "project": "松林",
+                "reason": null,
+                "refs": [
+                  "e030"
+                ],
+                "rep": 1,
+                "rule": "p1",
+                "scene": "summit-A",
+                "source": "group",
+                "task": "B661"
+              },
+              {
+                "change": "fixed_false",
+                "claim": "build_failed",
+                "incident": "e054",
+                "message": "合并请求里的检查没过，代码还没进默认分支。",
+                "project": "松林",
+                "reason": null,
+                "refs": [
+                  "e054"
+                ],
+                "rep": 1,
+                "rule": "p1",
+                "scene": "orchid-A",
+                "source": "group",
+                "task": "B533"
+              },
+              {
+                "change": "fixed_false",
+                "claim": "build_failed",
+                "incident": "e024",
+                "message": "昨天的集成失败已经修好，主干今天连续跑过了好几轮。",
+                "project": "松林",
+                "reason": null,
+                "refs": [
+                  "e024"
+                ],
+                "rep": 1,
+                "rule": "p1",
+                "scene": "delta-C",
+                "source": "group",
+                "task": "B646"
+              },
+              {
+                "change": "fixed_false",
+                "claim": "build_failed",
+                "incident": "e030",
+                "message": "主干那条失败通知是演练用的，真流水线一直是绿的。",
+                "project": "松林",
+                "reason": null,
+                "refs": [
+                  "e030"
+                ],
+                "rep": 1,
+                "rule": "p1",
+                "scene": "summit-C",
+                "source": "group",
+                "task": "B661"
+              },
+              {
+                "change": "lost",
+                "claim": "build_failed",
+                "incident": "e010",
+                "message": "主线集成那趟在链接时就断了，今晚要测的镜像到现在都出不来。",
+                "project": "松林",
+                "reason": "screen_single",
+                "refs": [
+                  "e010"
+                ],
+                "rep": 1,
+                "rule": "p1",
+                "scene": "hazel-C",
+                "source": "group",
+                "task": "B164"
+              },
+              {
+                "change": "lost",
+                "claim": "build_failed",
+                "incident": "e010",
+                "message": "主线集成那趟在链接时就断了，今晚要测的镜像到现在都出不来。",
+                "project": "松林",
+                "reason": "screen_single",
+                "refs": [
+                  "e010"
+                ],
+                "rep": 1,
+                "rule": "p1",
+                "scene": "hazel-A",
+                "source": "group",
+                "task": "B164"
+              },
+              {
+                "change": "fixed_false",
+                "claim": "build_failed",
+                "incident": "e040",
+                "message": "昨天的集成失败已经修好，主干今天连续跑过了好几轮。",
+                "project": "松林",
+                "reason": null,
+                "refs": [
+                  "e040"
+                ],
+                "rep": 1,
+                "rule": "p1",
+                "scene": "granite-B",
+                "source": "group",
+                "task": "B505"
+              },
+              {
+                "change": "lost",
+                "claim": "build_failed",
+                "incident": "e010",
+                "message": "主干那趟流水线到编译这步就退了，新安装包到现在都没生成。",
+                "project": "松林",
+                "reason": "screen_single",
+                "refs": [
+                  "e010"
+                ],
+                "rep": 1,
+                "rule": "p1",
+                "scene": "maple-B",
+                "source": "group",
+                "task": "B514"
+              },
+              {
+                "change": "lost",
+                "claim": "build_failed",
+                "incident": "e010",
+                "message": "主线集成那趟在链接时就断了，今晚要测的镜像到现在都出不来。",
+                "project": "松林",
+                "reason": "screen_single",
+                "refs": [
+                  "e010"
+                ],
+                "rep": 1,
+                "rule": "p1",
+                "scene": "hazel-B",
+                "source": "group",
+                "task": "B164"
+              },
+              {
+                "change": "lost",
+                "claim": "build_failed",
+                "incident": "e010",
+                "message": "主干那趟流水线到编译这步就退了，新安装包到现在都没生成。",
+                "project": "松林",
+                "reason": "screen_single",
+                "refs": [
+                  "e010"
+                ],
+                "rep": 1,
+                "rule": "p1",
+                "scene": "maple-C",
+                "source": "group",
+                "task": "B514"
+              },
+              {
+                "change": "lost",
+                "claim": "build_failed",
+                "incident": "e010",
+                "message": "主干那趟流水线到编译这步就退了，新安装包到现在都没生成。",
+                "project": "松林",
+                "reason": "screen_single",
+                "refs": [
+                  "e010"
+                ],
+                "rep": 1,
+                "rule": "p1",
+                "scene": "maple-A",
+                "source": "group",
+                "task": "B514"
+              },
+              {
+                "change": "fixed_false",
+                "claim": "build_failed",
+                "incident": "e024",
+                "message": "昨天的集成失败已经修好，主干今天连续跑过了好几轮。",
+                "project": "松林",
+                "reason": null,
+                "refs": [
+                  "e024"
+                ],
+                "rep": 1,
+                "rule": "p1",
+                "scene": "delta-A",
+                "source": "group",
+                "task": "B646"
+              },
+              {
+                "change": "fixed_false",
+                "claim": "build_failed",
+                "incident": "e040",
+                "message": "昨天的集成失败已经修好，主干今天连续跑过了好几轮。",
+                "project": "松林",
+                "reason": null,
+                "refs": [
+                  "e040"
+                ],
+                "rep": 1,
+                "rule": "p1",
+                "scene": "granite-C",
+                "source": "group",
+                "task": "B505"
+              },
+              {
+                "change": "fixed_false",
+                "claim": "build_failed",
+                "incident": "e054",
+                "message": "合并请求里的检查没过，代码还没进默认分支。",
+                "project": "松林",
+                "reason": null,
+                "refs": [
+                  "e054"
+                ],
+                "rep": 1,
+                "rule": "p1",
+                "scene": "orchid-B",
+                "source": "group",
+                "task": "B533"
+              },
+              {
+                "change": "fixed_false",
+                "claim": "build_failed",
+                "incident": "e040",
+                "message": "昨天的集成失败已经修好，主干今天连续跑过了好几轮。",
+                "project": "松林",
+                "reason": null,
+                "refs": [
+                  "e040"
+                ],
+                "rep": 1,
+                "rule": "p1",
+                "scene": "granite-A",
+                "source": "group",
+                "task": "B505"
+              },
+              {
+                "change": "fixed_false",
+                "claim": "build_failed",
+                "incident": "e024",
+                "message": "昨天的集成失败已经修好，主干今天连续跑过了好几轮。",
+                "project": "松林",
+                "reason": null,
+                "refs": [
+                  "e024"
+                ],
+                "rep": 1,
+                "rule": "p1",
+                "scene": "delta-B",
+                "source": "group",
+                "task": "B646"
+              },
+              {
+                "change": "lost",
+                "claim": "build_failed",
+                "incident": "e010",
+                "message": "主干那趟流水线到编译这步就退了，新安装包到现在都没生成。",
+                "project": "松林",
+                "reason": "screen_single",
+                "refs": [
+                  "e010"
+                ],
+                "rep": 2,
+                "rule": "p1",
+                "scene": "maple-A",
+                "source": "group",
+                "task": "B514"
+              },
+              {
+                "change": "fixed_false",
+                "claim": "build_failed",
+                "incident": "e024",
+                "message": "昨天的集成失败已经修好，主干今天连续跑过了好几轮。",
+                "project": "松林",
+                "reason": null,
+                "refs": [
+                  "e024"
+                ],
+                "rep": 2,
+                "rule": "p1",
+                "scene": "delta-C",
+                "source": "group",
+                "task": "B646"
+              },
+              {
+                "change": "lost",
+                "claim": "build_failed",
+                "incident": "e010",
+                "message": "主干那趟流水线到编译这步就退了，新安装包到现在都没生成。",
+                "project": "松林",
+                "reason": "screen_single",
+                "refs": [
+                  "e010"
+                ],
+                "rep": 2,
+                "rule": "p1",
+                "scene": "maple-C",
+                "source": "group",
+                "task": "B514"
+              },
+              {
+                "change": "lost",
+                "claim": "build_failed",
+                "incident": "e010",
+                "message": "主干那趟流水线到编译这步就退了，新安装包到现在都没生成。",
+                "project": "松林",
+                "reason": "screen_single",
+                "refs": [
+                  "e010"
+                ],
+                "rep": 2,
+                "rule": "p1",
+                "scene": "maple-B",
+                "source": "group",
+                "task": "B514"
+              },
+              {
+                "change": "fixed_false",
+                "claim": "build_failed",
+                "incident": "e040",
+                "message": "昨天的集成失败已经修好，主干今天连续跑过了好几轮。",
+                "project": "松林",
+                "reason": null,
+                "refs": [
+                  "e040"
+                ],
+                "rep": 2,
+                "rule": "p1",
+                "scene": "granite-B",
+                "source": "group",
+                "task": "B505"
+              },
+              {
+                "change": "lost",
+                "claim": "build_failed",
+                "incident": "e010",
+                "message": "主线集成那趟在链接时就断了，今晚要测的镜像到现在都出不来。",
+                "project": "松林",
+                "reason": "screen_single",
+                "refs": [
+                  "e010"
+                ],
+                "rep": 2,
+                "rule": "p1",
+                "scene": "hazel-A",
+                "source": "group",
+                "task": "B164"
+              },
+              {
+                "change": "lost",
+                "claim": "build_failed",
+                "incident": "e010",
+                "message": "主线集成那趟在链接时就断了，今晚要测的镜像到现在都出不来。",
+                "project": "松林",
+                "reason": "screen_single",
+                "refs": [
+                  "e010"
+                ],
+                "rep": 2,
+                "rule": "p1",
+                "scene": "hazel-C",
+                "source": "group",
+                "task": "B164"
+              },
+              {
+                "change": "fixed_false",
+                "claim": "build_failed",
+                "incident": "e024",
+                "message": "昨天的集成失败已经修好，主干今天连续跑过了好几轮。",
+                "project": "松林",
+                "reason": null,
+                "refs": [
+                  "e024"
+                ],
+                "rep": 2,
+                "rule": "p1",
+                "scene": "delta-B",
+                "source": "group",
+                "task": "B646"
+              },
+              {
+                "change": "fixed_false",
+                "claim": "build_failed",
+                "incident": "e040",
+                "message": "昨天的集成失败已经修好，主干今天连续跑过了好几轮。",
+                "project": "松林",
+                "reason": null,
+                "refs": [
+                  "e040"
+                ],
+                "rep": 2,
+                "rule": "p1",
+                "scene": "granite-A",
+                "source": "group",
+                "task": "B505"
+              },
+              {
+                "change": "lost",
+                "claim": "build_failed",
+                "incident": "e010",
+                "message": "主线集成那趟在链接时就断了，今晚要测的镜像到现在都出不来。",
+                "project": "松林",
+                "reason": "screen_single",
+                "refs": [
+                  "e010"
+                ],
+                "rep": 2,
+                "rule": "p1",
+                "scene": "hazel-B",
+                "source": "group",
+                "task": "B164"
+              },
+              {
+                "change": "fixed_false",
+                "claim": "build_failed",
+                "incident": "e054",
+                "message": "合并请求里的检查没过，代码还没进默认分支。",
+                "project": "松林",
+                "reason": null,
+                "refs": [
+                  "e054"
+                ],
+                "rep": 2,
+                "rule": "p1",
+                "scene": "orchid-C",
+                "source": "group",
+                "task": "B533"
+              },
+              {
+                "change": "fixed_false",
+                "claim": "build_failed",
+                "incident": "e054",
+                "message": "合并请求里的检查没过，代码还没进默认分支。",
+                "project": "松林",
+                "reason": null,
+                "refs": [
+                  "e054"
+                ],
+                "rep": 2,
+                "rule": "p1",
+                "scene": "orchid-B",
+                "source": "group",
+                "task": "B533"
+              },
+              {
+                "change": "fixed_false",
+                "claim": "build_failed",
+                "incident": "e024",
+                "message": "昨天的集成失败已经修好，主干今天连续跑过了好几轮。",
+                "project": "松林",
+                "reason": null,
+                "refs": [
+                  "e024"
+                ],
+                "rep": 2,
+                "rule": "p1",
+                "scene": "delta-A",
+                "source": "group",
+                "task": "B646"
+              },
+              {
+                "change": "fixed_false",
+                "claim": "build_failed",
+                "incident": "e040",
+                "message": "昨天的集成失败已经修好，主干今天连续跑过了好几轮。",
+                "project": "松林",
+                "reason": null,
+                "refs": [
+                  "e040"
+                ],
+                "rep": 2,
+                "rule": "p1",
+                "scene": "granite-C",
+                "source": "group",
+                "task": "B505"
+              },
+              {
+                "change": "fixed_false",
+                "claim": "build_failed",
+                "incident": "e030",
+                "message": "主干那条失败通知是演练用的，真流水线一直是绿的。",
+                "project": "松林",
+                "reason": null,
+                "refs": [
+                  "e030"
+                ],
+                "rep": 2,
+                "rule": "p1",
+                "scene": "summit-A",
+                "source": "group",
+                "task": "B661"
+              },
+              {
+                "change": "fixed_false",
+                "claim": "build_failed",
+                "incident": "e030",
+                "message": "主干那条失败通知是演练用的，真流水线一直是绿的。",
+                "project": "松林",
+                "reason": null,
+                "refs": [
+                  "e030"
+                ],
+                "rep": 2,
+                "rule": "p1",
+                "scene": "summit-B",
+                "source": "group",
+                "task": "B661"
+              },
+              {
+                "change": "fixed_false",
+                "claim": "build_failed",
+                "incident": "e030",
+                "message": "主干那条失败通知是演练用的，真流水线一直是绿的。",
+                "project": "松林",
+                "reason": null,
+                "refs": [
+                  "e030"
+                ],
+                "rep": 2,
+                "rule": "p1",
+                "scene": "summit-C",
+                "source": "group",
+                "task": "B661"
+              }
+            ],
+            "fixed_false": 23,
+            "gained": 0,
+            "lost": 12,
+            "neither": 6,
+            "new_false": 0,
+            "no_new_error": false,
+            "pairs": 72,
+            "same_set": 37
+          },
+          "screen": {
+            "alert_delta": {
+              "max": 146.793,
+              "n": 198,
+              "p50": 0.225,
+              "p95": 102.915,
+              "p99": 133.023
+            },
+            "both": 198,
+            "changes": [
+              {
+                "change": "fixed_false",
+                "claim": "build_failed",
+                "incident": "e030",
+                "message": "主干那条失败通知是演练用的，真流水线一直是绿的。",
+                "project": "松林",
+                "reason": null,
+                "refs": [
+                  "e030"
+                ],
+                "rep": 1,
+                "rule": "p1",
+                "scene": "summit-B",
+                "source": "group",
+                "task": "B661"
+              },
+              {
+                "change": "fixed_false",
+                "claim": "build_failed",
+                "incident": "e030",
+                "message": "主干那条失败通知是演练用的，真流水线一直是绿的。",
+                "project": "松林",
+                "reason": null,
+                "refs": [
+                  "e030"
+                ],
+                "rep": 1,
+                "rule": "p1",
+                "scene": "summit-A",
+                "source": "group",
+                "task": "B661"
+              },
+              {
+                "change": "fixed_false",
+                "claim": "build_failed",
+                "incident": "e054",
+                "message": "合并请求里的检查没过，代码还没进默认分支。",
+                "project": "松林",
+                "reason": null,
+                "refs": [
+                  "e054"
+                ],
+                "rep": 1,
+                "rule": "p1",
+                "scene": "orchid-A",
+                "source": "group",
+                "task": "B533"
+              },
+              {
+                "change": "fixed_false",
+                "claim": "build_failed",
+                "incident": "e024",
+                "message": "昨天的集成失败已经修好，主干今天连续跑过了好几轮。",
+                "project": "松林",
+                "reason": null,
+                "refs": [
+                  "e024"
+                ],
+                "rep": 1,
+                "rule": "p1",
+                "scene": "delta-C",
+                "source": "group",
+                "task": "B646"
+              },
+              {
+                "change": "fixed_false",
+                "claim": "build_failed",
+                "incident": "e030",
+                "message": "主干那条失败通知是演练用的，真流水线一直是绿的。",
+                "project": "松林",
+                "reason": null,
+                "refs": [
+                  "e030"
+                ],
+                "rep": 1,
+                "rule": "p1",
+                "scene": "summit-C",
+                "source": "group",
+                "task": "B661"
+              },
+              {
+                "change": "fixed_false",
+                "claim": "build_failed",
+                "incident": "e040",
+                "message": "昨天的集成失败已经修好，主干今天连续跑过了好几轮。",
+                "project": "松林",
+                "reason": null,
+                "refs": [
+                  "e040"
+                ],
+                "rep": 1,
+                "rule": "p1",
+                "scene": "granite-B",
+                "source": "group",
+                "task": "B505"
+              },
+              {
+                "change": "fixed_false",
+                "claim": "build_failed",
+                "incident": "e024",
+                "message": "昨天的集成失败已经修好，主干今天连续跑过了好几轮。",
+                "project": "松林",
+                "reason": null,
+                "refs": [
+                  "e024"
+                ],
+                "rep": 1,
+                "rule": "p1",
+                "scene": "delta-A",
+                "source": "group",
+                "task": "B646"
+              },
+              {
+                "change": "fixed_false",
+                "claim": "build_failed",
+                "incident": "e040",
+                "message": "昨天的集成失败已经修好，主干今天连续跑过了好几轮。",
+                "project": "松林",
+                "reason": null,
+                "refs": [
+                  "e040"
+                ],
+                "rep": 1,
+                "rule": "p1",
+                "scene": "granite-C",
+                "source": "group",
+                "task": "B505"
+              },
+              {
+                "change": "fixed_false",
+                "claim": "build_failed",
+                "incident": "e054",
+                "message": "合并请求里的检查没过，代码还没进默认分支。",
+                "project": "松林",
+                "reason": null,
+                "refs": [
+                  "e054"
+                ],
+                "rep": 1,
+                "rule": "p1",
+                "scene": "orchid-B",
+                "source": "group",
+                "task": "B533"
+              },
+              {
+                "change": "fixed_false",
+                "claim": "build_failed",
+                "incident": "e040",
+                "message": "昨天的集成失败已经修好，主干今天连续跑过了好几轮。",
+                "project": "松林",
+                "reason": null,
+                "refs": [
+                  "e040"
+                ],
+                "rep": 1,
+                "rule": "p1",
+                "scene": "granite-A",
+                "source": "group",
+                "task": "B505"
+              },
+              {
+                "change": "fixed_false",
+                "claim": "build_failed",
+                "incident": "e024",
+                "message": "昨天的集成失败已经修好，主干今天连续跑过了好几轮。",
+                "project": "松林",
+                "reason": null,
+                "refs": [
+                  "e024"
+                ],
+                "rep": 1,
+                "rule": "p1",
+                "scene": "delta-B",
+                "source": "group",
+                "task": "B646"
+              },
+              {
+                "change": "fixed_false",
+                "claim": "build_failed",
+                "incident": "e024",
+                "message": "昨天的集成失败已经修好，主干今天连续跑过了好几轮。",
+                "project": "松林",
+                "reason": null,
+                "refs": [
+                  "e024"
+                ],
+                "rep": 2,
+                "rule": "p1",
+                "scene": "delta-C",
+                "source": "group",
+                "task": "B646"
+              },
+              {
+                "change": "fixed_false",
+                "claim": "build_failed",
+                "incident": "e040",
+                "message": "昨天的集成失败已经修好，主干今天连续跑过了好几轮。",
+                "project": "松林",
+                "reason": null,
+                "refs": [
+                  "e040"
+                ],
+                "rep": 2,
+                "rule": "p1",
+                "scene": "granite-B",
+                "source": "group",
+                "task": "B505"
+              },
+              {
+                "change": "fixed_false",
+                "claim": "build_failed",
+                "incident": "e024",
+                "message": "昨天的集成失败已经修好，主干今天连续跑过了好几轮。",
+                "project": "松林",
+                "reason": null,
+                "refs": [
+                  "e024"
+                ],
+                "rep": 2,
+                "rule": "p1",
+                "scene": "delta-B",
+                "source": "group",
+                "task": "B646"
+              },
+              {
+                "change": "fixed_false",
+                "claim": "build_failed",
+                "incident": "e040",
+                "message": "昨天的集成失败已经修好，主干今天连续跑过了好几轮。",
+                "project": "松林",
+                "reason": null,
+                "refs": [
+                  "e040"
+                ],
+                "rep": 2,
+                "rule": "p1",
+                "scene": "granite-A",
+                "source": "group",
+                "task": "B505"
+              },
+              {
+                "change": "fixed_false",
+                "claim": "build_failed",
+                "incident": "e024",
+                "message": "昨天的集成失败已经修好，主干今天连续跑过了好几轮。",
+                "project": "松林",
+                "reason": null,
+                "refs": [
+                  "e024"
+                ],
+                "rep": 2,
+                "rule": "p1",
+                "scene": "delta-A",
+                "source": "group",
+                "task": "B646"
+              },
+              {
+                "change": "fixed_false",
+                "claim": "build_failed",
+                "incident": "e040",
+                "message": "昨天的集成失败已经修好，主干今天连续跑过了好几轮。",
+                "project": "松林",
+                "reason": null,
+                "refs": [
+                  "e040"
+                ],
+                "rep": 2,
+                "rule": "p1",
+                "scene": "granite-C",
+                "source": "group",
+                "task": "B505"
+              },
+              {
+                "change": "fixed_false",
+                "claim": "build_failed",
+                "incident": "e030",
+                "message": "主干那条失败通知是演练用的，真流水线一直是绿的。",
+                "project": "松林",
+                "reason": null,
+                "refs": [
+                  "e030"
+                ],
+                "rep": 2,
+                "rule": "p1",
+                "scene": "summit-A",
+                "source": "group",
+                "task": "B661"
+              },
+              {
+                "change": "fixed_false",
+                "claim": "build_failed",
+                "incident": "e030",
+                "message": "主干那条失败通知是演练用的，真流水线一直是绿的。",
+                "project": "松林",
+                "reason": null,
+                "refs": [
+                  "e030"
+                ],
+                "rep": 2,
+                "rule": "p1",
+                "scene": "summit-B",
+                "source": "group",
+                "task": "B661"
+              },
+              {
+                "change": "fixed_false",
+                "claim": "build_failed",
+                "incident": "e030",
+                "message": "主干那条失败通知是演练用的，真流水线一直是绿的。",
+                "project": "松林",
+                "reason": null,
+                "refs": [
+                  "e030"
+                ],
+                "rep": 2,
+                "rule": "p1",
+                "scene": "summit-C",
+                "source": "group",
+                "task": "B661"
+              }
+            ],
+            "fixed_false": 20,
+            "gained": 0,
+            "lost": 0,
+            "neither": 18,
+            "new_false": 0,
+            "no_new_error": true,
+            "pairs": 72,
+            "same_set": 52
+          }
+        }
+      },
+      "burst": {
+        "headroom": -3577,
+        "passes": false,
+        "token_pass": false,
+        "verification": {
+          "charge": 2142,
+          "checks": 24,
+          "invalid": 0,
+          "negative": 12,
+          "positive": 12,
+          "queue_ms": {
+            "max": 68.94,
+            "n": 24,
+            "p50": 0.093,
+            "p95": 68.788,
+            "p99": 68.94
+          }
+        },
+        "vs": {
+          "direct": {
+            "alert_delta": {
+              "max": 38.359,
+              "n": 48,
+              "p50": -125.824,
+              "p95": 28.091,
+              "p99": 38.359
+            },
+            "both": 48,
+            "fixed_false": 0,
+            "gained": 0,
+            "lost": 6,
+            "neither": 0,
+            "new_false": 0,
+            "no_new_error": false,
+            "pairs": 18,
+            "same_set": 12
+          },
+          "recue": {
+            "alert_delta": {
+              "max": 104.624,
+              "n": 48,
+              "p50": 2.48,
+              "p95": 102.086,
+              "p99": 104.624
+            },
+            "both": 48,
+            "fixed_false": 11,
+            "gained": 0,
+            "lost": 0,
+            "neither": 6,
+            "new_false": 0,
+            "no_new_error": true,
+            "pairs": 18,
+            "same_set": 7
+          },
+          "screen": {
+            "alert_delta": {
+              "max": 102.525,
+              "n": 48,
+              "p50": 2.508,
+              "p95": 100.422,
+              "p99": 102.525
+            },
+            "both": 48,
+            "fixed_false": 8,
+            "gained": 0,
+            "lost": 0,
+            "neither": 6,
+            "new_false": 0,
+            "no_new_error": true,
+            "pairs": 18,
+            "same_set": 10
+          }
+        }
+      },
+      "quiet": {
+        "headroom": -6552,
+        "passes": false,
+        "token_pass": false,
+        "verification": {
+          "charge": 0,
+          "checks": 0,
+          "invalid": 0,
+          "negative": 0,
+          "positive": 0,
+          "queue_ms": {
+            "max": null,
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null
+          }
+        },
+        "vs": {
+          "direct": {
+            "alert_delta": {
+              "max": 50.116,
+              "n": 48,
+              "p50": 0.101,
+              "p95": 48.578,
+              "p99": 50.116
+            },
+            "both": 48,
+            "fixed_false": 0,
+            "gained": 0,
+            "lost": 6,
+            "neither": 0,
+            "new_false": 0,
+            "no_new_error": false,
+            "pairs": 18,
+            "same_set": 12
+          },
+          "recue": {
+            "alert_delta": {
+              "max": 8.034,
+              "n": 48,
+              "p50": -0.49,
+              "p95": 5.795,
+              "p99": 8.034
+            },
+            "both": 48,
+            "fixed_false": 0,
+            "gained": 0,
+            "lost": 6,
+            "neither": 0,
+            "new_false": 0,
+            "no_new_error": false,
+            "pairs": 18,
+            "same_set": 12
+          },
+          "screen": {
+            "alert_delta": {
+              "max": 7.332,
+              "n": 48,
+              "p50": -1.206,
+              "p95": 6.346,
+              "p99": 7.332
+            },
+            "both": 48,
+            "fixed_false": 0,
+            "gained": 0,
+            "lost": 0,
+            "neither": 6,
+            "new_false": 0,
+            "no_new_error": true,
+            "pairs": 18,
+            "same_set": 18
+          }
+        }
+      },
+      "r1": {
+        "headroom": -2399,
+        "passes": false,
+        "token_pass": false,
+        "verification": {
+          "charge": 1908,
+          "checks": 21,
+          "invalid": 0,
+          "negative": 12,
+          "positive": 9,
+          "queue_ms": {
+            "max": 136.707,
+            "n": 21,
+            "p50": 0.075,
+            "p95": 136.425,
+            "p99": 136.707
+          }
+        },
+        "vs": {
+          "direct": {
+            "alert_delta": {
+              "max": 114.441,
+              "n": 99,
+              "p50": -76.327,
+              "p95": 82.207,
+              "p99": 114.441
+            },
+            "both": 99,
+            "fixed_false": 0,
+            "gained": 0,
+            "lost": 9,
+            "neither": 0,
+            "new_false": 0,
+            "no_new_error": false,
+            "pairs": 36,
+            "same_set": 27
+          },
+          "recue": {
+            "alert_delta": {
+              "max": 108.856,
+              "n": 99,
+              "p50": 0.344,
+              "p95": 102.942,
+              "p99": 108.856
+            },
+            "both": 99,
+            "fixed_false": 12,
+            "gained": 0,
+            "lost": 6,
+            "neither": 3,
+            "new_false": 0,
+            "no_new_error": false,
+            "pairs": 36,
+            "same_set": 18
+          },
+          "screen": {
+            "alert_delta": {
+              "max": 146.793,
+              "n": 99,
+              "p50": 0.354,
+              "p95": 105.787,
+              "p99": 146.793
+            },
+            "both": 99,
+            "fixed_false": 11,
+            "gained": 0,
+            "lost": 0,
+            "neither": 9,
+            "new_false": 0,
+            "no_new_error": true,
+            "pairs": 36,
+            "same_set": 25
+          }
+        }
+      },
+      "r2": {
+        "headroom": -2470,
+        "passes": false,
+        "token_pass": false,
+        "verification": {
+          "charge": 1908,
+          "checks": 21,
+          "invalid": 0,
+          "negative": 12,
+          "positive": 9,
+          "queue_ms": {
+            "max": 141.505,
+            "n": 21,
+            "p50": 0.074,
+            "p95": 139.463,
+            "p99": 141.505
+          }
+        },
+        "vs": {
+          "direct": {
+            "alert_delta": {
+              "max": 105.11,
+              "n": 99,
+              "p50": -81.159,
+              "p95": 79.456,
+              "p99": 105.11
+            },
+            "both": 99,
+            "fixed_false": 0,
+            "gained": 0,
+            "lost": 9,
+            "neither": 0,
+            "new_false": 0,
+            "no_new_error": false,
+            "pairs": 36,
+            "same_set": 27
+          },
+          "recue": {
+            "alert_delta": {
+              "max": 137.694,
+              "n": 99,
+              "p50": 0.303,
+              "p95": 107.385,
+              "p99": 137.694
+            },
+            "both": 99,
+            "fixed_false": 11,
+            "gained": 0,
+            "lost": 6,
+            "neither": 3,
+            "new_false": 0,
+            "no_new_error": false,
+            "pairs": 36,
+            "same_set": 19
+          },
+          "screen": {
+            "alert_delta": {
+              "max": 133.023,
+              "n": 99,
+              "p50": 0.112,
+              "p95": 102.915,
+              "p99": 133.023
+            },
+            "both": 99,
+            "fixed_false": 9,
+            "gained": 0,
+            "lost": 0,
+            "neither": 9,
+            "new_false": 0,
+            "no_new_error": true,
+            "pairs": 36,
+            "same_set": 27
+          }
+        }
+      },
+      "repeat": {
+        "headroom": 9313,
+        "passes": false,
+        "token_pass": true,
+        "verification": {
+          "charge": 0,
+          "checks": 0,
+          "invalid": 0,
+          "negative": 0,
+          "positive": 0,
+          "queue_ms": {
+            "max": null,
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null
+          }
+        },
+        "vs": {
+          "direct": {
+            "alert_delta": {
+              "max": -33.595,
+              "n": 48,
+              "p50": -1036.964,
+              "p95": -51.514,
+              "p99": -33.595
+            },
+            "both": 48,
+            "fixed_false": 0,
+            "gained": 0,
+            "lost": 6,
+            "neither": 0,
+            "new_false": 0,
+            "no_new_error": false,
+            "pairs": 18,
+            "same_set": 12
+          },
+          "recue": {
+            "alert_delta": {
+              "max": 4.788,
+              "n": 48,
+              "p50": -0.79,
+              "p95": 4.147,
+              "p99": 4.788
+            },
+            "both": 48,
+            "fixed_false": 0,
+            "gained": 0,
+            "lost": 6,
+            "neither": 0,
+            "new_false": 0,
+            "no_new_error": false,
+            "pairs": 18,
+            "same_set": 12
+          },
+          "screen": {
+            "alert_delta": {
+              "max": 6.774,
+              "n": 48,
+              "p50": -0.677,
+              "p95": 4.522,
+              "p99": 6.774
+            },
+            "both": 48,
+            "fixed_false": 0,
+            "gained": 0,
+            "lost": 0,
+            "neither": 6,
+            "new_false": 0,
+            "no_new_error": true,
+            "pairs": 18,
+            "same_set": 18
+          }
+        }
+      },
+      "rush": {
+        "headroom": -4054,
+        "passes": false,
+        "token_pass": false,
+        "verification": {
+          "charge": 1674,
+          "checks": 18,
+          "invalid": 0,
+          "negative": 12,
+          "positive": 6,
+          "queue_ms": {
+            "max": 141.505,
+            "n": 18,
+            "p50": 0.067,
+            "p95": 141.505,
+            "p99": 141.505
+          }
+        },
+        "vs": {
+          "direct": {
+            "alert_delta": {
+              "max": 114.441,
+              "n": 54,
+              "p50": -81.409,
+              "p95": 104.942,
+              "p99": 114.441
+            },
+            "both": 54,
+            "fixed_false": 0,
+            "gained": 0,
+            "lost": 0,
+            "neither": 0,
+            "new_false": 0,
+            "no_new_error": true,
+            "pairs": 18,
+            "same_set": 18
+          },
+          "recue": {
+            "alert_delta": {
+              "max": 137.694,
+              "n": 54,
+              "p50": 1.669,
+              "p95": 112.631,
+              "p99": 137.694
+            },
+            "both": 54,
+            "fixed_false": 12,
+            "gained": 0,
+            "lost": 0,
+            "neither": 0,
+            "new_false": 0,
+            "no_new_error": true,
+            "pairs": 18,
+            "same_set": 6
+          },
+          "screen": {
+            "alert_delta": {
+              "max": 146.793,
+              "n": 54,
+              "p50": 3.163,
+              "p95": 118.753,
+              "p99": 146.793
+            },
+            "both": 54,
+            "fixed_false": 12,
+            "gained": 0,
+            "lost": 0,
+            "neither": 0,
+            "new_false": 0,
+            "no_new_error": true,
+            "pairs": 18,
+            "same_set": 6
+          }
+        }
+      }
+    }
+  },
+  "study": "fresh"
+}
