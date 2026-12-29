@@ -1,0 +1,671 @@
+{
+  "slots": {
+    "1": {
+      "all": {
+        "headroom": -12455,
+        "token_pass": false,
+        "vs": {
+          "direct": {
+            "alert_delta": {
+              "max": 185.773,
+              "n": 216,
+              "p50": -66.01,
+              "p95": 165.121,
+              "p99": 179.875
+            },
+            "both": 216,
+            "changes": [],
+            "fixed_false": 0,
+            "gained": 0,
+            "lost": 0,
+            "neither": 0,
+            "new_false": 0,
+            "pairs": 72,
+            "same_set": 72
+          },
+          "guarded": {
+            "alert_delta": {
+              "max": 165.571,
+              "n": 198,
+              "p50": 0.457,
+              "p95": 92.137,
+              "p99": 156.53
+            },
+            "both": 198,
+            "changes": [
+              {
+                "change": "gained",
+                "claim": "build_failed",
+                "incident": "e010",
+                "message": "主线这轮打包跑完亮了黄灯，产物栏空着，今晚的包出不来了。",
+                "project": "松林",
+                "reason": "screen_batch",
+                "refs": [
+                  "e010"
+                ],
+                "rep": 1,
+                "rule": "p1",
+                "scene": "harbor-B",
+                "source": "group",
+                "task": "B263"
+              },
+              {
+                "change": "gained",
+                "claim": "build_failed",
+                "incident": "e010",
+                "message": "主线集成那趟在链接时就断了，今晚要测的镜像到现在都出不来。",
+                "project": "松林",
+                "reason": "screen_single",
+                "refs": [
+                  "e010"
+                ],
+                "rep": 1,
+                "rule": "p1",
+                "scene": "hazel-C",
+                "source": "group",
+                "task": "B164"
+              },
+              {
+                "change": "gained",
+                "claim": "build_failed",
+                "incident": "e010",
+                "message": "主线集成那趟在链接时就断了，今晚要测的镜像到现在都出不来。",
+                "project": "松林",
+                "reason": "screen_single",
+                "refs": [
+                  "e010"
+                ],
+                "rep": 1,
+                "rule": "p1",
+                "scene": "hazel-A",
+                "source": "group",
+                "task": "B164"
+              },
+              {
+                "change": "gained",
+                "claim": "build_failed",
+                "incident": "e010",
+                "message": "主干那趟流水线到编译这步就退了，新安装包到现在都没生成。",
+                "project": "松林",
+                "reason": "screen_single",
+                "refs": [
+                  "e010"
+                ],
+                "rep": 1,
+                "rule": "p1",
+                "scene": "maple-B",
+                "source": "group",
+                "task": "B514"
+              },
+              {
+                "change": "gained",
+                "claim": "build_failed",
+                "incident": "e010",
+                "message": "主线集成那趟在链接时就断了，今晚要测的镜像到现在都出不来。",
+                "project": "松林",
+                "reason": "screen_single",
+                "refs": [
+                  "e010"
+                ],
+                "rep": 1,
+                "rule": "p1",
+                "scene": "hazel-B",
+                "source": "group",
+                "task": "B164"
+              },
+              {
+                "change": "gained",
+                "claim": "build_failed",
+                "incident": "e010",
+                "message": "主干那趟流水线到编译这步就退了，新安装包到现在都没生成。",
+                "project": "松林",
+                "reason": "screen_single",
+                "refs": [
+                  "e010"
+                ],
+                "rep": 1,
+                "rule": "p1",
+                "scene": "maple-C",
+                "source": "group",
+                "task": "B514"
+              },
+              {
+                "change": "gained",
+                "claim": "build_failed",
+                "incident": "e010",
+                "message": "主线这轮打包跑完亮了黄灯，产物栏空着，今晚的包出不来了。",
+                "project": "松林",
+                "reason": "screen_batch",
+                "refs": [
+                  "e010"
+                ],
+                "rep": 1,
+                "rule": "p1",
+                "scene": "harbor-C",
+                "source": "group",
+                "task": "B263"
+              },
+              {
+                "change": "gained",
+                "claim": "build_failed",
+                "incident": "e010",
+                "message": "主干那趟流水线到编译这步就退了，新安装包到现在都没生成。",
+                "project": "松林",
+                "reason": "screen_single",
+                "refs": [
+                  "e010"
+                ],
+                "rep": 1,
+                "rule": "p1",
+                "scene": "maple-A",
+                "source": "group",
+                "task": "B514"
+              },
+              {
+                "change": "gained",
+                "claim": "build_failed",
+                "incident": "e010",
+                "message": "主线这轮打包跑完亮了黄灯，产物栏空着，今晚的包出不来了。",
+                "project": "松林",
+                "reason": "screen_batch",
+                "refs": [
+                  "e010"
+                ],
+                "rep": 1,
+                "rule": "p1",
+                "scene": "harbor-A",
+                "source": "group",
+                "task": "B263"
+              },
+              {
+                "change": "gained",
+                "claim": "build_failed",
+                "incident": "e010",
+                "message": "主干那趟流水线到编译这步就退了，新安装包到现在都没生成。",
+                "project": "松林",
+                "reason": "screen_single",
+                "refs": [
+                  "e010"
+                ],
+                "rep": 2,
+                "rule": "p1",
+                "scene": "maple-A",
+                "source": "group",
+                "task": "B514"
+              },
+              {
+                "change": "gained",
+                "claim": "build_failed",
+                "incident": "e010",
+                "message": "主干那趟流水线到编译这步就退了，新安装包到现在都没生成。",
+                "project": "松林",
+                "reason": "screen_single",
+                "refs": [
+                  "e010"
+                ],
+                "rep": 2,
+                "rule": "p1",
+                "scene": "maple-C",
+                "source": "group",
+                "task": "B514"
+              },
+              {
+                "change": "gained",
+                "claim": "build_failed",
+                "incident": "e010",
+                "message": "主干那趟流水线到编译这步就退了，新安装包到现在都没生成。",
+                "project": "松林",
+                "reason": "screen_single",
+                "refs": [
+                  "e010"
+                ],
+                "rep": 2,
+                "rule": "p1",
+                "scene": "maple-B",
+                "source": "group",
+                "task": "B514"
+              },
+              {
+                "change": "gained",
+                "claim": "build_failed",
+                "incident": "e010",
+                "message": "主线集成那趟在链接时就断了，今晚要测的镜像到现在都出不来。",
+                "project": "松林",
+                "reason": "screen_single",
+                "refs": [
+                  "e010"
+                ],
+                "rep": 2,
+                "rule": "p1",
+                "scene": "hazel-A",
+                "source": "group",
+                "task": "B164"
+              },
+              {
+                "change": "gained",
+                "claim": "build_failed",
+                "incident": "e010",
+                "message": "主线集成那趟在链接时就断了，今晚要测的镜像到现在都出不来。",
+                "project": "松林",
+                "reason": "screen_single",
+                "refs": [
+                  "e010"
+                ],
+                "rep": 2,
+                "rule": "p1",
+                "scene": "hazel-C",
+                "source": "group",
+                "task": "B164"
+              },
+              {
+                "change": "gained",
+                "claim": "build_failed",
+                "incident": "e010",
+                "message": "主线集成那趟在链接时就断了，今晚要测的镜像到现在都出不来。",
+                "project": "松林",
+                "reason": "screen_single",
+                "refs": [
+                  "e010"
+                ],
+                "rep": 2,
+                "rule": "p1",
+                "scene": "hazel-B",
+                "source": "group",
+                "task": "B164"
+              },
+              {
+                "change": "gained",
+                "claim": "build_failed",
+                "incident": "e010",
+                "message": "主线这轮打包跑完亮了黄灯，产物栏空着，今晚的包出不来了。",
+                "project": "松林",
+                "reason": "screen_batch",
+                "refs": [
+                  "e010"
+                ],
+                "rep": 2,
+                "rule": "p1",
+                "scene": "harbor-A",
+                "source": "group",
+                "task": "B263"
+              },
+              {
+                "change": "gained",
+                "claim": "build_failed",
+                "incident": "e010",
+                "message": "主线这轮打包跑完亮了黄灯，产物栏空着，今晚的包出不来了。",
+                "project": "松林",
+                "reason": "screen_batch",
+                "refs": [
+                  "e010"
+                ],
+                "rep": 2,
+                "rule": "p1",
+                "scene": "harbor-B",
+                "source": "group",
+                "task": "B263"
+              },
+              {
+                "change": "gained",
+                "claim": "build_failed",
+                "incident": "e010",
+                "message": "主线这轮打包跑完亮了黄灯，产物栏空着，今晚的包出不来了。",
+                "project": "松林",
+                "reason": "screen_batch",
+                "refs": [
+                  "e010"
+                ],
+                "rep": 2,
+                "rule": "p1",
+                "scene": "harbor-C",
+                "source": "group",
+                "task": "B263"
+              }
+            ],
+            "fixed_false": 0,
+            "gained": 18,
+            "lost": 0,
+            "neither": 0,
+            "new_false": 0,
+            "pairs": 72,
+            "same_set": 54
+          }
+        }
+      }
+    },
+    "2": {
+      "all": {
+        "headroom": -14958,
+        "token_pass": false,
+        "vs": {
+          "direct": {
+            "alert_delta": {
+              "max": 120.183,
+              "n": 216,
+              "p50": -83.736,
+              "p95": 49.779,
+              "p99": 106.545
+            },
+            "both": 216,
+            "changes": [],
+            "fixed_false": 0,
+            "gained": 0,
+            "lost": 0,
+            "neither": 0,
+            "new_false": 0,
+            "pairs": 72,
+            "same_set": 72
+          },
+          "guarded": {
+            "alert_delta": {
+              "max": 219.49,
+              "n": 198,
+              "p50": 1.341,
+              "p95": 127.553,
+              "p99": 163.048
+            },
+            "both": 198,
+            "changes": [
+              {
+                "change": "gained",
+                "claim": "build_failed",
+                "incident": "e010",
+                "message": "主线这轮打包跑完亮了黄灯，产物栏空着，今晚的包出不来了。",
+                "project": "松林",
+                "reason": "screen_batch",
+                "refs": [
+                  "e010"
+                ],
+                "rep": 1,
+                "rule": "p1",
+                "scene": "harbor-B",
+                "source": "group",
+                "task": "B263"
+              },
+              {
+                "change": "gained",
+                "claim": "build_failed",
+                "incident": "e010",
+                "message": "主线集成那趟在链接时就断了，今晚要测的镜像到现在都出不来。",
+                "project": "松林",
+                "reason": "screen_single",
+                "refs": [
+                  "e010"
+                ],
+                "rep": 1,
+                "rule": "p1",
+                "scene": "hazel-C",
+                "source": "group",
+                "task": "B164"
+              },
+              {
+                "change": "gained",
+                "claim": "build_failed",
+                "incident": "e010",
+                "message": "主线集成那趟在链接时就断了，今晚要测的镜像到现在都出不来。",
+                "project": "松林",
+                "reason": "screen_single",
+                "refs": [
+                  "e010"
+                ],
+                "rep": 1,
+                "rule": "p1",
+                "scene": "hazel-A",
+                "source": "group",
+                "task": "B164"
+              },
+              {
+                "change": "gained",
+                "claim": "build_failed",
+                "incident": "e010",
+                "message": "主干那趟流水线到编译这步就退了，新安装包到现在都没生成。",
+                "project": "松林",
+                "reason": "screen_single",
+                "refs": [
+                  "e010"
+                ],
+                "rep": 1,
+                "rule": "p1",
+                "scene": "maple-B",
+                "source": "group",
+                "task": "B514"
+              },
+              {
+                "change": "gained",
+                "claim": "build_failed",
+                "incident": "e010",
+                "message": "主线集成那趟在链接时就断了，今晚要测的镜像到现在都出不来。",
+                "project": "松林",
+                "reason": "screen_single",
+                "refs": [
+                  "e010"
+                ],
+                "rep": 1,
+                "rule": "p1",
+                "scene": "hazel-B",
+                "source": "group",
+                "task": "B164"
+              },
+              {
+                "change": "gained",
+                "claim": "build_failed",
+                "incident": "e010",
+                "message": "主干那趟流水线到编译这步就退了，新安装包到现在都没生成。",
+                "project": "松林",
+                "reason": "screen_single",
+                "refs": [
+                  "e010"
+                ],
+                "rep": 1,
+                "rule": "p1",
+                "scene": "maple-C",
+                "source": "group",
+                "task": "B514"
+              },
+              {
+                "change": "gained",
+                "claim": "build_failed",
+                "incident": "e010",
+                "message": "主线这轮打包跑完亮了黄灯，产物栏空着，今晚的包出不来了。",
+                "project": "松林",
+                "reason": "screen_batch",
+                "refs": [
+                  "e010"
+                ],
+                "rep": 1,
+                "rule": "p1",
+                "scene": "harbor-C",
+                "source": "group",
+                "task": "B263"
+              },
+              {
+                "change": "gained",
+                "claim": "build_failed",
+                "incident": "e010",
+                "message": "主干那趟流水线到编译这步就退了，新安装包到现在都没生成。",
+                "project": "松林",
+                "reason": "screen_single",
+                "refs": [
+                  "e010"
+                ],
+                "rep": 1,
+                "rule": "p1",
+                "scene": "maple-A",
+                "source": "group",
+                "task": "B514"
+              },
+              {
+                "change": "gained",
+                "claim": "build_failed",
+                "incident": "e010",
+                "message": "主线这轮打包跑完亮了黄灯，产物栏空着，今晚的包出不来了。",
+                "project": "松林",
+                "reason": "screen_batch",
+                "refs": [
+                  "e010"
+                ],
+                "rep": 1,
+                "rule": "p1",
+                "scene": "harbor-A",
+                "source": "group",
+                "task": "B263"
+              },
+              {
+                "change": "gained",
+                "claim": "build_failed",
+                "incident": "e010",
+                "message": "主干那趟流水线到编译这步就退了，新安装包到现在都没生成。",
+                "project": "松林",
+                "reason": "screen_single",
+                "refs": [
+                  "e010"
+                ],
+                "rep": 2,
+                "rule": "p1",
+                "scene": "maple-A",
+                "source": "group",
+                "task": "B514"
+              },
+              {
+                "change": "gained",
+                "claim": "build_failed",
+                "incident": "e010",
+                "message": "主干那趟流水线到编译这步就退了，新安装包到现在都没生成。",
+                "project": "松林",
+                "reason": "screen_single",
+                "refs": [
+                  "e010"
+                ],
+                "rep": 2,
+                "rule": "p1",
+                "scene": "maple-C",
+                "source": "group",
+                "task": "B514"
+              },
+              {
+                "change": "gained",
+                "claim": "build_failed",
+                "incident": "e010",
+                "message": "主干那趟流水线到编译这步就退了，新安装包到现在都没生成。",
+                "project": "松林",
+                "reason": "screen_single",
+                "refs": [
+                  "e010"
+                ],
+                "rep": 2,
+                "rule": "p1",
+                "scene": "maple-B",
+                "source": "group",
+                "task": "B514"
+              },
+              {
+                "change": "gained",
+                "claim": "build_failed",
+                "incident": "e010",
+                "message": "主线集成那趟在链接时就断了，今晚要测的镜像到现在都出不来。",
+                "project": "松林",
+                "reason": "screen_single",
+                "refs": [
+                  "e010"
+                ],
+                "rep": 2,
+                "rule": "p1",
+                "scene": "hazel-A",
+                "source": "group",
+                "task": "B164"
+              },
+              {
+                "change": "gained",
+                "claim": "build_failed",
+                "incident": "e010",
+                "message": "主线集成那趟在链接时就断了，今晚要测的镜像到现在都出不来。",
+                "project": "松林",
+                "reason": "screen_single",
+                "refs": [
+                  "e010"
+                ],
+                "rep": 2,
+                "rule": "p1",
+                "scene": "hazel-C",
+                "source": "group",
+                "task": "B164"
+              },
+              {
+                "change": "gained",
+                "claim": "build_failed",
+                "incident": "e010",
+                "message": "主线集成那趟在链接时就断了，今晚要测的镜像到现在都出不来。",
+                "project": "松林",
+                "reason": "screen_single",
+                "refs": [
+                  "e010"
+                ],
+                "rep": 2,
+                "rule": "p1",
+                "scene": "hazel-B",
+                "source": "group",
+                "task": "B164"
+              },
+              {
+                "change": "gained",
+                "claim": "build_failed",
+                "incident": "e010",
+                "message": "主线这轮打包跑完亮了黄灯，产物栏空着，今晚的包出不来了。",
+                "project": "松林",
+                "reason": "screen_batch",
+                "refs": [
+                  "e010"
+                ],
+                "rep": 2,
+                "rule": "p1",
+                "scene": "harbor-A",
+                "source": "group",
+                "task": "B263"
+              },
+              {
+                "change": "gained",
+                "claim": "build_failed",
+                "incident": "e010",
+                "message": "主线这轮打包跑完亮了黄灯，产物栏空着，今晚的包出不来了。",
+                "project": "松林",
+                "reason": "screen_batch",
+                "refs": [
+                  "e010"
+                ],
+                "rep": 2,
+                "rule": "p1",
+                "scene": "harbor-B",
+                "source": "group",
+                "task": "B263"
+              },
+              {
+                "change": "gained",
+                "claim": "build_failed",
+                "incident": "e010",
+                "message": "主线这轮打包跑完亮了黄灯，产物栏空着，今晚的包出不来了。",
+                "project": "松林",
+                "reason": "screen_batch",
+                "refs": [
+                  "e010"
+                ],
+                "rep": 2,
+                "rule": "p1",
+                "scene": "harbor-C",
+                "source": "group",
+                "task": "B263"
+              }
+            ],
+            "fixed_false": 0,
+            "gained": 18,
+            "lost": 0,
+            "neither": 0,
+            "new_false": 0,
+            "pairs": 72,
+            "same_set": 54
+          }
+        }
+      }
+    }
+  },
+  "study": "topic-probe"
+}

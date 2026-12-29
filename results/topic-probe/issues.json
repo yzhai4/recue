@@ -1,0 +1,398 @@
+[
+  {
+    "arm": "guarded",
+    "job": "B263",
+    "refs": [
+      "e010"
+    ],
+    "rep": 1,
+    "scenario": "harbor-B",
+    "slots": 1,
+    "type": "miss"
+  },
+  {
+    "arm": "guarded",
+    "job": "B164",
+    "refs": [
+      "e010"
+    ],
+    "rep": 1,
+    "scenario": "hazel-C",
+    "slots": 1,
+    "type": "miss"
+  },
+  {
+    "arm": "guarded",
+    "job": "B164",
+    "refs": [
+      "e010"
+    ],
+    "rep": 1,
+    "scenario": "hazel-A",
+    "slots": 1,
+    "type": "miss"
+  },
+  {
+    "arm": "guarded",
+    "job": "B514",
+    "refs": [
+      "e010"
+    ],
+    "rep": 1,
+    "scenario": "maple-B",
+    "slots": 1,
+    "type": "miss"
+  },
+  {
+    "arm": "guarded",
+    "job": "B164",
+    "refs": [
+      "e010"
+    ],
+    "rep": 1,
+    "scenario": "hazel-B",
+    "slots": 1,
+    "type": "miss"
+  },
+  {
+    "arm": "guarded",
+    "job": "B514",
+    "refs": [
+      "e010"
+    ],
+    "rep": 1,
+    "scenario": "maple-C",
+    "slots": 1,
+    "type": "miss"
+  },
+  {
+    "arm": "guarded",
+    "job": "B263",
+    "refs": [
+      "e010"
+    ],
+    "rep": 1,
+    "scenario": "harbor-C",
+    "slots": 1,
+    "type": "miss"
+  },
+  {
+    "arm": "guarded",
+    "job": "B514",
+    "refs": [
+      "e010"
+    ],
+    "rep": 1,
+    "scenario": "maple-A",
+    "slots": 1,
+    "type": "miss"
+  },
+  {
+    "arm": "guarded",
+    "job": "B263",
+    "refs": [
+      "e010"
+    ],
+    "rep": 1,
+    "scenario": "harbor-A",
+    "slots": 1,
+    "type": "miss"
+  },
+  {
+    "arm": "guarded",
+    "job": "B263",
+    "refs": [
+      "e010"
+    ],
+    "rep": 1,
+    "scenario": "harbor-B",
+    "slots": 2,
+    "type": "miss"
+  },
+  {
+    "arm": "guarded",
+    "job": "B164",
+    "refs": [
+      "e010"
+    ],
+    "rep": 1,
+    "scenario": "hazel-C",
+    "slots": 2,
+    "type": "miss"
+  },
+  {
+    "arm": "guarded",
+    "job": "B164",
+    "refs": [
+      "e010"
+    ],
+    "rep": 1,
+    "scenario": "hazel-A",
+    "slots": 2,
+    "type": "miss"
+  },
+  {
+    "arm": "guarded",
+    "job": "B514",
+    "refs": [
+      "e010"
+    ],
+    "rep": 1,
+    "scenario": "maple-B",
+    "slots": 2,
+    "type": "miss"
+  },
+  {
+    "arm": "guarded",
+    "job": "B164",
+    "refs": [
+      "e010"
+    ],
+    "rep": 1,
+    "scenario": "hazel-B",
+    "slots": 2,
+    "type": "miss"
+  },
+  {
+    "arm": "guarded",
+    "job": "B514",
+    "refs": [
+      "e010"
+    ],
+    "rep": 1,
+    "scenario": "maple-C",
+    "slots": 2,
+    "type": "miss"
+  },
+  {
+    "arm": "guarded",
+    "job": "B263",
+    "refs": [
+      "e010"
+    ],
+    "rep": 1,
+    "scenario": "harbor-C",
+    "slots": 2,
+    "type": "miss"
+  },
+  {
+    "arm": "guarded",
+    "job": "B514",
+    "refs": [
+      "e010"
+    ],
+    "rep": 1,
+    "scenario": "maple-A",
+    "slots": 2,
+    "type": "miss"
+  },
+  {
+    "arm": "guarded",
+    "job": "B263",
+    "refs": [
+      "e010"
+    ],
+    "rep": 1,
+    "scenario": "harbor-A",
+    "slots": 2,
+    "type": "miss"
+  },
+  {
+    "arm": "guarded",
+    "job": "B514",
+    "refs": [
+      "e010"
+    ],
+    "rep": 2,
+    "scenario": "maple-A",
+    "slots": 2,
+    "type": "miss"
+  },
+  {
+    "arm": "guarded",
+    "job": "B514",
+    "refs": [
+      "e010"
+    ],
+    "rep": 2,
+    "scenario": "maple-C",
+    "slots": 2,
+    "type": "miss"
+  },
+  {
+    "arm": "guarded",
+    "job": "B514",
+    "refs": [
+      "e010"
+    ],
+    "rep": 2,
+    "scenario": "maple-B",
+    "slots": 2,
+    "type": "miss"
+  },
+  {
+    "arm": "guarded",
+    "job": "B164",
+    "refs": [
+      "e010"
+    ],
+    "rep": 2,
+    "scenario": "hazel-A",
+    "slots": 2,
+    "type": "miss"
+  },
+  {
+    "arm": "guarded",
+    "job": "B164",
+    "refs": [
+      "e010"
+    ],
+    "rep": 2,
+    "scenario": "hazel-C",
+    "slots": 2,
+    "type": "miss"
+  },
+  {
+    "arm": "guarded",
+    "job": "B164",
+    "refs": [
+      "e010"
+    ],
+    "rep": 2,
+    "scenario": "hazel-B",
+    "slots": 2,
+    "type": "miss"
+  },
+  {
+    "arm": "guarded",
+    "job": "B263",
+    "refs": [
+      "e010"
+    ],
+    "rep": 2,
+    "scenario": "harbor-A",
+    "slots": 2,
+    "type": "miss"
+  },
+  {
+    "arm": "guarded",
+    "job": "B263",
+    "refs": [
+      "e010"
+    ],
+    "rep": 2,
+    "scenario": "harbor-B",
+    "slots": 2,
+    "type": "miss"
+  },
+  {
+    "arm": "guarded",
+    "job": "B263",
+    "refs": [
+      "e010"
+    ],
+    "rep": 2,
+    "scenario": "harbor-C",
+    "slots": 2,
+    "type": "miss"
+  },
+  {
+    "arm": "guarded",
+    "job": "B514",
+    "refs": [
+      "e010"
+    ],
+    "rep": 2,
+    "scenario": "maple-A",
+    "slots": 1,
+    "type": "miss"
+  },
+  {
+    "arm": "guarded",
+    "job": "B514",
+    "refs": [
+      "e010"
+    ],
+    "rep": 2,
+    "scenario": "maple-C",
+    "slots": 1,
+    "type": "miss"
+  },
+  {
+    "arm": "guarded",
+    "job": "B514",
+    "refs": [
+      "e010"
+    ],
+    "rep": 2,
+    "scenario": "maple-B",
+    "slots": 1,
+    "type": "miss"
+  },
+  {
+    "arm": "guarded",
+    "job": "B164",
+    "refs": [
+      "e010"
+    ],
+    "rep": 2,
+    "scenario": "hazel-A",
+    "slots": 1,
+    "type": "miss"
+  },
+  {
+    "arm": "guarded",
+    "job": "B164",
+    "refs": [
+      "e010"
+    ],
+    "rep": 2,
+    "scenario": "hazel-C",
+    "slots": 1,
+    "type": "miss"
+  },
+  {
+    "arm": "guarded",
+    "job": "B164",
+    "refs": [
+      "e010"
+    ],
+    "rep": 2,
+    "scenario": "hazel-B",
+    "slots": 1,
+    "type": "miss"
+  },
+  {
+    "arm": "guarded",
+    "job": "B263",
+    "refs": [
+      "e010"
+    ],
+    "rep": 2,
+    "scenario": "harbor-A",
+    "slots": 1,
+    "type": "miss"
+  },
+  {
+    "arm": "guarded",
+    "job": "B263",
+    "refs": [
+      "e010"
+    ],
+    "rep": 2,
+    "scenario": "harbor-B",
+    "slots": 1,
+    "type": "miss"
+  },
+  {
+    "arm": "guarded",
+    "job": "B263",
+    "refs": [
+      "e010"
+    ],
+    "rep": 2,
+    "scenario": "harbor-C",
+    "slots": 1,
+    "type": "miss"
+  }
+]

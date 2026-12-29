@@ -82,7 +82,7 @@ def export():
     require(total == 3*(624+768+576+864+576+432)+12*12+144, "incomplete chat inventory")
     lines = ["# 聊天短答原文核对", "", "[回到报告](local.md) · [核对代码](../recue/live/replies.py)", "",
              f"合计 {total:,} 次短问，按问题、预期和原答合并为 {len(rows)} 行。"
-             f"其中 {flagged} 次未匹配下列完整格式，需要逐项阅读。", "",
+             f"其中 {flagged} 次未匹配下列完整格式，在表内标记为复核。", "",
              "这是看过初测后追加的核对。原始计分的编号和关键词匹配有可能误收带否定的回答。"
              "这里重新计算乘法和时钟，从输入重建提问时的状态，核对完整编号、等式及最终答案。"
              "只允许表中这类简短格式，允许空格和部分标点变化。未匹配不一定答错。"
@@ -91,6 +91,12 @@ def export():
              "表中换行用换行标记显示。", "",
              "|问题|预期|模型原答|初测|行号|单问实验|候选复核|换文案|压力|双槽诊断|话题诊断|核对|",
              "|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---|"]
+    mismatches = {k: v for k,v in counts.items() if not k[-1]}
+    if mismatches == {("pressure-v1", "M117 目前怎么样？请带上编号。", "M117 状态=oom", "M117-状态=oom", False): 36}:
+        lines[6:6] = ["本次复核的 36 条均为压力流里的同一个格式差异。"
+                      "原答为 `M117-状态=oom`，预期为 `M117 状态=oom`。"
+                      "三次提问时，M117 均已发生内存溢出且没有恢复。任务号和状态正确，"
+                      "连字符不符合事后整句检查的格式。保留复核标记，不改变原计分。", ""]
     for q, expected, answer, ok in rows:
         values = "|".join(str(counts[name,q,expected,answer,ok]) for name in STUDIES)
         shown = answer.replace("|","&#124;").replace("\n","<br>")

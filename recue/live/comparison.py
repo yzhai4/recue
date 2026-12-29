@@ -315,7 +315,7 @@ def headline(lines, estimate, studies):
         f"借用逐条回执为 {e['checks']} 个待确认项加回 {e['extra']:,} Token。"
         f"当时提醒集合有 {e['equal']}/{e['pairs']} 对与逐条相同，未重新排队或生成。", "",
         "第二行是重新启动引擎后，同一段输入、相同容量、第一轮的独立运行。"
-        "这段已参与构思方法，只检验算式能否落地。上表以两轮合计为准。", ""])
+        "这段已参与构思方法，只检验算式能否落地。上表以两轮合计为准。[核对每轮及每项复核的估算误差](forecast.md)。", ""])
     first = studies[0][0]["slots"]["1"]["r1"]
     r = first["guarded"]
     matrix(lines,"单槽首轮 逐条Token 原合批Token 筛掉单条 复核数 复核Token 候选Token 剩余 余量 按时 误扰 逐条同结果",
@@ -387,7 +387,7 @@ def render(lines, summary, paired):
     cuts = [(n,LABELS[cut],slots[n][cut]["direct"],slots[n][cut]["guarded"],v["vs"]["direct"])
             for n in nlist for cut,v in ref[n].items() if cut!="all"]
     matrix(lines,"并发 切片 逐条Token 候选Token 剩余 节省 按时 误扰/实发 新漏 挽回 新误扰 首段P95 答完P95 提醒P95",
-           [(n,k,a["tokens"],b["tokens"],pct_left(b,a),rate(b["saved_pct"]),
+           [(n,k,a["tokens"],b["tokens"],pct_left(b,a),rate(100*(a["tokens"]-b["tokens"])/a["tokens"]),
              f"{a['hit']}→{b['hit']}/{b['required']}",
              fraction(a,"false","visible")+"→"+fraction(b,"false","visible"),
              v["lost"],v["gained"],v["new_false"],
