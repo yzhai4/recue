@@ -20,3 +20,17 @@
 ## 事先约定的解释
 
 优先核对两种候选策略是否实际筛掉应报消息，是否丢失逐条能处理的目标。即使总量降幅超过 80%，若以漏掉原本能提醒的目标、增加误扰或严重影响聊天为代价，也不能声称解决了任务。若逐条判断恢复精度却增加成本，直接报告这笔开销。主表仍分别保留初版、复验、连续压力实验。重复测量不增加独立文案数。
+
+## 文案与复核
+
+判定规则先在本地提交 `aeb57e4`。第三组文件 [isolation.json](../recue/data/isolation.json) 的 SHA-256 为 `1d190b3203b83e55e6f7e65b90f31643b045c9bb2beb9f90613a5e73112cc64f`。随后单独对 132 条原文打乱、隐藏标签，用 Gemini Neon 做静态核对。24 个正例一致，无存疑项。仍由独立预设的场景目标计分。辅助核对只为[另一份复算脚本](../tools/isolation-crosscheck.py)提供[正例正文](../tools/third-annotations.json)，对在线决策不可见。每批文案实际入流 129 条，在订阅范围内 126 条。
+
+输入接口把来源通道随每个任务登记。筛查阶段只按本次已到达的任务查询通道。核算阶段仅用该批实际投递的行重建选择，不使用其余记录或未来投递。首遍候选完全一致才允许比较。空批和被筛除的单条都占用工作线程，账单为零。脚本把本地完成的工作统一记在 `local_batches`，可包含只有一条的任务。
+
+```sh
+python3 -m recue.live report results/isolation-v1
+python3 tools/isolation-crosscheck.py results/isolation-v1
+python3 tools/ledger.py results/isolation-v1
+```
+
+[回到报告](local.md) · [分组数据](tables.md) · [第三组原始记录](../results/isolation-v1)

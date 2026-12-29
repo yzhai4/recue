@@ -13,7 +13,9 @@ def main():
     acquire.add_argument("--server", type=Path, default=DEFAULT_SERVER)
     acquire.add_argument("--model", type=Path, default=DEFAULT_MODEL)
     acquire.add_argument("--out", type=Path, required=True, help="new directory, never overwritten")
-    acquire.add_argument("--transfer", action="store_true", help="L2: new office text and sparse adapter")
+    choice = acquire.add_mutually_exclusive_group()
+    choice.add_argument("--isolation", action="store_true", help="L3: grouped versus separate judgments")
+    choice.add_argument("--transfer", action="store_true", help="L2: new office text and sparse adapter")
     acquire.add_argument("--smoke", action="store_true", help="separate development stream")
     acquire.add_argument("--rounds", type=int, choices=(1, 2), default=2)
     audit = sub.add_parser("report")
@@ -21,7 +23,9 @@ def main():
     audit.add_argument("--write", action="store_true")
     args = parser.parse_args()
     if args.command == "run":
-        if args.transfer:
+        if args.isolation:
+            from .isolation import run
+        elif args.transfer:
             from .transfer import run
         else:
             from .runner import run

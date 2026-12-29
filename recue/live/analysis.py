@@ -9,7 +9,8 @@ import re
 from collections import Counter, defaultdict
 from dataclasses import asdict
 
-from . import runner, transfer
+from . import isolation, runner, transfer
+from .eligibility import verify_qualified
 from .adapter import verify_call
 from .cases import METHODS, PROFILES, build, digest
 from .client import SEED, prompts, request_hash
@@ -95,7 +96,9 @@ def trace_check(run, events):
         if len(ids) > 1:
             require([e.t for e in group] == sorted(e.t for e in group), "group order")
         prompt = prompts(kind, group, snapshots[ids[0]])
-        if "arm" in run:
+        if run.get("arm") in ("isolated","pooled"):
+            sent = verify_qualified(prompt, group, call)
+        elif "arm" in run:
             sent = verify_call(run["arm"], prompt, call)
         else:
             sent = True
@@ -172,6 +175,20 @@ def assess(run, events, truth):
     samples = defaultdict(list)
     failures = []
     by_id = {s.id:s for s in events}
+    if run.get("arm") in ("pooled", "isolated"):
+        # The same screen applies to every ordinary message, including single rows.
+        important = {g["refs"][-1] for g in truth["goals"]}
+        for c in run["calls"]:
+            if c["kind"] != "route" or c["retry"]:
+                continue
+            for pos, ident in enumerate(c["ids"]):
+                item = by_id[ident]
+                if item.channel == "bot":
+                    require(pos in c["kept"], "bot was screened")
+                elif item.channel == "group":
+                    stats["eligible_rows"] += 1
+                    stats["screened"] += pos not in c["kept"]
+                    stats["screened_goals"] += item.ref in important and pos not in c["kept"]
     samples["arrival_lag"] = [t-e.t for e, t in zip(events, run["arrivals"])]
     samples["drain"] = [run["end"]-events[-1].t]
     samples["queue_peak"] = [run["queue_peak"]]
@@ -295,11 +312,13 @@ def summarize(groups):
         for out, col in (("saved_pct", "tokens"), ("route_saved_pct", "route_tokens"),
                          ("fewer_calls_pct", "calls")):
             group[out] = pct(direct[col]-group[col], direct[col]) if key != "alone" else None
-    r = values["recue"]
     remaining = values["direct"]["tokens"] // 5
-    r["target_tokens"] = remaining
-    r["over_target"] = r["tokens"]-remaining
-    r["other_than_group"] = r["tokens"]-r.get("route_group_tokens", 0)
+    for name in ("recue","isolated","pooled"):
+        if name in values:
+            r = values[name]
+            r["target_tokens"] = remaining
+            r["over_target"] = r["tokens"]-remaining
+            r["other_than_group"] = r["tokens"]-r.get("route_group_tokens", 0)
     return values
 
 
@@ -314,8 +333,8 @@ def verified_rows(path, spec, done):
     require(spec["environment"]["weights_sha256"] == WEIGHT_HASH, "model mismatch")
     require("build 13797," in spec["environment"]["version"], "different llama.cpp build")
     require(spec["args"] == {str(n):flags(n) for n in (1, 2)}, "capacity flags changed")
-    require(spec.get("study", "initial") in ("initial", "transfer"), "unknown study")
-    study = transfer if spec.get("study") == "transfer" else runner
+    study = {"initial":runner, "transfer":transfer, "isolation":isolation}.get(spec.get("study","initial"))
+    require(study is not None, "unknown study")
     require(spec["source"] == study.code_hashes() and study.manifest() == spec["scenarios"],
             "source or input drift")
     require((spec["seed"], spec["batch_size"], spec["batch_ms"]) == (SEED, BATCH_SIZE, BATCH_MS),
@@ -336,9 +355,9 @@ def verified_rows(path, spec, done):
                 line = f.readline()
                 require(bool(line), "missing run")
                 row = json.loads(line)
-                if study == transfer:
+                if study != runner:
                     require(row["arm"] == method, "arm mismatch")
-                    method = transfer.METHOD[method]
+                    method = study.METHOD[method]
                 else:
                     require("arm" not in row, "unexpected transfer routing")
                 require((row["scenario"], row["rep"], row["slots"], row["method"])
@@ -374,6 +393,8 @@ def compare_pairs(pairs):
     for (capacity, _, _, _), row in pairs.items():
         require(len({c["request"] for c in row.values()}) == 1, "chat prompts differ across arms")
         keys = [("recue","direct")]
+        if "isolated" in row:
+            keys.extend([("isolated", "direct"), ("isolated", "pooled")])
         if "alone" in row:
             keys.extend([("recue","alone"), ("direct","alone")])
         for method, ref in keys:
@@ -399,8 +420,14 @@ def calculate(path):
     groups = {str(n):defaultdict(lambda:defaultdict(Group)) for n in (1, 2)}
     issues, per_run = [], []
     pairs = defaultdict(dict)
+    stream = {"initial":build, "transfer":transfer.build, "isolation":isolation.build}[spec.get("study","initial")]
+    screening = {}
     for run, i, b in verified_rows(path, spec, done):
-        events, truth = (transfer.build if "arm" in run else build)(i, b)
+        events, truth = stream(i, b)
+        if run.get("arm") in ("pooled", "isolated"):
+            ids = sorted(c["ids"][j] for c in run["calls"] if not c["retry"] for j in c["kept"])
+            key = (run["rep"],run["slots"],run["scenario"])
+            require(screening.setdefault(key, ids) == ids, "different first-pass candidates")
         counts, times, errors = assess(run, events, truth)
         note_pair(pairs, run, events)
         capacity, method = str(run["slots"]), run.get("arm", run["method"])
@@ -450,8 +477,9 @@ def report(path, write=False):
           f" ({result['warm_tokens']} tokens).")
     print("slots method    tokens  saved%   chatTTFT95 / end95 (ms)  false/visible  hit/required")
     for n, groups in result["slots"].items():
-        arms = transfer.ARMS if result["study"] == "transfer" else METHODS
-        for name in (*arms, "alone"):
+        arms = {"transfer":(*transfer.ARMS,"alone"), "initial":(*METHODS,"alone"),
+                "isolation":isolation.ARMS}[result["study"]]
+        for name in arms:
             g = groups["all"][name]
             ms = g["ms"]
             saved = "-" if g["saved_pct"] is None else f"{g['saved_pct']:.2f}"

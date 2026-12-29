@@ -2,7 +2,7 @@
 
 from collections import Counter, defaultdict
 
-from . import transfer
+from . import isolation, transfer
 from .analysis import distribution, read_json, require, verified_rows
 from .cases import build
 
@@ -54,12 +54,15 @@ def compare(path, summary):
     screens = defaultdict(Counter)
     distinct_errors = defaultdict(set)
     second = summary["study"] == "transfer"
+    third = summary["study"] == "isolation"
+    candidate = "isolated" if third else "recue"
+    stream = isolation.build if third else transfer.build if second else build
     for run, i, b in verified_rows(path, read_json(path/"manifest.json"), read_json(path/"complete.json")):
         arm = run.get("arm", run["method"])
-        if arm not in ("direct", "recue", "indexed", "filtered"):
+        if arm not in ("direct", "recue", "indexed", "filtered", "isolated", "pooled"):
             continue
         n, rep, scene = run["slots"], run["rep"], run["scenario"]
-        events, truth = (transfer.build if second else build)(i, b)
+        events, truth = stream(i, b)
         by_id = {e.id:e for e in events}
         bad = errors[n, rep, scene, arm]
         missed = {x["job"] for x in bad if x["type"] == "miss"}
@@ -83,17 +86,18 @@ def compare(path, summary):
     pairs = {}
     for n in (1, 2):
         groups = summary["slots"][str(n)]["all"]
-        actual = timings[n, "recue"]
-        for ref in ("direct", "indexed" if second else "filtered"):
+        actual = timings[n, candidate]
+        refs = ("direct","pooled","recue") if third else ("direct", "indexed" if second else "filtered")
+        for ref in refs:
             stats = pair_scores(actual, timings[n, ref])
-            require(len(actual) == groups["recue"]["required"] == groups[ref]["required"]
-                    and stats["both"] + stats["gained"] == groups["recue"]["hit"]
+            require(len(actual) == groups[candidate]["required"] == groups[ref]["required"]
+                    and stats["both"] + stats["gained"] == groups[candidate]["hit"]
                     and stats["both"] + stats["lost"] == groups[ref]["hit"],
                     "paired and pooled hit counts differ")
             pairs[n, ref] = stats
         if second:
-            require(screens[n]["skipped"] == groups["recue"].get("screened", 0),
+            require(screens[n]["skipped"] == groups[candidate].get("screened", 0),
                     "different count of first-pass screened rows")
-        screens[n]["false_texts"] = len(distinct_errors[n, "recue"])
+        screens[n]["false_texts"] = len(distinct_errors[n, candidate])
         screens[n]["direct_false_texts"] = len(distinct_errors[n, "direct"])
     return pairs, screens
