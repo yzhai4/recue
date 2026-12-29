@@ -3,6 +3,10 @@
 import unittest
 from collections import Counter, defaultdict
 from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from unittest.mock import patch
+from types import SimpleNamespace
 
 from recue.live import adapter, analysis, confirm_runtime, topic_probe as probe
 from recue.live.costs import cross_screen
@@ -10,6 +14,61 @@ from tests.test_confirm import message, simulate
 
 
 class TopicCheck(unittest.TestCase):
+    def test_restore_a_completed_launch_only_if_all_receipts_agree(self):
+        with TemporaryDirectory() as temp:
+            out = Path(temp)
+            logfile, trace = out/"r1-n1.log", out/"r1-n1.jsonl.gz"
+            logfile.write_bytes(b"server")
+            trace.write_bytes(b"request receipts")
+            warm = [dict(text="56", cached=0)] * 2
+            probe.checkpoint(out/"r1-n1.warm.json", warm)
+            block = dict(key="r1-n1", warm=warm, runs=108, saturated=7,
+                         sha256=probe.digest_file(trace))
+            probe.checkpoint(out/"r1-n1.block.json",
+                             dict(block=block, log_sha256=probe.digest_file(logfile)))
+            self.assertEqual(probe.recover(out, "r1-n1", 108), block)
+            self.assertFalse(list(out.glob("*.partial")))
+            with self.assertRaisesRegex(ValueError, "changed checkpoint"):
+                probe.recover(out, "r1-n1", 3)
+            for file in (trace, logfile):
+                original = file.read_bytes()
+                file.write_bytes(b"changed")
+                with self.assertRaisesRegex(ValueError, "changed checkpoint"):
+                    probe.recover(out, "r1-n1", 108)
+                file.write_bytes(original)
+            probe.checkpoint(out/"r1-n1.warm.json", [])
+            with self.assertRaisesRegex(ValueError, "changed checkpoint"):
+                probe.recover(out, "r1-n1", 108)
+
+    def test_unfinished_launch_is_preserved_and_never_counted(self):
+        with TemporaryDirectory() as temp:
+            out = Path(temp)
+            all_files = ["r2-n2"+s for s in (".warm.json", ".log", ".jsonl.gz", ".block.partial")]
+            for f in all_files+["r1-n1.log"]:
+                (out/f).write_bytes(f.encode())
+            with patch("builtins.print"):
+                self.assertIsNone(probe.recover(out, "r2-n2", 108))
+            paths = list(out.glob("interrupted-r2-n2-*"))
+            self.assertEqual(len(paths), 1)
+            self.assertTrue((out/"r1-n1.log").exists())
+            for f in all_files:
+                self.assertFalse((out/f).exists())
+                self.assertEqual((paths[0]/f).read_bytes(), f.encode())
+
+    def test_resume_refuses_a_complete_run_or_different_environment(self):
+        with TemporaryDirectory() as temp, patch.object(probe, "environment", return_value={}), \
+                patch.object(probe, "specification", return_value={"seed": 123}), \
+                patch.object(probe, "launch") as start:
+            out = Path(temp)
+            args = SimpleNamespace(out=out, server=out, model=out, smoke=False, resume=True)
+            for env in ({"version":"another"}, {}):
+                probe.checkpoint(out/"manifest.json", dict(start_utc="start", seed=123, environment=env))
+                if not env:
+                    probe.checkpoint(out/"complete.json", {})
+                with self.assertRaisesRegex(ValueError, "cannot resume"):
+                    probe.run(args)
+            start.assert_not_called()
+
     def test_inputs_are_fixed_each_position_balanced_and_order_reversed(self):
         order = defaultdict(list)
         counts = Counter()

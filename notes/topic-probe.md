@@ -28,7 +28,7 @@
 
 ## 单独复测
 
-使用和[本机演示](runtime.md)相同的模型与推理器。目录必须全新。
+使用和[本机演示](runtime.md)相同的模型与推理器。首次启动必须使用新目录。
 
 ```sh
 python3 -m recue.live.topic_probe run --out runs/topic-probe
@@ -38,3 +38,11 @@ python3 tools/topic-crosscheck.py runs/topic-probe
 ```
 
 无需模型时，用 `python3 -m recue.live.topic_probe report`、`python3 tools/ledger.py results/topic-probe` 和 `python3 tools/topic-crosscheck.py results/topic-probe` 检查已有记录。
+
+## 中断与恢复记录
+
+这项补充诊断的前两次采集都因进程中断而未完成。第一次写完 108 + 108 次回放，下一段只可读到 5 行。第二次只可读到 89 行。两次都没有完整的预热回执与完成清单。所有中断文件单独保留在本地，均未纳入发布账单、图表或计数。此前的主实验、换文案和一分钟压力实验已经完成，不受影响。
+
+第三次从第一段开始。对比三份清单，变化只有开始时间及 [topic_probe.py](../recue/live/topic_probe.py) 的保存和恢复逻辑。输入顺序、调度、初筛、提示、模型、槽位、预热和指标保持一致。每次服务启动后单独留存预热记录，关闭后再写入此段的回放和服务日志散列。最终还要通过完整四段的排程检查、逐请求计量和配对核算。
+
+自行复测时，如果这个诊断被中断，先确认原进程已经退出。可在 `run` 命令末尾加 `--resume` 恢复同一目录。它会核对代码、数据、环境和已完成分段的记录。未完成的分段单独移入本地备份目录，从该段第一条重新跑。核对失败或已有完整结果时拒绝续跑。只有本诊断提供该选项。服务原始日志可能包含本机信息，不要公开。

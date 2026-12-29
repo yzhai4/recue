@@ -4,6 +4,7 @@ import argparse
 import gzip
 import json
 import random
+import tempfile
 import threading
 import time
 from collections import Counter, defaultdict
@@ -74,21 +75,65 @@ def specification(smoke):
                 predicates=dict(guarded=ORIGINAL.pattern, topic=TOPIC.pattern))
 
 
+def checkpoint(path, payload):
+    """Commit the small journal only after the gzip and server log are closed."""
+    temp = path.with_suffix(".partial")
+    save(temp, payload)
+    temp.replace(path)
+
+
+def recover(out, key, count):
+    """Reuse a complete launch only. Preserve the entire unfinished one locally."""
+    done = out/(key+".block.json")
+    if done.exists():
+        record = read_json(done)
+        block = record["block"]
+        require(block["key"] == key and block["runs"] == count and block["saturated"] > 0
+                and block["warm"] == read_json(out/(key+".warm.json"))
+                and len(block["warm"]) == 2
+                and all("56" in c["text"] and c["cached"] == 0 for c in block["warm"])
+                and digest_file(out/(key+".jsonl.gz")) == block["sha256"]
+                and digest_file(out/(key+".log")) == record["log_sha256"],
+                "changed checkpoint")
+        return block
+    partial = [out/(key+suffix) for suffix in (".log", ".jsonl.gz", ".warm.json",
+                                               ".warm.partial", ".block.partial")]
+    if any(p.exists() for p in partial):
+        backup = Path(tempfile.mkdtemp(prefix="interrupted-"+key+"-", dir=out))
+        for p in partial:
+            if p.exists():
+                p.rename(backup/p.name)
+        print(key, "restarting incomplete block, archived in", backup.name, flush=True)
+    return None
+
+
 def run(args):
     out = args.out
-    out.mkdir(parents=True, exist_ok=False)
     spec = specification(args.smoke)
     binary, model = args.server.resolve(), args.model.resolve()
-    save(out/"manifest.json", dict(spec, environment=environment(binary, model),
-                                   start_utc=datetime.now(timezone.utc).isoformat()))
+    manifest = dict(spec, environment=environment(binary, model))
+    if args.resume:
+        previous = read_json(out/"manifest.json")
+        previous.pop("start_utc")
+        require(previous == manifest and not (out/"complete.json").exists(), "cannot resume")
+    else:
+        out.mkdir(parents=True, exist_ok=False)
+        save(out/"manifest.json", dict(manifest, start_utc=datetime.now(timezone.utc).isoformat()))
     blocks = []
     for rep, n, items in schedule(args.smoke):
         key = f"r{rep}-n{n}"
+        if args.resume:
+            ready = recover(out, key, len(items))
+            if ready:
+                blocks.append(ready)
+                print(key, "verified saved block", flush=True)
+                continue
         print(key, "starting", len(items), "replays", flush=True)
         path = out/(key+".jsonl.gz")
         with launch(binary, model, n, out/(key+".log")) as client:
             warm = [client.infer(WARM, time.perf_counter_ns()) for _ in range(2)]
             require(all("56" in c["text"] and c["cached"] == 0 for c in warm), "warm-up")
+            checkpoint(out/(key+".warm.json"), warm)
             print(key, "warm answers", [c["text"] for c in warm], flush=True)
             full = 0
             with gzip.open(path, "xt", encoding="utf-8", compresslevel=5) as f:
@@ -107,10 +152,12 @@ def run(args):
                         print(key, f"{j}/{len(items)}", row["scenario"], arm, round(row["end"]), "ms,",
                               sum(bool(c.get("confirm")) for c in row["calls"]), "checks", flush=True)
             require(full > 0, "no saturation")
-            blocks.append(dict(key=key, warm=warm, runs=len(items), saturated=full, sha256=digest_file(path)))
+        block = dict(key=key, warm=warm, runs=len(items), saturated=full, sha256=digest_file(path))
+        checkpoint(out/(key+".block.json"), dict(block=block, log_sha256=digest_file(out/(key+".log"))))
+        blocks.append(block)
     require(specification(args.smoke) == spec, "source drift")
-    save(out/"complete.json", dict(runs=sum(b["runs"] for b in blocks), blocks=blocks,
-                                   end_utc=datetime.now(timezone.utc).isoformat()))
+    checkpoint(out/"complete.json", dict(runs=sum(b["runs"] for b in blocks), blocks=blocks,
+                                          end_utc=datetime.now(timezone.utc).isoformat()))
 
 
 def matched(path, done):
@@ -238,6 +285,7 @@ def main():
     a.add_argument("--model",type=Path,default=DEFAULT_MODEL)
     a.add_argument("--out",type=Path,required=True)
     a.add_argument("--smoke",action="store_true")
+    a.add_argument("--resume",action="store_true",help="resume a stopped run from complete server launches only")
     b=sub.add_parser("report")
     b.add_argument("path",type=Path,nargs="?",default=Path("results/topic-probe"))
     b.add_argument("--write",action="store_true")
