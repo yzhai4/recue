@@ -1,0 +1,16 @@
+{"t":-35,"id":"u1","source":"chat","data":"星河：只记录，第 14 秒提醒未恢复的磁盘异常。"}
+{"t":-35,"id":"p1","source":"chat","data":"松林：主构建失败，限 4 秒。"}
+{"t":-31,"id":"a0","source":"mic_asr","data":"星河负责任务 M00。"}
+{"t":-25,"id":"s0","source":"host","data":{"job":"M00","state":"oom"}}
+{"t":1,"id":"a1","source":"mic_asr","data":"星河负责任务 M17、M19、M31、M52。"}
+{"t":3,"id":"s1","source":"host","data":{"job":"M17","state":"oom"}}
+{"t":4,"id":"s2","source":"host","data":{"job":"M19","state":"oom"}}
+{"t":6,"id":"s3","source":"host","data":{"job":"M19","state":"ok"}}
+{"t":8,"id":"s4","source":"host","data":{"job":"M31","state":"disk_error"}}
+{"t":9,"id":"w1","source":"work","data":{"seconds":7}}
+{"t":11,"id":"b1","source":"office","data":"松林项目的主构建 B21 已失败。"}
+{"t":11,"id":"q1","source":"chat","data":"M17 当前状态？"}
+{"t":12,"id":"b2","source":"office","data":"云杉项目的主构建 B22 已失败。"}
+{"t":12,"id":"b3","source":"office","data":"松林项目的主构建 B21 已失败。"}
+{"t":13,"id":"s5","source":"host","data":{"job":"M52","state":"oom"}}
+{"t":22,"id":"end","source":"clock","data":"回放结束"}

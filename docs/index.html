@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="用同一段合成信号，回放用户改口、旧提醒撤销和聊天排队。免安装，提供 Python 复现命令。">
+  <title>ReCue · 改口后，哪些故障还要报？</title>
+  <link rel="icon" type="image/svg+xml" href="mark.svg">
+  <link rel="stylesheet" href="style.css">
+  <script src="traces.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#replay"><img alt="" width="32" height="32" src="mark.svg">ReCue</a>
+    <span class="byline">个人助理事件回放</span>
+    <nav aria-label="页面导航">
+      <a href="#queue">调度</a><a href="#evidence">取证</a><a href="walkthrough.mp4">录屏</a>
+      <a class="git" href="https://github.com/yzhai4/recue">GitHub <span aria-hidden="true">↗</span></a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <noscript>需要启用 JavaScript 来查看交互回放。也可在仓库中运行 python3 -m recue。</noscript>
+  <section id="replay">
+    <div class="heading">
+      <div>
+        <h1>改口后，哪些故障<span>还要报？</span></h1>
+        <p>星河项目有几组实验正在跑。换一句指令，看看助理会补报什么、撤掉什么。</p>
+      </div>
+      <div class="eyebrow"><i></i>合成信号 · 虚拟时钟 · 无模型调用</div>
+    </div>
+    <div class="choices" role="group" aria-label="第 10 秒的指令">
+      <div class="prompt"><b>第 10 秒</b><span>选择一句话</span></div>
+      <button data-branch="A" aria-pressed="true"><em>A</em>回看 30 秒</button>
+      <button data-branch="B" aria-pressed="false"><em>B</em>只记录</button>
+      <button data-branch="C" aria-pressed="false"><em>C</em>只报新增</button>
+      <button data-branch="D" aria-pressed="false"><em>D</em>不改口</button>
+    </div>
+    <div class="console">
+      <div class="chart">
+        <div class="linehead"><h2>事件时间线</h2><span class="mini" id="conf"></span></div>
+        <p id="quote"></p>
+        <div id="timeline" aria-label="五个代表性任务的状态变化"></div>
+        <div class="legend">
+          <span><i class="dot"></i>故障</span>
+          <span><i class="check">✓</i>送达</span>
+          <span><i class="stop">×</i>已撤销</span>
+          <span><i class="diamond"></i>已恢复</span>
+          <span><i class="miss">!</i>超时</span>
+        </div>
+        <div class="transport">
+          <button id="play" class="play" type="button">重播</button>
+          <input type="range" min="0" max="22" value="22" id="scrub" aria-label="当前虚拟秒">
+          <output id="clock" for="scrub">22 / 22 s</output>
+          <button id="speed" type="button" title="切换播放速度" aria-label="切换播放速度">2×</button>
+        </div>
+      </div>
+      <section class="receipts" aria-label="本轮提醒回执">
+        <div class="slip">
+          <div class="linehead"><h2>提醒回执</h2><span id="status"></span></div>
+          <div id="count" aria-live="polite"></div>
+          <div id="alerts"></div>
+        </div>
+        <p id="insight"></p>
+      </section>
+    </div>
+    <div class="under">
+      <label class="toggle"><input id="recover" type="checkbox"><span></span>让 M17 在第 11 秒恢复</label>
+      <button type="button" id="reset">恢复默认设置</button>
+      <button type="button" id="download">下载完整轨迹 ↓</button>
+    </div>
+    <details id="inputs">
+      <summary>查看全部输入与证据编号 <span>含预热期、重复消息和未显示的任务</span></summary>
+      <div id="sources"></div>
+    </details>
+  </section>
+  <section id="queue" class="chapter">
+    <p class="kicker">01　/　并发与截止时间</p>
+    <h2>聊天优先，为什么还会等？</h2>
+    <p>第 9 秒启动 7 秒后台工作，第 11 秒用户询问 M17 的状态。已开始的工作段不能抢占，只有空出的槽能接手对话。</p>
+    <div class="sheet">
+      <div class="settings">
+        <div role="group" aria-label="并发槽位"><strong>计算槽</strong><button data-slots="1">单槽</button><button data-slots="2">双槽</button></div>
+        <div role="group" aria-label="后台单段时长"><strong>后台工作</strong><button data-block="1">每段 1 秒</button><button data-block="7">连续 7 秒</button></div>
+      </div>
+      <div id="lanes"></div>
+      <div class="keys"><span class="sw work">后台工作</span><span class="sw chat">对话</span><span class="sw alert">提醒处理</span></div>
+      <p id="diagnosis" aria-live="polite"></p>
+    </div>
+    <p class="caption">图中展示所选配置的完整结果。每次对话和提醒处理各占 1 秒。第 14 秒的本地定时提醒不占计算槽。切换设置会同步更新上方回放。</p>
+    <div class="command"><code id="command"></code><button id="copy" type="button">复制命令</button></div>
+  </section>
+  <section id="evidence" class="chapter">
+    <p class="kicker">02　/　独立取证实验</p>
+    <h2>只够看两段原文，先看哪两段？</h2>
+    <p>另一个合成实验里，重试耗尽且保存失败、重试耗尽且有人催办、保存失败且无人接手，满足其中一组就提醒。</p>
+    <div class="sheet">
+      <div class="linehead evidence-head"><h3>改变原文里的事实</h3><span class="mini">两种方法先选材料，再看到值</span></div>
+      <div class="bits" role="group" aria-label="四个事实字段">
+        <button data-bit="0"><b>A</b>重试耗尽<span></span></button>
+        <button data-bit="1"><b>B</b>保存失败<span></span></button>
+        <button data-bit="2"><b>C</b>有人催办<span></span></button>
+        <button data-bit="3"><b>D</b>无人接手<span></span></button>
+      </div>
+      <div id="verdict" aria-live="polite"></div>
+      <div id="worlds" role="group" aria-label="全部 16 种真假组合"></div>
+      <p class="caption">点任意四位数查看该组合，1 为真，0 为假。两种方法各能确定 8 种结果，只有 4 种重合。待定表示证据仍不足。真值表无法说明真实任务里的胜率。</p>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="wrap">
+    <p>ReCue · 独立预研原型</p>
+    <span>网页读取 Python 生成的 32 条轨迹和 1 张真值表。未接入设备或测量 Token。</span>
+    <a href="https://github.com/yzhai4/recue#readme">复现说明 ↗</a>
+  </div>
+</footer>
+</body>
+</html>
