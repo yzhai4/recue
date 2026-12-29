@@ -5,6 +5,7 @@ from pathlib import Path
 
 from .analysis import read_json, require
 from .cases import METHODS
+from .outcomes import compare
 from .transfer import ARMS
 
 DEST = Path("notes/tables.md")
@@ -29,7 +30,7 @@ def fraction(g, num, den):
     return "—" if not g[den] else str(g[num])+"/"+str(g[den])
 
 
-def render(summary, title, lines):
+def render(summary, title, lines, source):
     add = lines.append
     second = summary["study"] == "transfer"
     arms = ARMS if second else METHODS
@@ -76,6 +77,26 @@ def render(summary, title, lines):
             fraction(g, "hit", "required"), rate(g["recall_pct"]), g["miss"],
             latency(g, "alert", "p50"), latency(g, "alert"), fraction(g, "exact", "runs"))
            for n, arm, g in both])
+    targets, screens = compare(source, summary)
+    table("同一件事是否被及时提醒", "并发 参照 共同命中 仅ReCue 仅参照 共同漏报 ReCue更早 延迟差P50 延迟差P95",
+          [(n, NAMES[ref], g["both"], g["gained"], g["lost"], g["neither"], g["earlier"],
+            latency(g, "change", "p50"), latency(g, "change"))
+           for (n, ref), g in targets.items()])
+    add("事后按轮次、场景、规则分支、任务、证据和时限配对。每行前四个结果之和为 216。"
+        "更早次数与延迟差只取双方共同命中的目标，先逐条用 ReCue 减去参照再取分位数。")
+    add("")
+    if second:
+        table("普通多行批次的第一遍初筛", "并发 方法 批内消息 初筛跳过 批内应报消息 应报中跳过",
+              [(n, "ReCue", g["batch_rows"], g["skipped"], g["important"], g["hidden"])
+               for n, g in sorted(screens.items())])
+        add("按实际提交的行号核对初筛对哪些消息生效。单条、机器人消息和重问不计入第一遍。"
+            "一条消息即使进入了提示，模型仍可能判错。改变初筛也会改变同批上下文和排队时间。")
+        add("")
+    add("按正文去重后，单、双并发的误扰分别涉及 "
+        f"{screens[1]['false_texts']}、{screens[2]['false_texts']} 条不同文本（ReCue），"
+        f"{screens[1]['direct_false_texts']}、{screens[2]['direct_false_texts']} 条不同文本（逐条）。"
+        "同一条文字可能在多次回放中反复误报。")
+    add("")
     table("普通问答与改口", "并发 方法 排队P95 首段P50 首段P95 答完P50 答完P95 最慢答完 短答核对 改口P95 改口核对",
           [(n, arm, latency(g, "chat_wait"), latency(g, "chat_ttft", "p50"),
             latency(g, "chat_ttft"), latency(g, "chat_complete", "p50"),
@@ -134,7 +155,8 @@ def export():
              "两项实验各有 12 个脚本、3 种用户规则、2 次时序重测。每个主方法每个容量有 72 次回放、"
              "3456 条外部信号、216 次短问答、72 次改口及 216 条应报事项。仅聊天参照每个容量有 72 问。", ""]
     for path, title in [("transfer-v1","L2 · 换文案复验"), ("local-v1","L1 · 初版")]:
-        render(read_json(Path("results")/path/"summary.json"), title, lines)
+        source = Path("results")/path
+        render(read_json(source/"summary.json"), title, lines, source)
     lines.append("表格由 `python3 -m recue.live.tables` 生成。")
     return ("\n".join(lines)+"\n").encode()
 
