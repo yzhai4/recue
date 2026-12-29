@@ -4,7 +4,9 @@ import argparse
 from collections import Counter, defaultdict
 from pathlib import Path
 
+from . import cases, confirmation, isolation, transfer
 from .adapter import SYMPTOM
+from .eligibility import TOPIC, relevant
 from .analysis import read_json, require
 from .comparison import HEADINGS, PATHS, blocks, matrix
 from .runtime import local_action
@@ -101,6 +103,40 @@ def collect(path, study):
     return counts
 
 
+def cross_screen(source):
+    """Distinct in-scope ordinary messages from the same family, not predictions."""
+    items = {}
+    for i in range(12):
+        events, truth = source.build(i, "A")
+        goals = {g["refs"][-1] for g in truth["goals"]}
+        for e in events:
+            if e.channel == "group" and e.project == "松林" and e.id == e.ref:
+                expected = e.ref in goals
+                require(items.setdefault(e.body,expected) == expected, "conflicting scope labels")
+    def selected(include):
+        texts = [text for text in items if include(text)]
+        return len(texts), sum(items[text] for text in texts)
+    return (len(items), sum(items.values())), tuple(selected(f) for f in (SYMPTOM.search, relevant, TOPIC.search))
+
+
+def describe_gates(lines):
+    lines.extend(["## 同一筛选条件换到另一批文字", "",
+        "下面是事后对原文做的静态检查。每批固定取 A 分支首次投递、订阅范围内的普通群消息，按原文去重。"
+        "三种改口共用相同的群消息。每格前者为进入候选的不同文字数，后者为其中的真故障数。"
+        "进入候选并不保证按时送达。未调用模型、未计算实际费用和延迟。", ""])
+    table = []
+    for title, source in (("初测", cases), ("原行号与复核", transfer), ("单问", isolation),
+                          ("复核换文案", confirmation.FRESH)):
+        total, tests = cross_screen(source)
+        table.append((title, *(f"{v} / {k}" for v,k in (total, *tests))))
+    matrix(lines, "文案 全部/真故障 L4故障词 L3话题且有风险 只看话题", table)
+    lines.extend(["L4 用[原故障词](../recue/live/adapter.py)。L3 同时要求[工程话题与风险线索](../recue/live/eligibility.py)，"
+                  "其风险词比 L4 更宽。即便 L3 在自己的文案上保留了所有真故障，"
+                  "遇到换文案组的“退了”和“就断了”仍会漏掉两种。"
+                  "只看话题沿用 L3 已有的 TOPIC，放弃风险词条件。该列只检验可见性，不能据此宣称它能满足成本或提醒目标。"
+                  "四批文字都是在明确的主构建任务下准备的，表达省略对象或依赖上下文时仍可能漏筛。", ""])
+
+
 def render(root):
     lines = [
         "# 从逐条原账单到初筛加复核，Token 省在哪一步？", "",
@@ -136,7 +172,8 @@ def render(root):
            [(title,n,t["direct"],t["direct"]-t["repeat"],t["guarded"],
              f"{1-t['guarded']/t['direct']:.2%}",f"{1-t['guarded']/(t['direct']-t['repeat']):.2%}")
             for title,n,t in records])
-    return ("\n".join(lines)+"\n").encode("utf-8")
+    describe_gates(lines)
+    return "\n".join(lines).encode("utf-8")
 
 
 def main():

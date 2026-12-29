@@ -7,9 +7,9 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 STUDIES = ("local-v1", "transfer-v1", "chat-probe", "pressure-v1", "isolation-v1",
-           "confirm-v1", "fresh-v1", "context-v1")
+           "confirm-v1", "fresh-v1", "context-v1", "topic-probe")
 EXTRA = {"chat-probe": "recue.live.probe", "pressure-v1": "recue.live.pressure",
-         "context-v1":"recue.live.context"}
+         "context-v1":"recue.live.context", "topic-probe":"recue.live.topic_probe"}
 
 
 def python(*args):
@@ -24,6 +24,8 @@ def audit(base, studies):
             python("-m", EXTRA[study], "report", base/study)
             if study == "pressure-v1":
                 python("tools/pressure-crosscheck.py", base/study)
+            if study == "topic-probe":
+                python("tools/topic-crosscheck.py", base/study)
             continue
         python("-m", "recue.live", "report", base/study)
         if study in ("confirm-v1","fresh-v1"):
@@ -76,6 +78,8 @@ def main():
         python("-m", "recue.live", "report", base/folder, "--write")
     for folder, module in EXTRA.items():
         if folder in selected:
+            if folder == "topic-probe":
+                python("-m", module, "run", *local, "--smoke", "--out", base/(folder+"-smoke"))
             python("-m", module, "run", *local, "--out", base/folder)
             python("-m", module, "report", base/folder, "--write")
     for study in selected:

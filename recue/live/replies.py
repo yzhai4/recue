@@ -11,7 +11,7 @@ from . import cases, confirmation, isolation, pressure, probe, transfer
 from .analysis import require
 
 STUDIES = ("local-v1", "transfer-v1", "isolation-v1", "confirm-v1", "fresh-v1",
-           "pressure-v1", "chat-probe")
+           "pressure-v1", "chat-probe", "topic-probe")
 OUTPUT = Path("notes/replies.md")
 
 
@@ -46,6 +46,8 @@ def collect(root, name, counts):
     if name in STUDIES[:5]:
         study = (cases, transfer, isolation, confirmation.CONFIRM, confirmation.FRESH)[STUDIES.index(name)]
         flows = {study.case_id(i,b):study.build(i,b)[0] for i in range(12) for b in "ABC"}
+    elif name == "topic-probe":
+        flows = {confirmation.fresh_id(i,b):confirmation.fresh_build(i,b)[0] for i in range(12) for b in "ABC"}
     elif name == "pressure-v1":
         flows["minute"] = pressure.stimulus()[0]
     for block in json.loads((directory/"complete.json").read_text(encoding="utf8"))["blocks"]:
@@ -77,7 +79,7 @@ def export():
     rows = sorted({k[1:] for k in counts})
     total = sum(counts.values())
     flagged = sum(v for k,v in counts.items() if not k[-1])
-    require(total == 3*(624+768+576+864+576)+12*12+144, "incomplete chat inventory")
+    require(total == 3*(624+768+576+864+576+432)+12*12+144, "incomplete chat inventory")
     lines = ["# 聊天短答原文核对", "", "[回到报告](local.md) · [核对代码](../recue/live/replies.py)", "",
              f"合计 {total:,} 次短问，按问题、预期和原答合并为 {len(rows)} 行。"
              f"其中 {flagged} 次未匹配下列完整格式，需要逐项阅读。", "",
@@ -87,8 +89,8 @@ def export():
              "原始指标不回写，结论限于这些模板。", "",
              "每个数字都是该问答组合出现的次数。复用模板、反复测量以及仅聊天参照也计入。"
              "表中换行用换行标记显示。", "",
-             "|问题|预期|模型原答|初测|行号|单问实验|候选复核|换文案|压力|双槽诊断|核对|",
-             "|---|---|---|---:|---:|---:|---:|---:|---:|---:|---|"]
+             "|问题|预期|模型原答|初测|行号|单问实验|候选复核|换文案|压力|双槽诊断|话题诊断|核对|",
+             "|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---|"]
     for q, expected, answer, ok in rows:
         values = "|".join(str(counts[name,q,expected,answer,ok]) for name in STUDIES)
         shown = answer.replace("|","&#124;").replace("\n","<br>")

@@ -70,13 +70,13 @@ def decode(raw, kept, n):
     return "".join(labels)
 
 
-def office(c, arm, items, first):
+def office(c, arm, items, first, predicate=SYMPTOM):
     n = len(items)
     require(n == 1 or (first and arm not in ("direct", "single") and 2 <= n <= 6
                        and all(e.channel == "group" for e in items)), "invalid batch")
     filter_group = first and arm != "direct" and (n > 1 or arm in SCREEN_SINGLE)
     kept = [j for j, e in enumerate(items)
-            if not filter_group or e.channel == "bot" or SYMPTOM.search(e.body)]
+            if not filter_group or e.channel == "bot" or predicate.search(e.body)]
     require(c["kept"] == kept and all(type(j) is int for j in c["kept"]), "wrong filter positions")
     if not kept:
         require(c["finish"] == "local" and c["prompt"] == c["output"] == 0 and
@@ -104,7 +104,7 @@ def followup(c, parent, confirm, row_end):
             require(c["start"] <= c["first"] <= c["end"], "invalid confirmation first content")
 
 
-def audit_calls(row, events):
+def audit_calls(row, events, predicate=SYMPTOM):
     arm = row["arm"]
     by_id = {e.id: e for e in events}
     release = {e.id: at for e, at in zip(events, row["arrivals"])}
@@ -132,7 +132,7 @@ def audit_calls(row, events):
                     and c["finish"] != "local", "invalid non-office call")
             continue
 
-        kept = office(c, arm, items, first)
+        kept = office(c, arm, items, first, predicate)
         if not first:
             parent = expected.pop((confirm, items[0].id), None)
             require(parent is not None, "extra, recursive or untriggered follow-up")
@@ -199,12 +199,12 @@ def notifications(row, events, goals, evidence):
     return reasons, false, delays
 
 
-def replay(row, case, pair):
+def replay(row, case, pair, predicate=SYMPTOM):
     arm = row["arm"]
     method = {"direct": "direct", "single": "filtered"}.get(arm, "recue")
     require(row["method"] == method and (row["rep"], row["slots"]) == pair,
             "wrong scheduler, repetition or capacity")
-    base, extra, direct, evidence = audit_calls(row, case[0])
+    base, extra, direct, evidence = audit_calls(row, case[0], predicate)
     # All optimized arms have the same billable input coverage as L2 ReCue.
     # Score receipts below with their explicit source incident and time window.
     counts, times = score(dict(row, calls=base, alerts=[]), case,
@@ -365,14 +365,14 @@ def check(result, summary):
         require(summary["total"] == total, "published total differs from grouped charges")
 
 
-def compare_pairs(result, recorded):
+def compare_pairs(result, recorded, candidate="guarded"):
     """Check every changed incident, not just a matching overall count."""
     require(recorded["study"] == result["study"], "paired report from different study")
     changes = {"new_miss":"lost","recovered":"gained","new_false":"new_false","removed_false":"fixed_false"}
     for n, arms in result["diagnostics"].items():
         group = recorded["slots"][n]["all"]
-        require(group["token_pass"] == arms["guarded"]["at_least_80_pct"], "budget status")
-        for ref, counted in arms["guarded"]["vs"].items():
+        require(group["token_pass"] == arms[candidate]["at_least_80_pct"], "budget status")
+        for ref, counted in arms[candidate]["vs"].items():
             claimed = group["vs"][ref]
             for a,b in {**changes, "both_hit":"both", "both_miss":"neither"}.items():
                 require(counted[a] == claimed[b],f"paired {b} count differs in {n}/{ref}")
