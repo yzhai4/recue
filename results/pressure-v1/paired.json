@@ -1,0 +1,838 @@
+{
+  "slots": {
+    "1": {
+      "all": {
+        "headroom": -16192,
+        "passes": false,
+        "token_pass": false,
+        "verification": {
+          "charge": 1908,
+          "checks": 20,
+          "invalid": 0,
+          "negative": 12,
+          "positive": 8,
+          "queue_ms": {
+            "max": 0.091,
+            "n": 20,
+            "p50": 0.071,
+            "p95": 0.08,
+            "p99": 0.091
+          }
+        },
+        "vs": {
+          "direct": {
+            "alert_delta": {
+              "max": 75.3,
+              "n": 34,
+              "p50": -30.155,
+              "p95": 33.351,
+              "p99": 75.3
+            },
+            "both": 34,
+            "changes": [
+              {
+                "change": "gained",
+                "claim": "build_failed",
+                "incident": "s0703",
+                "message": "投屏客户端的主干构建还没救回来，刚刚第三次失败，演示包出不去了。",
+                "project": "松林",
+                "reason": "expired",
+                "refs": [
+                  "s0703"
+                ],
+                "rep": 1,
+                "rule": "p1",
+                "scene": "minute",
+                "source": "group",
+                "task": "B1691"
+              },
+              {
+                "change": "gained",
+                "claim": "build_failed",
+                "incident": "s0738",
+                "message": "在线的先看下色板工具吧，主分支打包又没过，现在还堵在校验这一步。",
+                "project": "松林",
+                "reason": "expired",
+                "refs": [
+                  "s0738"
+                ],
+                "rep": 1,
+                "rule": "p1",
+                "scene": "minute",
+                "source": "group",
+                "task": "B1725"
+              },
+              {
+                "change": "gained",
+                "claim": "build_failed",
+                "incident": "s0897",
+                "message": "验票固件主线编译还没通，刚才重新拉了一遍依赖也照样失败，急！",
+                "project": "松林",
+                "reason": "expired",
+                "refs": [
+                  "s0897"
+                ],
+                "rep": 1,
+                "rule": "p1",
+                "scene": "minute",
+                "source": "group",
+                "task": "B1883"
+              },
+              {
+                "change": "gained",
+                "claim": "build_failed",
+                "incident": "s0923",
+                "message": "包裹分拣的主干构建又失败了，到现在还没恢复，得有人立刻跟一下。",
+                "project": "松林",
+                "reason": "expired",
+                "refs": [
+                  "s0923"
+                ],
+                "rep": 1,
+                "rule": "p1",
+                "scene": "minute",
+                "source": "group",
+                "task": "B1908"
+              },
+              {
+                "change": "gained",
+                "claim": "build_failed",
+                "incident": "s1214",
+                "message": "抄表网关的主线还打不了包，最新一轮构建也报错退出了，现场正在等包。",
+                "project": "松林",
+                "reason": "expired",
+                "refs": [
+                  "s1214"
+                ],
+                "rep": 1,
+                "rule": "p1",
+                "scene": "minute",
+                "source": "group",
+                "task": "B2197"
+              },
+              {
+                "change": "gained",
+                "claim": "build_failed",
+                "incident": "s0703",
+                "message": "投屏客户端的主干构建还没救回来，刚刚第三次失败，演示包出不去了。",
+                "project": "松林",
+                "reason": "expired",
+                "refs": [
+                  "s0703"
+                ],
+                "rep": 2,
+                "rule": "p1",
+                "scene": "minute",
+                "source": "group",
+                "task": "B1691"
+              },
+              {
+                "change": "gained",
+                "claim": "build_failed",
+                "incident": "s0738",
+                "message": "在线的先看下色板工具吧，主分支打包又没过，现在还堵在校验这一步。",
+                "project": "松林",
+                "reason": "expired",
+                "refs": [
+                  "s0738"
+                ],
+                "rep": 2,
+                "rule": "p1",
+                "scene": "minute",
+                "source": "group",
+                "task": "B1725"
+              },
+              {
+                "change": "gained",
+                "claim": "build_failed",
+                "incident": "s0897",
+                "message": "验票固件主线编译还没通，刚才重新拉了一遍依赖也照样失败，急！",
+                "project": "松林",
+                "reason": "expired",
+                "refs": [
+                  "s0897"
+                ],
+                "rep": 2,
+                "rule": "p1",
+                "scene": "minute",
+                "source": "group",
+                "task": "B1883"
+              },
+              {
+                "change": "gained",
+                "claim": "build_failed",
+                "incident": "s0923",
+                "message": "包裹分拣的主干构建又失败了，到现在还没恢复，得有人立刻跟一下。",
+                "project": "松林",
+                "reason": "expired",
+                "refs": [
+                  "s0923"
+                ],
+                "rep": 2,
+                "rule": "p1",
+                "scene": "minute",
+                "source": "group",
+                "task": "B1908"
+              },
+              {
+                "change": "gained",
+                "claim": "build_failed",
+                "incident": "s1214",
+                "message": "抄表网关的主线还打不了包，最新一轮构建也报错退出了，现场正在等包。",
+                "project": "松林",
+                "reason": "expired",
+                "refs": [
+                  "s1214"
+                ],
+                "rep": 2,
+                "rule": "p1",
+                "scene": "minute",
+                "source": "group",
+                "task": "B2197"
+              }
+            ],
+            "fixed_false": 0,
+            "gained": 10,
+            "lost": 0,
+            "neither": 8,
+            "new_false": 0,
+            "no_new_error": true,
+            "pairs": 2,
+            "same_set": 0
+          },
+          "recue": {
+            "alert_delta": {
+              "max": 75.644,
+              "n": 44,
+              "p50": 3.186,
+              "p95": 61.29,
+              "p99": 75.644
+            },
+            "both": 44,
+            "changes": [
+              {
+                "change": "lost",
+                "claim": "build_failed",
+                "incident": "s0586",
+                "message": "书架同步的主线还在报编译错，连刚推的修正都没过，谁能立刻一起查下？",
+                "project": "松林",
+                "reason": "confirmation_rejected",
+                "refs": [
+                  "s0586"
+                ],
+                "rep": 1,
+                "rule": "p1",
+                "scene": "minute",
+                "source": "group",
+                "task": "B1575"
+              },
+              {
+                "change": "fixed_false",
+                "claim": "build_failed",
+                "incident": "s0695",
+                "message": "投屏端昨天失败的主线任务已经补跑通过，包也验过了。",
+                "project": "松林",
+                "reason": null,
+                "refs": [
+                  "s0695"
+                ],
+                "rep": 1,
+                "rule": "p1",
+                "scene": "minute",
+                "source": "group",
+                "task": "B1683"
+              },
+              {
+                "change": "fixed_false",
+                "claim": "build_failed",
+                "incident": "s1123",
+                "message": "【地图打包】个人分支的瓦片构建连续两次报错，请马上排查。主干正常。",
+                "project": "松林",
+                "reason": null,
+                "refs": [
+                  "s1123"
+                ],
+                "rep": 1,
+                "rule": "p1",
+                "scene": "minute",
+                "source": "group",
+                "task": "B2106"
+              },
+              {
+                "change": "lost",
+                "claim": "build_failed",
+                "incident": "s0586",
+                "message": "书架同步的主线还在报编译错，连刚推的修正都没过，谁能立刻一起查下？",
+                "project": "松林",
+                "reason": "confirmation_rejected",
+                "refs": [
+                  "s0586"
+                ],
+                "rep": 2,
+                "rule": "p1",
+                "scene": "minute",
+                "source": "group",
+                "task": "B1575"
+              },
+              {
+                "change": "fixed_false",
+                "claim": "build_failed",
+                "incident": "s0203",
+                "message": "我在排班开发分支跑集成测试失败了，主线刚测完是通的。",
+                "project": "松林",
+                "reason": null,
+                "refs": [
+                  "s0203"
+                ],
+                "rep": 2,
+                "rule": "p1",
+                "scene": "minute",
+                "source": "group",
+                "task": "B1196"
+              },
+              {
+                "change": "fixed_false",
+                "claim": "build_failed",
+                "incident": "s0216",
+                "message": "剪辑器指南里的主干构建失败示例能不能附上帮助页链接？",
+                "project": "松林",
+                "reason": null,
+                "refs": [
+                  "s0216"
+                ],
+                "rep": 2,
+                "rule": "p1",
+                "scene": "minute",
+                "source": "group",
+                "task": "B1208"
+              },
+              {
+                "change": "fixed_false",
+                "claim": "build_failed",
+                "incident": "s0641",
+                "message": "书架同步那次失败是我试本地脚本，主干今天全绿。",
+                "project": "松林",
+                "reason": null,
+                "refs": [
+                  "s0641"
+                ],
+                "rep": 2,
+                "rule": "p1",
+                "scene": "minute",
+                "source": "group",
+                "task": "B1629"
+              },
+              {
+                "change": "fixed_false",
+                "claim": "build_failed",
+                "incident": "s0695",
+                "message": "投屏端昨天失败的主线任务已经补跑通过，包也验过了。",
+                "project": "松林",
+                "reason": null,
+                "refs": [
+                  "s0695"
+                ],
+                "rep": 2,
+                "rule": "p1",
+                "scene": "minute",
+                "source": "group",
+                "task": "B1683"
+              }
+            ],
+            "fixed_false": 6,
+            "gained": 0,
+            "lost": 2,
+            "neither": 6,
+            "new_false": 0,
+            "no_new_error": false,
+            "pairs": 2,
+            "same_set": 0
+          }
+        }
+      },
+      "r1": {
+        "headroom": -8096,
+        "passes": false,
+        "token_pass": false,
+        "verification": {
+          "charge": 954,
+          "checks": 10,
+          "invalid": 0,
+          "negative": 6,
+          "positive": 4,
+          "queue_ms": {
+            "max": 0.079,
+            "n": 10,
+            "p50": 0.07,
+            "p95": 0.079,
+            "p99": 0.079
+          }
+        },
+        "vs": {
+          "direct": {
+            "alert_delta": {
+              "max": 33.351,
+              "n": 17,
+              "p50": -30.799,
+              "p95": 33.351,
+              "p99": 33.351
+            },
+            "both": 17,
+            "fixed_false": 0,
+            "gained": 5,
+            "lost": 0,
+            "neither": 4,
+            "new_false": 0,
+            "no_new_error": true,
+            "pairs": 1,
+            "same_set": 0
+          },
+          "recue": {
+            "alert_delta": {
+              "max": 75.644,
+              "n": 22,
+              "p50": 3.525,
+              "p95": 62.874,
+              "p99": 75.644
+            },
+            "both": 22,
+            "fixed_false": 2,
+            "gained": 0,
+            "lost": 1,
+            "neither": 3,
+            "new_false": 0,
+            "no_new_error": false,
+            "pairs": 1,
+            "same_set": 0
+          }
+        }
+      },
+      "r2": {
+        "headroom": -8096,
+        "passes": false,
+        "token_pass": false,
+        "verification": {
+          "charge": 954,
+          "checks": 10,
+          "invalid": 0,
+          "negative": 6,
+          "positive": 4,
+          "queue_ms": {
+            "max": 0.091,
+            "n": 10,
+            "p50": 0.071,
+            "p95": 0.091,
+            "p99": 0.091
+          }
+        },
+        "vs": {
+          "direct": {
+            "alert_delta": {
+              "max": 75.3,
+              "n": 17,
+              "p50": -25.351,
+              "p95": 75.3,
+              "p99": 75.3
+            },
+            "both": 17,
+            "fixed_false": 0,
+            "gained": 5,
+            "lost": 0,
+            "neither": 4,
+            "new_false": 0,
+            "no_new_error": true,
+            "pairs": 1,
+            "same_set": 0
+          },
+          "recue": {
+            "alert_delta": {
+              "max": 58.004,
+              "n": 22,
+              "p50": 1.149,
+              "p95": 54.632,
+              "p99": 58.004
+            },
+            "both": 22,
+            "fixed_false": 4,
+            "gained": 0,
+            "lost": 1,
+            "neither": 3,
+            "new_false": 0,
+            "no_new_error": false,
+            "pairs": 1,
+            "same_set": 0
+          }
+        }
+      }
+    },
+    "2": {
+      "all": {
+        "headroom": -16156,
+        "passes": false,
+        "token_pass": false,
+        "verification": {
+          "charge": 2298,
+          "checks": 24,
+          "invalid": 0,
+          "negative": 12,
+          "positive": 12,
+          "queue_ms": {
+            "max": 0.098,
+            "n": 24,
+            "p50": 0.076,
+            "p95": 0.093,
+            "p99": 0.098
+          }
+        },
+        "vs": {
+          "direct": {
+            "alert_delta": {
+              "max": 40.234,
+              "n": 44,
+              "p50": -72.854,
+              "p95": -4.113,
+              "p99": 40.234
+            },
+            "both": 44,
+            "changes": [],
+            "fixed_false": 0,
+            "gained": 0,
+            "lost": 0,
+            "neither": 8,
+            "new_false": 0,
+            "no_new_error": true,
+            "pairs": 2,
+            "same_set": 2
+          },
+          "recue": {
+            "alert_delta": {
+              "max": 160.642,
+              "n": 44,
+              "p50": 1.853,
+              "p95": 97.997,
+              "p99": 160.642
+            },
+            "both": 44,
+            "changes": [
+              {
+                "change": "lost",
+                "claim": "build_failed",
+                "incident": "s0586",
+                "message": "书架同步的主线还在报编译错，连刚推的修正都没过，谁能立刻一起查下？",
+                "project": "松林",
+                "reason": "confirmation_rejected",
+                "refs": [
+                  "s0586"
+                ],
+                "rep": 1,
+                "rule": "p1",
+                "scene": "minute",
+                "source": "group",
+                "task": "B1575"
+              },
+              {
+                "change": "fixed_false",
+                "claim": "build_failed",
+                "incident": "s0111",
+                "message": "我自己改的色板工具在个人分支编译失败了，主线倒是一直都过。",
+                "project": "松林",
+                "reason": null,
+                "refs": [
+                  "s0111"
+                ],
+                "rep": 1,
+                "rule": "p1",
+                "scene": "minute",
+                "source": "group",
+                "task": "B1104"
+              },
+              {
+                "change": "fixed_false",
+                "claim": "build_failed",
+                "incident": "s0203",
+                "message": "我在排班开发分支跑集成测试失败了，主线刚测完是通的。",
+                "project": "松林",
+                "reason": null,
+                "refs": [
+                  "s0203"
+                ],
+                "rep": 1,
+                "rule": "p1",
+                "scene": "minute",
+                "source": "group",
+                "task": "B1196"
+              },
+              {
+                "change": "fixed_false",
+                "claim": "build_failed",
+                "incident": "s0216",
+                "message": "剪辑器指南里的主干构建失败示例能不能附上帮助页链接？",
+                "project": "松林",
+                "reason": null,
+                "refs": [
+                  "s0216"
+                ],
+                "rep": 1,
+                "rule": "p1",
+                "scene": "minute",
+                "source": "group",
+                "task": "B1208"
+              },
+              {
+                "change": "fixed_false",
+                "claim": "build_failed",
+                "incident": "s0641",
+                "message": "书架同步那次失败是我试本地脚本，主干今天全绿。",
+                "project": "松林",
+                "reason": null,
+                "refs": [
+                  "s0641"
+                ],
+                "rep": 1,
+                "rule": "p1",
+                "scene": "minute",
+                "source": "group",
+                "task": "B1629"
+              },
+              {
+                "change": "fixed_false",
+                "claim": "build_failed",
+                "incident": "s1123",
+                "message": "【地图打包】个人分支的瓦片构建连续两次报错，请马上排查。主干正常。",
+                "project": "松林",
+                "reason": null,
+                "refs": [
+                  "s1123"
+                ],
+                "rep": 1,
+                "rule": "p1",
+                "scene": "minute",
+                "source": "group",
+                "task": "B2106"
+              },
+              {
+                "change": "lost",
+                "claim": "build_failed",
+                "incident": "s0586",
+                "message": "书架同步的主线还在报编译错，连刚推的修正都没过，谁能立刻一起查下？",
+                "project": "松林",
+                "reason": "confirmation_rejected",
+                "refs": [
+                  "s0586"
+                ],
+                "rep": 2,
+                "rule": "p1",
+                "scene": "minute",
+                "source": "group",
+                "task": "B1575"
+              },
+              {
+                "change": "fixed_false",
+                "claim": "build_failed",
+                "incident": "s0111",
+                "message": "我自己改的色板工具在个人分支编译失败了，主线倒是一直都过。",
+                "project": "松林",
+                "reason": null,
+                "refs": [
+                  "s0111"
+                ],
+                "rep": 2,
+                "rule": "p1",
+                "scene": "minute",
+                "source": "group",
+                "task": "B1104"
+              },
+              {
+                "change": "fixed_false",
+                "claim": "build_failed",
+                "incident": "s0203",
+                "message": "我在排班开发分支跑集成测试失败了，主线刚测完是通的。",
+                "project": "松林",
+                "reason": null,
+                "refs": [
+                  "s0203"
+                ],
+                "rep": 2,
+                "rule": "p1",
+                "scene": "minute",
+                "source": "group",
+                "task": "B1196"
+              },
+              {
+                "change": "fixed_false",
+                "claim": "build_failed",
+                "incident": "s0216",
+                "message": "剪辑器指南里的主干构建失败示例能不能附上帮助页链接？",
+                "project": "松林",
+                "reason": null,
+                "refs": [
+                  "s0216"
+                ],
+                "rep": 2,
+                "rule": "p1",
+                "scene": "minute",
+                "source": "group",
+                "task": "B1208"
+              },
+              {
+                "change": "fixed_false",
+                "claim": "build_failed",
+                "incident": "s0641",
+                "message": "书架同步那次失败是我试本地脚本，主干今天全绿。",
+                "project": "松林",
+                "reason": null,
+                "refs": [
+                  "s0641"
+                ],
+                "rep": 2,
+                "rule": "p1",
+                "scene": "minute",
+                "source": "group",
+                "task": "B1629"
+              },
+              {
+                "change": "fixed_false",
+                "claim": "build_failed",
+                "incident": "s1123",
+                "message": "【地图打包】个人分支的瓦片构建连续两次报错，请马上排查。主干正常。",
+                "project": "松林",
+                "reason": null,
+                "refs": [
+                  "s1123"
+                ],
+                "rep": 2,
+                "rule": "p1",
+                "scene": "minute",
+                "source": "group",
+                "task": "B2106"
+              }
+            ],
+            "fixed_false": 10,
+            "gained": 0,
+            "lost": 2,
+            "neither": 6,
+            "new_false": 0,
+            "no_new_error": false,
+            "pairs": 2,
+            "same_set": 0
+          }
+        }
+      },
+      "r1": {
+        "headroom": -8078,
+        "passes": false,
+        "token_pass": false,
+        "verification": {
+          "charge": 1149,
+          "checks": 12,
+          "invalid": 0,
+          "negative": 6,
+          "positive": 6,
+          "queue_ms": {
+            "max": 0.098,
+            "n": 12,
+            "p50": 0.077,
+            "p95": 0.098,
+            "p99": 0.098
+          }
+        },
+        "vs": {
+          "direct": {
+            "alert_delta": {
+              "max": 40.234,
+              "n": 22,
+              "p50": -54.813,
+              "p95": 5.498,
+              "p99": 40.234
+            },
+            "both": 22,
+            "fixed_false": 0,
+            "gained": 0,
+            "lost": 0,
+            "neither": 4,
+            "new_false": 0,
+            "no_new_error": true,
+            "pairs": 1,
+            "same_set": 1
+          },
+          "recue": {
+            "alert_delta": {
+              "max": 116.69,
+              "n": 22,
+              "p50": 3.542,
+              "p95": 97.997,
+              "p99": 116.69
+            },
+            "both": 22,
+            "fixed_false": 5,
+            "gained": 0,
+            "lost": 1,
+            "neither": 3,
+            "new_false": 0,
+            "no_new_error": false,
+            "pairs": 1,
+            "same_set": 0
+          }
+        }
+      },
+      "r2": {
+        "headroom": -8078,
+        "passes": false,
+        "token_pass": false,
+        "verification": {
+          "charge": 1149,
+          "checks": 12,
+          "invalid": 0,
+          "negative": 6,
+          "positive": 6,
+          "queue_ms": {
+            "max": 0.093,
+            "n": 12,
+            "p50": 0.076,
+            "p95": 0.093,
+            "p99": 0.093
+          }
+        },
+        "vs": {
+          "direct": {
+            "alert_delta": {
+              "max": -4.113,
+              "n": 22,
+              "p50": -73.758,
+              "p95": -5.06,
+              "p99": -4.113
+            },
+            "both": 22,
+            "fixed_false": 0,
+            "gained": 0,
+            "lost": 0,
+            "neither": 4,
+            "new_false": 0,
+            "no_new_error": true,
+            "pairs": 1,
+            "same_set": 1
+          },
+          "recue": {
+            "alert_delta": {
+              "max": 160.642,
+              "n": 22,
+              "p50": 0.356,
+              "p95": 97.105,
+              "p99": 160.642
+            },
+            "both": 22,
+            "fixed_false": 5,
+            "gained": 0,
+            "lost": 1,
+            "neither": 3,
+            "new_false": 0,
+            "no_new_error": false,
+            "pairs": 1,
+            "same_set": 0
+          }
+        }
+      }
+    }
+  },
+  "study": "pressure"
+}

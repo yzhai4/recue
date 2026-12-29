@@ -1,0 +1,772 @@
+[
+  {
+    "job": "B1035",
+    "method": "direct",
+    "recognized_late": false,
+    "refs": [
+      "s0041"
+    ],
+    "rep": 1,
+    "slots": 1,
+    "type": "miss"
+  },
+  {
+    "job": "B1381",
+    "method": "direct",
+    "recognized_late": false,
+    "refs": [
+      "s0390"
+    ],
+    "rep": 1,
+    "slots": 1,
+    "type": "miss"
+  },
+  {
+    "job": "B1575",
+    "method": "direct",
+    "recognized_late": false,
+    "refs": [
+      "s0586"
+    ],
+    "rep": 1,
+    "slots": 1,
+    "type": "miss"
+  },
+  {
+    "job": "B1691",
+    "method": "direct",
+    "recognized_late": true,
+    "refs": [
+      "s0703"
+    ],
+    "rep": 1,
+    "slots": 1,
+    "type": "miss"
+  },
+  {
+    "job": "B1725",
+    "method": "direct",
+    "recognized_late": true,
+    "refs": [
+      "s0738"
+    ],
+    "rep": 1,
+    "slots": 1,
+    "type": "miss"
+  },
+  {
+    "job": "B1883",
+    "method": "direct",
+    "recognized_late": true,
+    "refs": [
+      "s0897"
+    ],
+    "rep": 1,
+    "slots": 1,
+    "type": "miss"
+  },
+  {
+    "job": "B1908",
+    "method": "direct",
+    "recognized_late": true,
+    "refs": [
+      "s0923"
+    ],
+    "rep": 1,
+    "slots": 1,
+    "type": "miss"
+  },
+  {
+    "job": "B2070",
+    "method": "direct",
+    "recognized_late": false,
+    "refs": [
+      "s1086"
+    ],
+    "rep": 1,
+    "slots": 1,
+    "type": "miss"
+  },
+  {
+    "job": "B2197",
+    "method": "direct",
+    "recognized_late": true,
+    "refs": [
+      "s1214"
+    ],
+    "rep": 1,
+    "slots": 1,
+    "type": "miss"
+  },
+  {
+    "job": "B1683",
+    "method": "recue",
+    "refs": [
+      "s0695"
+    ],
+    "rep": 1,
+    "slots": 1,
+    "t": 34242.426875,
+    "type": "false"
+  },
+  {
+    "job": "B2106",
+    "method": "recue",
+    "refs": [
+      "s1123"
+    ],
+    "rep": 1,
+    "slots": 1,
+    "t": 55408.808958,
+    "type": "false"
+  },
+  {
+    "job": "B1035",
+    "method": "recue",
+    "recognized_late": false,
+    "refs": [
+      "s0041"
+    ],
+    "rep": 1,
+    "slots": 1,
+    "type": "miss"
+  },
+  {
+    "job": "B1381",
+    "method": "recue",
+    "recognized_late": false,
+    "refs": [
+      "s0390"
+    ],
+    "rep": 1,
+    "slots": 1,
+    "type": "miss"
+  },
+  {
+    "job": "B2070",
+    "method": "recue",
+    "recognized_late": false,
+    "refs": [
+      "s1086"
+    ],
+    "rep": 1,
+    "slots": 1,
+    "type": "miss"
+  },
+  {
+    "job": "B1035",
+    "method": "guarded",
+    "recognized_late": false,
+    "refs": [
+      "s0041"
+    ],
+    "rep": 1,
+    "slots": 1,
+    "type": "miss"
+  },
+  {
+    "job": "B1381",
+    "method": "guarded",
+    "recognized_late": false,
+    "refs": [
+      "s0390"
+    ],
+    "rep": 1,
+    "slots": 1,
+    "type": "miss"
+  },
+  {
+    "job": "B1575",
+    "method": "guarded",
+    "recognized_late": false,
+    "refs": [
+      "s0586"
+    ],
+    "rep": 1,
+    "slots": 1,
+    "type": "miss"
+  },
+  {
+    "job": "B2070",
+    "method": "guarded",
+    "recognized_late": false,
+    "refs": [
+      "s1086"
+    ],
+    "rep": 1,
+    "slots": 1,
+    "type": "miss"
+  },
+  {
+    "job": "B1104",
+    "method": "recue",
+    "refs": [
+      "s0111"
+    ],
+    "rep": 1,
+    "slots": 2,
+    "t": 5294.440458,
+    "type": "false"
+  },
+  {
+    "job": "B1196",
+    "method": "recue",
+    "refs": [
+      "s0203"
+    ],
+    "rep": 1,
+    "slots": 2,
+    "t": 9890.384416,
+    "type": "false"
+  },
+  {
+    "job": "B1208",
+    "method": "recue",
+    "refs": [
+      "s0216"
+    ],
+    "rep": 1,
+    "slots": 2,
+    "t": 10501.512875,
+    "type": "false"
+  },
+  {
+    "job": "B1629",
+    "method": "recue",
+    "refs": [
+      "s0641"
+    ],
+    "rep": 1,
+    "slots": 2,
+    "t": 31570.325083,
+    "type": "false"
+  },
+  {
+    "job": "B2106",
+    "method": "recue",
+    "refs": [
+      "s1123"
+    ],
+    "rep": 1,
+    "slots": 2,
+    "t": 55412.348333,
+    "type": "false"
+  },
+  {
+    "job": "B1035",
+    "method": "recue",
+    "recognized_late": false,
+    "refs": [
+      "s0041"
+    ],
+    "rep": 1,
+    "slots": 2,
+    "type": "miss"
+  },
+  {
+    "job": "B1381",
+    "method": "recue",
+    "recognized_late": false,
+    "refs": [
+      "s0390"
+    ],
+    "rep": 1,
+    "slots": 2,
+    "type": "miss"
+  },
+  {
+    "job": "B2070",
+    "method": "recue",
+    "recognized_late": false,
+    "refs": [
+      "s1086"
+    ],
+    "rep": 1,
+    "slots": 2,
+    "type": "miss"
+  },
+  {
+    "job": "B1035",
+    "method": "guarded",
+    "recognized_late": false,
+    "refs": [
+      "s0041"
+    ],
+    "rep": 1,
+    "slots": 2,
+    "type": "miss"
+  },
+  {
+    "job": "B1381",
+    "method": "guarded",
+    "recognized_late": false,
+    "refs": [
+      "s0390"
+    ],
+    "rep": 1,
+    "slots": 2,
+    "type": "miss"
+  },
+  {
+    "job": "B1575",
+    "method": "guarded",
+    "recognized_late": false,
+    "refs": [
+      "s0586"
+    ],
+    "rep": 1,
+    "slots": 2,
+    "type": "miss"
+  },
+  {
+    "job": "B2070",
+    "method": "guarded",
+    "recognized_late": false,
+    "refs": [
+      "s1086"
+    ],
+    "rep": 1,
+    "slots": 2,
+    "type": "miss"
+  },
+  {
+    "job": "B1035",
+    "method": "direct",
+    "recognized_late": false,
+    "refs": [
+      "s0041"
+    ],
+    "rep": 1,
+    "slots": 2,
+    "type": "miss"
+  },
+  {
+    "job": "B1381",
+    "method": "direct",
+    "recognized_late": false,
+    "refs": [
+      "s0390"
+    ],
+    "rep": 1,
+    "slots": 2,
+    "type": "miss"
+  },
+  {
+    "job": "B1575",
+    "method": "direct",
+    "recognized_late": false,
+    "refs": [
+      "s0586"
+    ],
+    "rep": 1,
+    "slots": 2,
+    "type": "miss"
+  },
+  {
+    "job": "B2070",
+    "method": "direct",
+    "recognized_late": false,
+    "refs": [
+      "s1086"
+    ],
+    "rep": 1,
+    "slots": 2,
+    "type": "miss"
+  },
+  {
+    "job": "B1035",
+    "method": "direct",
+    "recognized_late": false,
+    "refs": [
+      "s0041"
+    ],
+    "rep": 2,
+    "slots": 2,
+    "type": "miss"
+  },
+  {
+    "job": "B1381",
+    "method": "direct",
+    "recognized_late": false,
+    "refs": [
+      "s0390"
+    ],
+    "rep": 2,
+    "slots": 2,
+    "type": "miss"
+  },
+  {
+    "job": "B1575",
+    "method": "direct",
+    "recognized_late": false,
+    "refs": [
+      "s0586"
+    ],
+    "rep": 2,
+    "slots": 2,
+    "type": "miss"
+  },
+  {
+    "job": "B2070",
+    "method": "direct",
+    "recognized_late": false,
+    "refs": [
+      "s1086"
+    ],
+    "rep": 2,
+    "slots": 2,
+    "type": "miss"
+  },
+  {
+    "job": "B1035",
+    "method": "guarded",
+    "recognized_late": false,
+    "refs": [
+      "s0041"
+    ],
+    "rep": 2,
+    "slots": 2,
+    "type": "miss"
+  },
+  {
+    "job": "B1381",
+    "method": "guarded",
+    "recognized_late": false,
+    "refs": [
+      "s0390"
+    ],
+    "rep": 2,
+    "slots": 2,
+    "type": "miss"
+  },
+  {
+    "job": "B1575",
+    "method": "guarded",
+    "recognized_late": false,
+    "refs": [
+      "s0586"
+    ],
+    "rep": 2,
+    "slots": 2,
+    "type": "miss"
+  },
+  {
+    "job": "B2070",
+    "method": "guarded",
+    "recognized_late": false,
+    "refs": [
+      "s1086"
+    ],
+    "rep": 2,
+    "slots": 2,
+    "type": "miss"
+  },
+  {
+    "job": "B1104",
+    "method": "recue",
+    "refs": [
+      "s0111"
+    ],
+    "rep": 2,
+    "slots": 2,
+    "t": 5297.178375,
+    "type": "false"
+  },
+  {
+    "job": "B1196",
+    "method": "recue",
+    "refs": [
+      "s0203"
+    ],
+    "rep": 2,
+    "slots": 2,
+    "t": 9896.20125,
+    "type": "false"
+  },
+  {
+    "job": "B1208",
+    "method": "recue",
+    "refs": [
+      "s0216"
+    ],
+    "rep": 2,
+    "slots": 2,
+    "t": 10542.702166,
+    "type": "false"
+  },
+  {
+    "job": "B1629",
+    "method": "recue",
+    "refs": [
+      "s0641"
+    ],
+    "rep": 2,
+    "slots": 2,
+    "t": 31553.443125,
+    "type": "false"
+  },
+  {
+    "job": "B2106",
+    "method": "recue",
+    "refs": [
+      "s1123"
+    ],
+    "rep": 2,
+    "slots": 2,
+    "t": 55399.489458,
+    "type": "false"
+  },
+  {
+    "job": "B1035",
+    "method": "recue",
+    "recognized_late": false,
+    "refs": [
+      "s0041"
+    ],
+    "rep": 2,
+    "slots": 2,
+    "type": "miss"
+  },
+  {
+    "job": "B1381",
+    "method": "recue",
+    "recognized_late": false,
+    "refs": [
+      "s0390"
+    ],
+    "rep": 2,
+    "slots": 2,
+    "type": "miss"
+  },
+  {
+    "job": "B2070",
+    "method": "recue",
+    "recognized_late": false,
+    "refs": [
+      "s1086"
+    ],
+    "rep": 2,
+    "slots": 2,
+    "type": "miss"
+  },
+  {
+    "job": "B1035",
+    "method": "guarded",
+    "recognized_late": false,
+    "refs": [
+      "s0041"
+    ],
+    "rep": 2,
+    "slots": 1,
+    "type": "miss"
+  },
+  {
+    "job": "B1381",
+    "method": "guarded",
+    "recognized_late": false,
+    "refs": [
+      "s0390"
+    ],
+    "rep": 2,
+    "slots": 1,
+    "type": "miss"
+  },
+  {
+    "job": "B1575",
+    "method": "guarded",
+    "recognized_late": false,
+    "refs": [
+      "s0586"
+    ],
+    "rep": 2,
+    "slots": 1,
+    "type": "miss"
+  },
+  {
+    "job": "B2070",
+    "method": "guarded",
+    "recognized_late": false,
+    "refs": [
+      "s1086"
+    ],
+    "rep": 2,
+    "slots": 1,
+    "type": "miss"
+  },
+  {
+    "job": "B1196",
+    "method": "recue",
+    "refs": [
+      "s0203"
+    ],
+    "rep": 2,
+    "slots": 1,
+    "t": 9897.664458,
+    "type": "false"
+  },
+  {
+    "job": "B1208",
+    "method": "recue",
+    "refs": [
+      "s0216"
+    ],
+    "rep": 2,
+    "slots": 1,
+    "t": 10527.693375,
+    "type": "false"
+  },
+  {
+    "job": "B1629",
+    "method": "recue",
+    "refs": [
+      "s0641"
+    ],
+    "rep": 2,
+    "slots": 1,
+    "t": 31558.678458,
+    "type": "false"
+  },
+  {
+    "job": "B1683",
+    "method": "recue",
+    "refs": [
+      "s0695"
+    ],
+    "rep": 2,
+    "slots": 1,
+    "t": 34249.667667,
+    "type": "false"
+  },
+  {
+    "job": "B1035",
+    "method": "recue",
+    "recognized_late": false,
+    "refs": [
+      "s0041"
+    ],
+    "rep": 2,
+    "slots": 1,
+    "type": "miss"
+  },
+  {
+    "job": "B1381",
+    "method": "recue",
+    "recognized_late": false,
+    "refs": [
+      "s0390"
+    ],
+    "rep": 2,
+    "slots": 1,
+    "type": "miss"
+  },
+  {
+    "job": "B2070",
+    "method": "recue",
+    "recognized_late": false,
+    "refs": [
+      "s1086"
+    ],
+    "rep": 2,
+    "slots": 1,
+    "type": "miss"
+  },
+  {
+    "job": "B1035",
+    "method": "direct",
+    "recognized_late": false,
+    "refs": [
+      "s0041"
+    ],
+    "rep": 2,
+    "slots": 1,
+    "type": "miss"
+  },
+  {
+    "job": "B1381",
+    "method": "direct",
+    "recognized_late": false,
+    "refs": [
+      "s0390"
+    ],
+    "rep": 2,
+    "slots": 1,
+    "type": "miss"
+  },
+  {
+    "job": "B1575",
+    "method": "direct",
+    "recognized_late": false,
+    "refs": [
+      "s0586"
+    ],
+    "rep": 2,
+    "slots": 1,
+    "type": "miss"
+  },
+  {
+    "job": "B1691",
+    "method": "direct",
+    "recognized_late": true,
+    "refs": [
+      "s0703"
+    ],
+    "rep": 2,
+    "slots": 1,
+    "type": "miss"
+  },
+  {
+    "job": "B1725",
+    "method": "direct",
+    "recognized_late": true,
+    "refs": [
+      "s0738"
+    ],
+    "rep": 2,
+    "slots": 1,
+    "type": "miss"
+  },
+  {
+    "job": "B1883",
+    "method": "direct",
+    "recognized_late": true,
+    "refs": [
+      "s0897"
+    ],
+    "rep": 2,
+    "slots": 1,
+    "type": "miss"
+  },
+  {
+    "job": "B1908",
+    "method": "direct",
+    "recognized_late": true,
+    "refs": [
+      "s0923"
+    ],
+    "rep": 2,
+    "slots": 1,
+    "type": "miss"
+  },
+  {
+    "job": "B2070",
+    "method": "direct",
+    "recognized_late": false,
+    "refs": [
+      "s1086"
+    ],
+    "rep": 2,
+    "slots": 1,
+    "type": "miss"
+  },
+  {
+    "job": "B2197",
+    "method": "direct",
+    "recognized_late": true,
+    "refs": [
+      "s1214"
+    ],
+    "rep": 2,
+    "slots": 1,
+    "type": "miss"
+  }
+]

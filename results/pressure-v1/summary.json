@@ -1,0 +1,3397 @@
+{
+  "end_utc": "2026-12-29T15:03:37.608829+00:00",
+  "environment": {
+    "arch": "arm64",
+    "model": "Qwen3-4B-Instruct-2507-Q4_K_M.gguf",
+    "os_version": "27.2",
+    "platform": "Darwin",
+    "python": "3.11.18",
+    "server_sha256": "b98ac18a32c1f421253cdf26b304884469a9f40f585d1bab8579544ca3a3108f",
+    "version": "1.2.0-dev (build 13797, commit 52df7c2ec)",
+    "weights_sha256": "3605803b982cb64aead44f6c1b2ae36e3acdb41d8e46c8a94c6533bc4c67e597"
+  },
+  "paired_chat": {
+    "1": {
+      "guarded_minus_direct": {
+        "earlier_complete": 19,
+        "earlier_first": 19,
+        "ms": {
+          "complete": {
+            "max": 38.27,
+            "n": 24,
+            "p50": -18.969,
+            "p95": 10.994,
+            "p99": 38.27
+          },
+          "first": {
+            "max": 36.64,
+            "n": 24,
+            "p50": -22.006,
+            "p95": 9.424,
+            "p99": 36.64
+          },
+          "wait": {
+            "max": 35.159,
+            "n": 24,
+            "p50": -31.24,
+            "p95": 9.522,
+            "p99": 35.159
+          }
+        },
+        "n": 24,
+        "same_answer": 24
+      },
+      "guarded_minus_recue": {
+        "earlier_complete": 13,
+        "earlier_first": 14,
+        "ms": {
+          "complete": {
+            "max": 5.305,
+            "n": 24,
+            "p50": -0.783,
+            "p95": 4.409,
+            "p99": 5.305
+          },
+          "first": {
+            "max": 5.188,
+            "n": 24,
+            "p50": -1.315,
+            "p95": 3.088,
+            "p99": 5.188
+          },
+          "wait": {
+            "max": 3.173,
+            "n": 24,
+            "p50": -0.972,
+            "p95": 3.081,
+            "p99": 3.173
+          }
+        },
+        "n": 24,
+        "same_answer": 24
+      },
+      "recue_minus_direct": {
+        "earlier_complete": 17,
+        "earlier_first": 16,
+        "ms": {
+          "complete": {
+            "max": 34.877,
+            "n": 24,
+            "p50": -16.702,
+            "p95": 29.533,
+            "p99": 34.877
+          },
+          "first": {
+            "max": 33.552,
+            "n": 24,
+            "p50": -15.283,
+            "p95": 21.507,
+            "p99": 33.552
+          },
+          "wait": {
+            "max": 31.987,
+            "n": 24,
+            "p50": -25.584,
+            "p95": 16.088,
+            "p99": 31.987
+          }
+        },
+        "n": 24,
+        "same_answer": 24
+      }
+    },
+    "2": {
+      "guarded_minus_direct": {
+        "earlier_complete": 24,
+        "earlier_first": 22,
+        "ms": {
+          "complete": {
+            "max": -6.467,
+            "n": 24,
+            "p50": -158.168,
+            "p95": -22.053,
+            "p99": -6.467
+          },
+          "first": {
+            "max": 41.747,
+            "n": 24,
+            "p50": -47.261,
+            "p95": 2.465,
+            "p99": 41.747
+          },
+          "wait": {
+            "max": 3.161,
+            "n": 24,
+            "p50": -45.523,
+            "p95": 0.724,
+            "p99": 3.161
+          }
+        },
+        "n": 24,
+        "same_answer": 24
+      },
+      "guarded_minus_recue": {
+        "earlier_complete": 6,
+        "earlier_first": 10,
+        "ms": {
+          "complete": {
+            "max": 44.41,
+            "n": 24,
+            "p50": 1.688,
+            "p95": 44.386,
+            "p99": 44.41
+          },
+          "first": {
+            "max": 42.308,
+            "n": 24,
+            "p50": 0.706,
+            "p95": 39.179,
+            "p99": 42.308
+          },
+          "wait": {
+            "max": 5.258,
+            "n": 24,
+            "p50": 0.335,
+            "p95": 5.157,
+            "p99": 5.258
+          }
+        },
+        "n": 24,
+        "same_answer": 24
+      },
+      "recue_minus_direct": {
+        "earlier_complete": 24,
+        "earlier_first": 21,
+        "ms": {
+          "complete": {
+            "max": -3.16,
+            "n": 24,
+            "p50": -157.421,
+            "p95": -22.635,
+            "p99": -3.16
+          },
+          "first": {
+            "max": 2.567,
+            "n": 24,
+            "p50": -44.715,
+            "p95": 1.351,
+            "p99": 2.567
+          },
+          "wait": {
+            "max": 3.538,
+            "n": 24,
+            "p50": -45.294,
+            "p95": -0.116,
+            "p99": 3.538
+          }
+        },
+        "n": 24,
+        "same_answer": 24
+      }
+    }
+  },
+  "rounds": 2,
+  "runs": 12,
+  "slots": {
+    "1": {
+      "all": {
+        "direct": {
+          "batch_tokens": 0,
+          "batches": 0,
+          "cache_unknown": 0,
+          "calls": 2436,
+          "chat_background_overlap": 0,
+          "chat_calls": 24,
+          "chat_ok": 24,
+          "chat_pct": 100.0,
+          "chat_tokens": 1796,
+          "edit_calls": 2,
+          "edit_ok": 2,
+          "edit_pct": 100.0,
+          "edit_tokens": 170,
+          "events": 2436,
+          "exact": 0,
+          "expired": 10,
+          "expired_required": 10,
+          "external": 2410,
+          "false": 0,
+          "false_pct": 0.0,
+          "fewer_calls_pct": 0.0,
+          "hit": 34,
+          "hit_bot": 24,
+          "hit_group": 6,
+          "hit_telemetry": 4,
+          "invalid": 0,
+          "local_batches": 0,
+          "miss": 18,
+          "ms": {
+            "alert": {
+              "max": 3332.299,
+              "n": 34,
+              "p50": 98.295,
+              "p95": 3282.876,
+              "p99": 3332.299
+            },
+            "alert_bot": {
+              "max": 211.828,
+              "n": 24,
+              "p50": 96.182,
+              "p95": 207.901,
+              "p99": 211.828
+            },
+            "alert_group": {
+              "max": 3332.299,
+              "n": 6,
+              "p50": 2163.161,
+              "p95": 3332.299,
+              "p99": 3332.299
+            },
+            "alert_telemetry": {
+              "max": 100.883,
+              "n": 4,
+              "p50": 95.339,
+              "p95": 100.883,
+              "p99": 100.883
+            },
+            "arrival_lag": {
+              "max": 10.09,
+              "n": 2436,
+              "p50": 2.896,
+              "p95": 8.256,
+              "p99": 10.061
+            },
+            "chat_after_first": {
+              "max": 103.006,
+              "n": 24,
+              "p50": 53.749,
+              "p95": 101.574,
+              "p99": 103.006
+            },
+            "chat_complete": {
+              "max": 196.546,
+              "n": 24,
+              "p50": 125.219,
+              "p95": 189.719,
+              "p99": 196.546
+            },
+            "chat_decode_server": {
+              "max": 102.83,
+              "n": 24,
+              "p50": 53.54,
+              "p95": 101.415,
+              "p99": 102.83
+            },
+            "chat_prompt_server": {
+              "max": 44.6,
+              "n": 24,
+              "p50": 43.471,
+              "p95": 44.57,
+              "p99": 44.6
+            },
+            "chat_ttft": {
+              "max": 99.449,
+              "n": 24,
+              "p50": 79.752,
+              "p95": 99.262,
+              "p99": 99.449
+            },
+            "chat_wait": {
+              "max": 54.957,
+              "n": 24,
+              "p50": 35.106,
+              "p95": 54.467,
+              "p99": 54.957
+            },
+            "drain": {
+              "max": 8291.389,
+              "n": 2,
+              "p50": 8039.291,
+              "p95": 8291.389,
+              "p99": 8291.389
+            },
+            "edit_complete": {
+              "max": 100.883,
+              "n": 2,
+              "p50": 100.747,
+              "p95": 100.883,
+              "p99": 100.883
+            },
+            "edit_ttft": {
+              "max": 92.738,
+              "n": 2,
+              "p50": 92.164,
+              "p95": 92.738,
+              "p99": 92.738
+            },
+            "edit_wait": {
+              "max": 46.135,
+              "n": 2,
+              "p50": 45.451,
+              "p95": 46.135,
+              "p99": 46.135
+            }
+          },
+          "output": 5052,
+          "peak_http": 1,
+          "peak_server": 1,
+          "poll_errors": 0,
+          "polls": 4459,
+          "prompt": 214488,
+          "queue_peak": {
+            "max": 149,
+            "n": 2,
+            "p50": 147,
+            "p95": 149,
+            "p99": 149
+          },
+          "recall_pct": 65.3846,
+          "required": 52,
+          "required_bot": 24,
+          "required_group": 24,
+          "required_telemetry": 4,
+          "retries": 0,
+          "retry_tokens": 0,
+          "route_bot_calls": 48,
+          "route_bot_tokens": 4664,
+          "route_calls": 2410,
+          "route_group_calls": 2352,
+          "route_group_tokens": 211772,
+          "route_items": 2410,
+          "route_saved_pct": 0.0,
+          "route_telemetry_calls": 8,
+          "route_telemetry_tokens": 886,
+          "route_tokens": 217574,
+          "route_voice_calls": 2,
+          "route_voice_tokens": 252,
+          "runs": 2,
+          "saturated": 4269,
+          "saved_pct": 0.0,
+          "tokens": 219540,
+          "truncated": 0,
+          "visible": 34
+        },
+        "guarded": {
+          "actual_multi": 84,
+          "batch_tokens": 51562,
+          "batches": 1163,
+          "cache_unknown": 0,
+          "calls": 634,
+          "chat_background_overlap": 0,
+          "chat_calls": 24,
+          "chat_ok": 24,
+          "chat_pct": 100.0,
+          "chat_tokens": 1796,
+          "confirmation_tokens": 1908,
+          "confirmations": 20,
+          "confirmed_positive": 8,
+          "edit_calls": 2,
+          "edit_ok": 2,
+          "edit_pct": 100.0,
+          "edit_tokens": 170,
+          "events": 2436,
+          "exact": 0,
+          "expired": 0,
+          "expired_required": 0,
+          "external": 2410,
+          "false": 0,
+          "false_pct": 0.0,
+          "fewer_calls_pct": 73.9737,
+          "hit": 44,
+          "hit_bot": 24,
+          "hit_group": 16,
+          "hit_telemetry": 4,
+          "invalid": 0,
+          "local_batches": 623,
+          "miss": 8,
+          "ms": {
+            "alert": {
+              "max": 215.687,
+              "n": 44,
+              "p50": 77.465,
+              "p95": 182.551,
+              "p99": 215.687
+            },
+            "alert_bot": {
+              "max": 182.551,
+              "n": 24,
+              "p50": 72.007,
+              "p95": 181.672,
+              "p99": 182.551
+            },
+            "alert_group": {
+              "max": 215.687,
+              "n": 16,
+              "p50": 121.01,
+              "p95": 215.687,
+              "p99": 215.687
+            },
+            "alert_telemetry": {
+              "max": 69.418,
+              "n": 4,
+              "p50": 1.868,
+              "p95": 69.418,
+              "p99": 69.418
+            },
+            "arrival_lag": {
+              "max": 11.016,
+              "n": 2436,
+              "p50": 5.046,
+              "p95": 10.116,
+              "p99": 10.221
+            },
+            "chat_after_first": {
+              "max": 102.664,
+              "n": 24,
+              "p50": 54.721,
+              "p95": 102.543,
+              "p99": 102.664
+            },
+            "chat_complete": {
+              "max": 164.733,
+              "n": 24,
+              "p50": 121.42,
+              "p95": 161.849,
+              "p99": 164.733
+            },
+            "chat_decode_server": {
+              "max": 102.536,
+              "n": 24,
+              "p50": 54.536,
+              "p95": 102.506,
+              "p99": 102.536
+            },
+            "chat_prompt_server": {
+              "max": 55.613,
+              "n": 24,
+              "p50": 44.61,
+              "p95": 54.957,
+              "p99": 55.613
+            },
+            "chat_ttft": {
+              "max": 93.769,
+              "n": 24,
+              "p50": 54.187,
+              "p95": 90.252,
+              "p99": 93.769
+            },
+            "chat_wait": {
+              "max": 49.177,
+              "n": 24,
+              "p50": 3.55,
+              "p95": 45.96,
+              "p99": 49.177
+            },
+            "drain": {
+              "max": 85.046,
+              "n": 2,
+              "p50": 84.461,
+              "p95": 85.046,
+              "p99": 85.046
+            },
+            "edit_complete": {
+              "max": 69.418,
+              "n": 2,
+              "p50": 60.454,
+              "p95": 69.418,
+              "p99": 69.418
+            },
+            "edit_ttft": {
+              "max": 61.675,
+              "n": 2,
+              "p50": 52.351,
+              "p95": 61.675,
+              "p99": 61.675
+            },
+            "edit_wait": {
+              "max": 5.279,
+              "n": 2,
+              "p50": 4.361,
+              "p95": 5.279,
+              "p99": 5.279
+            }
+          },
+          "other_than_group": 6630,
+          "output": 1448,
+          "over_target": 16192,
+          "peak_http": 1,
+          "peak_server": 1,
+          "poll_errors": 0,
+          "polls": 3908,
+          "prompt": 58652,
+          "queue_peak": {
+            "max": 4,
+            "n": 2,
+            "p50": 4,
+            "p95": 4,
+            "p99": 4
+          },
+          "recall_pct": 84.6154,
+          "required": 52,
+          "required_bot": 24,
+          "required_group": 24,
+          "required_telemetry": 4,
+          "retries": 0,
+          "retry_tokens": 0,
+          "route_bot_calls": 48,
+          "route_bot_tokens": 4664,
+          "route_calls": 608,
+          "route_group_calls": 560,
+          "route_group_tokens": 53470,
+          "route_items": 2420,
+          "route_saved_pct": 73.2808,
+          "route_tokens": 58134,
+          "runs": 2,
+          "saturated": 1246,
+          "saved_pct": 72.6246,
+          "screened": 1728,
+          "screened_singles": 0,
+          "target_tokens": 43908,
+          "tokens": 60100,
+          "truncated": 0,
+          "visible": 44
+        },
+        "recue": {
+          "batch_tokens": 51775,
+          "batches": 1165,
+          "cache_unknown": 0,
+          "calls": 617,
+          "chat_background_overlap": 0,
+          "chat_calls": 24,
+          "chat_ok": 24,
+          "chat_pct": 100.0,
+          "chat_tokens": 1796,
+          "edit_calls": 2,
+          "edit_ok": 2,
+          "edit_pct": 100.0,
+          "edit_tokens": 170,
+          "events": 2436,
+          "exact": 0,
+          "expired": 0,
+          "expired_required": 0,
+          "external": 2410,
+          "false": 6,
+          "false_pct": 11.5385,
+          "fewer_calls_pct": 74.6716,
+          "hit": 46,
+          "hit_bot": 24,
+          "hit_group": 18,
+          "hit_telemetry": 4,
+          "invalid": 0,
+          "local_batches": 622,
+          "miss": 6,
+          "ms": {
+            "alert": {
+              "max": 190.089,
+              "n": 46,
+              "p50": 72.645,
+              "p95": 175.975,
+              "p99": 190.089
+            },
+            "alert_bot": {
+              "max": 180.781,
+              "n": 24,
+              "p50": 72.645,
+              "p95": 175.975,
+              "p99": 180.781
+            },
+            "alert_group": {
+              "max": 190.089,
+              "n": 18,
+              "p50": 76.459,
+              "p95": 190.089,
+              "p99": 190.089
+            },
+            "alert_telemetry": {
+              "max": 73.604,
+              "n": 4,
+              "p50": 7.32,
+              "p95": 73.604,
+              "p99": 73.604
+            },
+            "arrival_lag": {
+              "max": 10.991,
+              "n": 2436,
+              "p50": 4.583,
+              "p95": 10.04,
+              "p99": 10.093
+            },
+            "chat_after_first": {
+              "max": 102.479,
+              "n": 24,
+              "p50": 55.074,
+              "p95": 102.063,
+              "p99": 102.479
+            },
+            "chat_complete": {
+              "max": 199.818,
+              "n": 24,
+              "p50": 121.141,
+              "p95": 198.756,
+              "p99": 199.818
+            },
+            "chat_decode_server": {
+              "max": 102.325,
+              "n": 24,
+              "p50": 54.938,
+              "p95": 101.907,
+              "p99": 102.325
+            },
+            "chat_prompt_server": {
+              "max": 96.504,
+              "n": 24,
+              "p50": 44.387,
+              "p95": 55.562,
+              "p99": 96.504
+            },
+            "chat_ttft": {
+              "max": 101.684,
+              "n": 24,
+              "p50": 58.148,
+              "p95": 97.405,
+              "p99": 101.684
+            },
+            "chat_wait": {
+              "max": 53.467,
+              "n": 24,
+              "p50": 4.18,
+              "p95": 52.636,
+              "p99": 53.467
+            },
+            "drain": {
+              "max": 71.327,
+              "n": 2,
+              "p50": 68.504,
+              "p95": 71.327,
+              "p99": 71.327
+            },
+            "edit_complete": {
+              "max": 73.604,
+              "n": 2,
+              "p50": 60.147,
+              "p95": 73.604,
+              "p99": 73.604
+            },
+            "edit_ttft": {
+              "max": 65.688,
+              "n": 2,
+              "p50": 51.311,
+              "p95": 65.688,
+              "p99": 65.688
+            },
+            "edit_wait": {
+              "max": 6.484,
+              "n": 2,
+              "p50": 2.433,
+              "p95": 6.484,
+              "p99": 6.484
+            }
+          },
+          "other_than_group": 6630,
+          "output": 1414,
+          "over_target": 14497,
+          "peak_http": 1,
+          "peak_server": 1,
+          "poll_errors": 0,
+          "polls": 3906,
+          "prompt": 56991,
+          "queue_peak": {
+            "max": 4,
+            "n": 2,
+            "p50": 4,
+            "p95": 4,
+            "p99": 4
+          },
+          "recall_pct": 88.4615,
+          "required": 52,
+          "required_bot": 24,
+          "required_group": 24,
+          "required_telemetry": 4,
+          "retries": 0,
+          "retry_tokens": 0,
+          "route_bot_calls": 48,
+          "route_bot_tokens": 4664,
+          "route_calls": 591,
+          "route_group_calls": 543,
+          "route_group_tokens": 51775,
+          "route_items": 2400,
+          "route_saved_pct": 74.0599,
+          "route_tokens": 56439,
+          "runs": 2,
+          "saturated": 1237,
+          "saved_pct": 73.3966,
+          "screened": 1728,
+          "target_tokens": 43908,
+          "tokens": 58405,
+          "truncated": 0,
+          "visible": 52
+        }
+      },
+      "r1": {
+        "direct": {
+          "batch_tokens": 0,
+          "batches": 0,
+          "cache_unknown": 0,
+          "calls": 1218,
+          "chat_background_overlap": 0,
+          "chat_calls": 12,
+          "chat_ok": 12,
+          "chat_pct": 100.0,
+          "chat_tokens": 898,
+          "edit_calls": 1,
+          "edit_ok": 1,
+          "edit_pct": 100.0,
+          "edit_tokens": 85,
+          "events": 1218,
+          "exact": 0,
+          "expired": 5,
+          "expired_required": 5,
+          "external": 1205,
+          "false": 0,
+          "false_pct": 0.0,
+          "fewer_calls_pct": 0.0,
+          "hit": 17,
+          "hit_bot": 12,
+          "hit_group": 3,
+          "hit_telemetry": 2,
+          "invalid": 0,
+          "local_batches": 0,
+          "miss": 9,
+          "ms": {
+            "alert": {
+              "max": 3282.876,
+              "n": 17,
+              "p50": 100.747,
+              "p95": 3282.876,
+              "p99": 3282.876
+            },
+            "alert_bot": {
+              "max": 211.828,
+              "n": 12,
+              "p50": 96.625,
+              "p95": 211.828,
+              "p99": 211.828
+            },
+            "alert_group": {
+              "max": 3282.876,
+              "n": 3,
+              "p50": 2163.161,
+              "p95": 3282.876,
+              "p99": 3282.876
+            },
+            "alert_telemetry": {
+              "max": 100.747,
+              "n": 2,
+              "p50": 95.339,
+              "p95": 100.747,
+              "p99": 100.747
+            },
+            "arrival_lag": {
+              "max": 10.09,
+              "n": 1218,
+              "p50": 3.015,
+              "p95": 9.486,
+              "p99": 10.068
+            },
+            "chat_after_first": {
+              "max": 101.574,
+              "n": 12,
+              "p50": 54.767,
+              "p95": 101.574,
+              "p99": 101.574
+            },
+            "chat_complete": {
+              "max": 196.546,
+              "n": 12,
+              "p50": 121.259,
+              "p95": 196.546,
+              "p99": 196.546
+            },
+            "chat_decode_server": {
+              "max": 101.32,
+              "n": 12,
+              "p50": 54.578,
+              "p95": 101.32,
+              "p99": 101.32
+            },
+            "chat_prompt_server": {
+              "max": 44.6,
+              "n": 12,
+              "p50": 43.392,
+              "p95": 44.6,
+              "p99": 44.6
+            },
+            "chat_ttft": {
+              "max": 97.645,
+              "n": 12,
+              "p50": 79.752,
+              "p95": 97.645,
+              "p99": 97.645
+            },
+            "chat_wait": {
+              "max": 53.707,
+              "n": 12,
+              "p50": 34.45,
+              "p95": 53.707,
+              "p99": 53.707
+            },
+            "drain": {
+              "max": 8291.389,
+              "n": 1,
+              "p50": 8291.389,
+              "p95": 8291.389,
+              "p99": 8291.389
+            },
+            "edit_complete": {
+              "max": 100.747,
+              "n": 1,
+              "p50": 100.747,
+              "p95": 100.747,
+              "p99": 100.747
+            },
+            "edit_ttft": {
+              "max": 92.738,
+              "n": 1,
+              "p50": 92.738,
+              "p95": 92.738,
+              "p99": 92.738
+            },
+            "edit_wait": {
+              "max": 46.135,
+              "n": 1,
+              "p50": 46.135,
+              "p95": 46.135,
+              "p99": 46.135
+            }
+          },
+          "output": 2526,
+          "peak_http": 1,
+          "peak_server": 1,
+          "poll_errors": 0,
+          "polls": 2115,
+          "prompt": 107244,
+          "queue_peak": {
+            "max": 149,
+            "n": 1,
+            "p50": 149,
+            "p95": 149,
+            "p99": 149
+          },
+          "recall_pct": 65.3846,
+          "required": 26,
+          "required_bot": 12,
+          "required_group": 12,
+          "required_telemetry": 2,
+          "retries": 0,
+          "retry_tokens": 0,
+          "route_bot_calls": 24,
+          "route_bot_tokens": 2332,
+          "route_calls": 1205,
+          "route_group_calls": 1176,
+          "route_group_tokens": 105886,
+          "route_items": 1205,
+          "route_saved_pct": 0.0,
+          "route_telemetry_calls": 4,
+          "route_telemetry_tokens": 443,
+          "route_tokens": 108787,
+          "route_voice_calls": 1,
+          "route_voice_tokens": 126,
+          "runs": 1,
+          "saturated": 2026,
+          "saved_pct": 0.0,
+          "tokens": 109770,
+          "truncated": 0,
+          "visible": 17
+        },
+        "guarded": {
+          "actual_multi": 42,
+          "batch_tokens": 25781,
+          "batches": 582,
+          "cache_unknown": 0,
+          "calls": 317,
+          "chat_background_overlap": 0,
+          "chat_calls": 12,
+          "chat_ok": 12,
+          "chat_pct": 100.0,
+          "chat_tokens": 898,
+          "confirmation_tokens": 954,
+          "confirmations": 10,
+          "confirmed_positive": 4,
+          "edit_calls": 1,
+          "edit_ok": 1,
+          "edit_pct": 100.0,
+          "edit_tokens": 85,
+          "events": 1218,
+          "exact": 0,
+          "expired": 0,
+          "expired_required": 0,
+          "external": 1205,
+          "false": 0,
+          "false_pct": 0.0,
+          "fewer_calls_pct": 73.9737,
+          "hit": 22,
+          "hit_bot": 12,
+          "hit_group": 8,
+          "hit_telemetry": 2,
+          "invalid": 0,
+          "local_batches": 312,
+          "miss": 4,
+          "ms": {
+            "alert": {
+              "max": 215.687,
+              "n": 22,
+              "p50": 77.465,
+              "p95": 181.672,
+              "p99": 215.687
+            },
+            "alert_bot": {
+              "max": 181.672,
+              "n": 12,
+              "p50": 72.115,
+              "p95": 181.672,
+              "p99": 181.672
+            },
+            "alert_group": {
+              "max": 215.687,
+              "n": 8,
+              "p50": 120.775,
+              "p95": 215.687,
+              "p99": 215.687
+            },
+            "alert_telemetry": {
+              "max": 60.454,
+              "n": 2,
+              "p50": 1.868,
+              "p95": 60.454,
+              "p99": 60.454
+            },
+            "arrival_lag": {
+              "max": 10.412,
+              "n": 1218,
+              "p50": 8.118,
+              "p95": 10.162,
+              "p99": 10.262
+            },
+            "chat_after_first": {
+              "max": 102.421,
+              "n": 12,
+              "p50": 54.617,
+              "p95": 102.421,
+              "p99": 102.421
+            },
+            "chat_complete": {
+              "max": 164.733,
+              "n": 12,
+              "p50": 121.42,
+              "p95": 164.733,
+              "p99": 164.733
+            },
+            "chat_decode_server": {
+              "max": 102.287,
+              "n": 12,
+              "p50": 54.536,
+              "p95": 102.287,
+              "p99": 102.287
+            },
+            "chat_prompt_server": {
+              "max": 54.952,
+              "n": 12,
+              "p50": 44.442,
+              "p95": 54.952,
+              "p99": 54.952
+            },
+            "chat_ttft": {
+              "max": 90.252,
+              "n": 12,
+              "p50": 54.187,
+              "p95": 90.252,
+              "p99": 90.252
+            },
+            "chat_wait": {
+              "max": 45.96,
+              "n": 12,
+              "p50": 2.143,
+              "p95": 45.96,
+              "p99": 45.96
+            },
+            "drain": {
+              "max": 84.461,
+              "n": 1,
+              "p50": 84.461,
+              "p95": 84.461,
+              "p99": 84.461
+            },
+            "edit_complete": {
+              "max": 60.454,
+              "n": 1,
+              "p50": 60.454,
+              "p95": 60.454,
+              "p99": 60.454
+            },
+            "edit_ttft": {
+              "max": 52.351,
+              "n": 1,
+              "p50": 52.351,
+              "p95": 52.351,
+              "p99": 52.351
+            },
+            "edit_wait": {
+              "max": 5.279,
+              "n": 1,
+              "p50": 5.279,
+              "p95": 5.279,
+              "p99": 5.279
+            }
+          },
+          "other_than_group": 3315,
+          "output": 724,
+          "over_target": 8096,
+          "peak_http": 1,
+          "peak_server": 1,
+          "poll_errors": 0,
+          "polls": 1843,
+          "prompt": 29326,
+          "queue_peak": {
+            "max": 4,
+            "n": 1,
+            "p50": 4,
+            "p95": 4,
+            "p99": 4
+          },
+          "recall_pct": 84.6154,
+          "required": 26,
+          "required_bot": 12,
+          "required_group": 12,
+          "required_telemetry": 2,
+          "retries": 0,
+          "retry_tokens": 0,
+          "route_bot_calls": 24,
+          "route_bot_tokens": 2332,
+          "route_calls": 304,
+          "route_group_calls": 280,
+          "route_group_tokens": 26735,
+          "route_items": 1210,
+          "route_saved_pct": 73.2808,
+          "route_tokens": 29067,
+          "runs": 1,
+          "saturated": 590,
+          "saved_pct": 72.6246,
+          "screened": 864,
+          "screened_singles": 0,
+          "target_tokens": 21954,
+          "tokens": 30050,
+          "truncated": 0,
+          "visible": 22
+        },
+        "recue": {
+          "batch_tokens": 25852,
+          "batches": 584,
+          "cache_unknown": 0,
+          "calls": 308,
+          "chat_background_overlap": 0,
+          "chat_calls": 12,
+          "chat_ok": 12,
+          "chat_pct": 100.0,
+          "chat_tokens": 898,
+          "edit_calls": 1,
+          "edit_ok": 1,
+          "edit_pct": 100.0,
+          "edit_tokens": 85,
+          "events": 1218,
+          "exact": 0,
+          "expired": 0,
+          "expired_required": 0,
+          "external": 1205,
+          "false": 2,
+          "false_pct": 8.0,
+          "fewer_calls_pct": 74.7126,
+          "hit": 23,
+          "hit_bot": 12,
+          "hit_group": 9,
+          "hit_telemetry": 2,
+          "invalid": 0,
+          "local_batches": 313,
+          "miss": 3,
+          "ms": {
+            "alert": {
+              "max": 175.975,
+              "n": 23,
+              "p50": 72.645,
+              "p95": 151.897,
+              "p99": 175.975
+            },
+            "alert_bot": {
+              "max": 175.975,
+              "n": 12,
+              "p50": 72.645,
+              "p95": 175.975,
+              "p99": 175.975
+            },
+            "alert_group": {
+              "max": 140.661,
+              "n": 9,
+              "p50": 70.11,
+              "p95": 140.661,
+              "p99": 140.661
+            },
+            "alert_telemetry": {
+              "max": 73.604,
+              "n": 2,
+              "p50": 7.32,
+              "p95": 73.604,
+              "p99": 73.604
+            },
+            "arrival_lag": {
+              "max": 10.991,
+              "n": 1218,
+              "p50": 5.158,
+              "p95": 10.069,
+              "p99": 10.107
+            },
+            "chat_after_first": {
+              "max": 101.351,
+              "n": 12,
+              "p50": 52.843,
+              "p95": 101.351,
+              "p99": 101.351
+            },
+            "chat_complete": {
+              "max": 198.756,
+              "n": 12,
+              "p50": 118.837,
+              "p95": 198.756,
+              "p99": 198.756
+            },
+            "chat_decode_server": {
+              "max": 101.159,
+              "n": 12,
+              "p50": 52.674,
+              "p95": 101.159,
+              "p99": 101.159
+            },
+            "chat_prompt_server": {
+              "max": 55.343,
+              "n": 12,
+              "p50": 43.186,
+              "p95": 55.343,
+              "p99": 55.343
+            },
+            "chat_ttft": {
+              "max": 97.405,
+              "n": 12,
+              "p50": 52.116,
+              "p95": 97.405,
+              "p99": 97.405
+            },
+            "chat_wait": {
+              "max": 53.467,
+              "n": 12,
+              "p50": 5.206,
+              "p95": 53.467,
+              "p99": 53.467
+            },
+            "drain": {
+              "max": 71.327,
+              "n": 1,
+              "p50": 71.327,
+              "p95": 71.327,
+              "p99": 71.327
+            },
+            "edit_complete": {
+              "max": 73.604,
+              "n": 1,
+              "p50": 73.604,
+              "p95": 73.604,
+              "p99": 73.604
+            },
+            "edit_ttft": {
+              "max": 65.688,
+              "n": 1,
+              "p50": 65.688,
+              "p95": 65.688,
+              "p99": 65.688
+            },
+            "edit_wait": {
+              "max": 6.484,
+              "n": 1,
+              "p50": 6.484,
+              "p95": 6.484,
+              "p99": 6.484
+            }
+          },
+          "other_than_group": 3315,
+          "output": 706,
+          "over_target": 7213,
+          "peak_http": 1,
+          "peak_server": 1,
+          "poll_errors": 0,
+          "polls": 1845,
+          "prompt": 28461,
+          "queue_peak": {
+            "max": 4,
+            "n": 1,
+            "p50": 4,
+            "p95": 4,
+            "p99": 4
+          },
+          "recall_pct": 88.4615,
+          "required": 26,
+          "required_bot": 12,
+          "required_group": 12,
+          "required_telemetry": 2,
+          "retries": 0,
+          "retry_tokens": 0,
+          "route_bot_calls": 24,
+          "route_bot_tokens": 2332,
+          "route_calls": 295,
+          "route_group_calls": 271,
+          "route_group_tokens": 25852,
+          "route_items": 1200,
+          "route_saved_pct": 74.0925,
+          "route_tokens": 28184,
+          "runs": 1,
+          "saturated": 585,
+          "saved_pct": 73.429,
+          "screened": 864,
+          "target_tokens": 21954,
+          "tokens": 29167,
+          "truncated": 0,
+          "visible": 25
+        }
+      },
+      "r2": {
+        "direct": {
+          "batch_tokens": 0,
+          "batches": 0,
+          "cache_unknown": 0,
+          "calls": 1218,
+          "chat_background_overlap": 0,
+          "chat_calls": 12,
+          "chat_ok": 12,
+          "chat_pct": 100.0,
+          "chat_tokens": 898,
+          "edit_calls": 1,
+          "edit_ok": 1,
+          "edit_pct": 100.0,
+          "edit_tokens": 85,
+          "events": 1218,
+          "exact": 0,
+          "expired": 5,
+          "expired_required": 5,
+          "external": 1205,
+          "false": 0,
+          "false_pct": 0.0,
+          "fewer_calls_pct": 0.0,
+          "hit": 17,
+          "hit_bot": 12,
+          "hit_group": 3,
+          "hit_telemetry": 2,
+          "invalid": 0,
+          "local_batches": 0,
+          "miss": 9,
+          "ms": {
+            "alert": {
+              "max": 3332.299,
+              "n": 17,
+              "p50": 93.737,
+              "p95": 3332.299,
+              "p99": 3332.299
+            },
+            "alert_bot": {
+              "max": 207.901,
+              "n": 12,
+              "p50": 82.617,
+              "p95": 207.901,
+              "p99": 207.901
+            },
+            "alert_group": {
+              "max": 3332.299,
+              "n": 3,
+              "p50": 2209.783,
+              "p95": 3332.299,
+              "p99": 3332.299
+            },
+            "alert_telemetry": {
+              "max": 100.883,
+              "n": 2,
+              "p50": 93.737,
+              "p95": 100.883,
+              "p99": 100.883
+            },
+            "arrival_lag": {
+              "max": 5.177,
+              "n": 1218,
+              "p50": 2.85,
+              "p95": 5.072,
+              "p99": 5.087
+            },
+            "chat_after_first": {
+              "max": 103.006,
+              "n": 12,
+              "p50": 53.264,
+              "p95": 103.006,
+              "p99": 103.006
+            },
+            "chat_complete": {
+              "max": 181.217,
+              "n": 12,
+              "p50": 125.219,
+              "p95": 181.217,
+              "p99": 181.217
+            },
+            "chat_decode_server": {
+              "max": 102.83,
+              "n": 12,
+              "p50": 53.09,
+              "p95": 102.83,
+              "p99": 102.83
+            },
+            "chat_prompt_server": {
+              "max": 44.57,
+              "n": 12,
+              "p50": 43.607,
+              "p95": 44.57,
+              "p99": 44.57
+            },
+            "chat_ttft": {
+              "max": 99.449,
+              "n": 12,
+              "p50": 79.744,
+              "p95": 99.449,
+              "p99": 99.449
+            },
+            "chat_wait": {
+              "max": 54.957,
+              "n": 12,
+              "p50": 35.125,
+              "p95": 54.957,
+              "p99": 54.957
+            },
+            "drain": {
+              "max": 8039.291,
+              "n": 1,
+              "p50": 8039.291,
+              "p95": 8039.291,
+              "p99": 8039.291
+            },
+            "edit_complete": {
+              "max": 100.883,
+              "n": 1,
+              "p50": 100.883,
+              "p95": 100.883,
+              "p99": 100.883
+            },
+            "edit_ttft": {
+              "max": 92.164,
+              "n": 1,
+              "p50": 92.164,
+              "p95": 92.164,
+              "p99": 92.164
+            },
+            "edit_wait": {
+              "max": 45.451,
+              "n": 1,
+              "p50": 45.451,
+              "p95": 45.451,
+              "p99": 45.451
+            }
+          },
+          "output": 2526,
+          "peak_http": 1,
+          "peak_server": 1,
+          "poll_errors": 0,
+          "polls": 2344,
+          "prompt": 107244,
+          "queue_peak": {
+            "max": 147,
+            "n": 1,
+            "p50": 147,
+            "p95": 147,
+            "p99": 147
+          },
+          "recall_pct": 65.3846,
+          "required": 26,
+          "required_bot": 12,
+          "required_group": 12,
+          "required_telemetry": 2,
+          "retries": 0,
+          "retry_tokens": 0,
+          "route_bot_calls": 24,
+          "route_bot_tokens": 2332,
+          "route_calls": 1205,
+          "route_group_calls": 1176,
+          "route_group_tokens": 105886,
+          "route_items": 1205,
+          "route_saved_pct": 0.0,
+          "route_telemetry_calls": 4,
+          "route_telemetry_tokens": 443,
+          "route_tokens": 108787,
+          "route_voice_calls": 1,
+          "route_voice_tokens": 126,
+          "runs": 1,
+          "saturated": 2243,
+          "saved_pct": 0.0,
+          "tokens": 109770,
+          "truncated": 0,
+          "visible": 17
+        },
+        "guarded": {
+          "actual_multi": 42,
+          "batch_tokens": 25781,
+          "batches": 581,
+          "cache_unknown": 0,
+          "calls": 317,
+          "chat_background_overlap": 0,
+          "chat_calls": 12,
+          "chat_ok": 12,
+          "chat_pct": 100.0,
+          "chat_tokens": 898,
+          "confirmation_tokens": 954,
+          "confirmations": 10,
+          "confirmed_positive": 4,
+          "edit_calls": 1,
+          "edit_ok": 1,
+          "edit_pct": 100.0,
+          "edit_tokens": 85,
+          "events": 1218,
+          "exact": 0,
+          "expired": 0,
+          "expired_required": 0,
+          "external": 1205,
+          "false": 0,
+          "false_pct": 0.0,
+          "fewer_calls_pct": 73.9737,
+          "hit": 22,
+          "hit_bot": 12,
+          "hit_group": 8,
+          "hit_telemetry": 2,
+          "invalid": 0,
+          "local_batches": 311,
+          "miss": 4,
+          "ms": {
+            "alert": {
+              "max": 201.369,
+              "n": 22,
+              "p50": 72.397,
+              "p95": 182.551,
+              "p99": 201.369
+            },
+            "alert_bot": {
+              "max": 182.551,
+              "n": 12,
+              "p50": 67.766,
+              "p95": 182.551,
+              "p99": 182.551
+            },
+            "alert_group": {
+              "max": 201.369,
+              "n": 8,
+              "p50": 121.01,
+              "p95": 201.369,
+              "p99": 201.369
+            },
+            "alert_telemetry": {
+              "max": 69.418,
+              "n": 2,
+              "p50": 1.587,
+              "p95": 69.418,
+              "p99": 69.418
+            },
+            "arrival_lag": {
+              "max": 11.016,
+              "n": 1218,
+              "p50": 3.922,
+              "p95": 5.086,
+              "p99": 5.102
+            },
+            "chat_after_first": {
+              "max": 102.664,
+              "n": 12,
+              "p50": 54.721,
+              "p95": 102.664,
+              "p99": 102.664
+            },
+            "chat_complete": {
+              "max": 161.849,
+              "n": 12,
+              "p50": 106.25,
+              "p95": 161.849,
+              "p99": 161.849
+            },
+            "chat_decode_server": {
+              "max": 102.536,
+              "n": 12,
+              "p50": 54.436,
+              "p95": 102.536,
+              "p99": 102.536
+            },
+            "chat_prompt_server": {
+              "max": 55.613,
+              "n": 12,
+              "p50": 44.683,
+              "p95": 55.613,
+              "p99": 55.613
+            },
+            "chat_ttft": {
+              "max": 93.769,
+              "n": 12,
+              "p50": 50.443,
+              "p95": 93.769,
+              "p99": 93.769
+            },
+            "chat_wait": {
+              "max": 49.177,
+              "n": 12,
+              "p50": 3.55,
+              "p95": 49.177,
+              "p99": 49.177
+            },
+            "drain": {
+              "max": 85.046,
+              "n": 1,
+              "p50": 85.046,
+              "p95": 85.046,
+              "p99": 85.046
+            },
+            "edit_complete": {
+              "max": 69.418,
+              "n": 1,
+              "p50": 69.418,
+              "p95": 69.418,
+              "p99": 69.418
+            },
+            "edit_ttft": {
+              "max": 61.675,
+              "n": 1,
+              "p50": 61.675,
+              "p95": 61.675,
+              "p99": 61.675
+            },
+            "edit_wait": {
+              "max": 4.361,
+              "n": 1,
+              "p50": 4.361,
+              "p95": 4.361,
+              "p99": 4.361
+            }
+          },
+          "other_than_group": 3315,
+          "output": 724,
+          "over_target": 8096,
+          "peak_http": 1,
+          "peak_server": 1,
+          "poll_errors": 0,
+          "polls": 2065,
+          "prompt": 29326,
+          "queue_peak": {
+            "max": 4,
+            "n": 1,
+            "p50": 4,
+            "p95": 4,
+            "p99": 4
+          },
+          "recall_pct": 84.6154,
+          "required": 26,
+          "required_bot": 12,
+          "required_group": 12,
+          "required_telemetry": 2,
+          "retries": 0,
+          "retry_tokens": 0,
+          "route_bot_calls": 24,
+          "route_bot_tokens": 2332,
+          "route_calls": 304,
+          "route_group_calls": 280,
+          "route_group_tokens": 26735,
+          "route_items": 1210,
+          "route_saved_pct": 73.2808,
+          "route_tokens": 29067,
+          "runs": 1,
+          "saturated": 656,
+          "saved_pct": 72.6246,
+          "screened": 864,
+          "screened_singles": 0,
+          "target_tokens": 21954,
+          "tokens": 30050,
+          "truncated": 0,
+          "visible": 22
+        },
+        "recue": {
+          "batch_tokens": 25923,
+          "batches": 581,
+          "cache_unknown": 0,
+          "calls": 309,
+          "chat_background_overlap": 0,
+          "chat_calls": 12,
+          "chat_ok": 12,
+          "chat_pct": 100.0,
+          "chat_tokens": 898,
+          "edit_calls": 1,
+          "edit_ok": 1,
+          "edit_pct": 100.0,
+          "edit_tokens": 85,
+          "events": 1218,
+          "exact": 0,
+          "expired": 0,
+          "expired_required": 0,
+          "external": 1205,
+          "false": 4,
+          "false_pct": 14.8148,
+          "fewer_calls_pct": 74.6305,
+          "hit": 23,
+          "hit_bot": 12,
+          "hit_group": 9,
+          "hit_telemetry": 2,
+          "invalid": 0,
+          "local_batches": 309,
+          "miss": 3,
+          "ms": {
+            "alert": {
+              "max": 190.089,
+              "n": 23,
+              "p50": 73.004,
+              "p95": 180.781,
+              "p99": 190.089
+            },
+            "alert_bot": {
+              "max": 180.781,
+              "n": 12,
+              "p50": 72.343,
+              "p95": 180.781,
+              "p99": 180.781
+            },
+            "alert_group": {
+              "max": 190.089,
+              "n": 9,
+              "p50": 81.059,
+              "p95": 190.089,
+              "p99": 190.089
+            },
+            "alert_telemetry": {
+              "max": 60.147,
+              "n": 2,
+              "p50": 2.13,
+              "p95": 60.147,
+              "p99": 60.147
+            },
+            "arrival_lag": {
+              "max": 5.268,
+              "n": 1218,
+              "p50": 4.36,
+              "p95": 5.085,
+              "p99": 5.105
+            },
+            "chat_after_first": {
+              "max": 102.479,
+              "n": 12,
+              "p50": 55.074,
+              "p95": 102.479,
+              "p99": 102.479
+            },
+            "chat_complete": {
+              "max": 199.818,
+              "n": 12,
+              "p50": 126.124,
+              "p95": 199.818,
+              "p99": 199.818
+            },
+            "chat_decode_server": {
+              "max": 102.325,
+              "n": 12,
+              "p50": 54.938,
+              "p95": 102.325,
+              "p99": 102.325
+            },
+            "chat_prompt_server": {
+              "max": 96.504,
+              "n": 12,
+              "p50": 45.07,
+              "p95": 96.504,
+              "p99": 96.504
+            },
+            "chat_ttft": {
+              "max": 101.684,
+              "n": 12,
+              "p50": 59.507,
+              "p95": 101.684,
+              "p99": 101.684
+            },
+            "chat_wait": {
+              "max": 52.636,
+              "n": 12,
+              "p50": 3.277,
+              "p95": 52.636,
+              "p99": 52.636
+            },
+            "drain": {
+              "max": 68.504,
+              "n": 1,
+              "p50": 68.504,
+              "p95": 68.504,
+              "p99": 68.504
+            },
+            "edit_complete": {
+              "max": 60.147,
+              "n": 1,
+              "p50": 60.147,
+              "p95": 60.147,
+              "p99": 60.147
+            },
+            "edit_ttft": {
+              "max": 51.311,
+              "n": 1,
+              "p50": 51.311,
+              "p95": 51.311,
+              "p99": 51.311
+            },
+            "edit_wait": {
+              "max": 2.433,
+              "n": 1,
+              "p50": 2.433,
+              "p95": 2.433,
+              "p99": 2.433
+            }
+          },
+          "other_than_group": 3315,
+          "output": 708,
+          "over_target": 7284,
+          "peak_http": 1,
+          "peak_server": 1,
+          "poll_errors": 0,
+          "polls": 2061,
+          "prompt": 28530,
+          "queue_peak": {
+            "max": 4,
+            "n": 1,
+            "p50": 4,
+            "p95": 4,
+            "p99": 4
+          },
+          "recall_pct": 88.4615,
+          "required": 26,
+          "required_bot": 12,
+          "required_group": 12,
+          "required_telemetry": 2,
+          "retries": 0,
+          "retry_tokens": 0,
+          "route_bot_calls": 24,
+          "route_bot_tokens": 2332,
+          "route_calls": 296,
+          "route_group_calls": 272,
+          "route_group_tokens": 25923,
+          "route_items": 1200,
+          "route_saved_pct": 74.0272,
+          "route_tokens": 28255,
+          "runs": 1,
+          "saturated": 652,
+          "saved_pct": 73.3643,
+          "screened": 864,
+          "target_tokens": 21954,
+          "tokens": 29238,
+          "truncated": 0,
+          "visible": 27
+        }
+      }
+    },
+    "2": {
+      "all": {
+        "direct": {
+          "batch_tokens": 0,
+          "batches": 0,
+          "cache_unknown": 0,
+          "calls": 2436,
+          "chat_background_overlap": 24,
+          "chat_calls": 24,
+          "chat_ok": 24,
+          "chat_pct": 100.0,
+          "chat_tokens": 1796,
+          "edit_calls": 2,
+          "edit_ok": 2,
+          "edit_pct": 100.0,
+          "edit_tokens": 170,
+          "events": 2436,
+          "exact": 0,
+          "expired": 0,
+          "expired_required": 0,
+          "external": 2410,
+          "false": 0,
+          "false_pct": 0.0,
+          "fewer_calls_pct": 0.0,
+          "hit": 44,
+          "hit_bot": 24,
+          "hit_group": 16,
+          "hit_telemetry": 4,
+          "invalid": 0,
+          "local_batches": 0,
+          "miss": 8,
+          "ms": {
+            "alert": {
+              "max": 1831.597,
+              "n": 44,
+              "p50": 156.709,
+              "p95": 1198.086,
+              "p99": 1831.597
+            },
+            "alert_bot": {
+              "max": 206.1,
+              "n": 24,
+              "p50": 133.329,
+              "p95": 181.258,
+              "p99": 206.1
+            },
+            "alert_group": {
+              "max": 1831.597,
+              "n": 16,
+              "p50": 452.077,
+              "p95": 1831.597,
+              "p99": 1831.597
+            },
+            "alert_telemetry": {
+              "max": 202.034,
+              "n": 4,
+              "p50": 137.532,
+              "p95": 202.034,
+              "p99": 202.034
+            },
+            "arrival_lag": {
+              "max": 10.238,
+              "n": 2436,
+              "p50": 4.836,
+              "p95": 10.056,
+              "p99": 10.082
+            },
+            "chat_after_first": {
+              "max": 359.883,
+              "n": 24,
+              "p50": 197.337,
+              "p95": 358.361,
+              "p99": 359.883
+            },
+            "chat_complete": {
+              "max": 498.534,
+              "n": 24,
+              "p50": 272.9,
+              "p95": 469.228,
+              "p99": 498.534
+            },
+            "chat_decode_server": {
+              "max": 359.563,
+              "n": 24,
+              "p50": 197.022,
+              "p95": 358.04,
+              "p99": 359.563
+            },
+            "chat_prompt_server": {
+              "max": 50.908,
+              "n": 24,
+              "p50": 43.303,
+              "p95": 44.477,
+              "p99": 50.908
+            },
+            "chat_ttft": {
+              "max": 144.768,
+              "n": 24,
+              "p50": 92.752,
+              "p95": 143.638,
+              "p99": 144.768
+            },
+            "chat_wait": {
+              "max": 94.276,
+              "n": 24,
+              "p50": 39.495,
+              "p95": 91.113,
+              "p99": 94.276
+            },
+            "drain": {
+              "max": 183.042,
+              "n": 2,
+              "p50": 147.296,
+              "p95": 183.042,
+              "p99": 183.042
+            },
+            "edit_complete": {
+              "max": 137.532,
+              "n": 2,
+              "p50": 123.054,
+              "p95": 137.532,
+              "p99": 137.532
+            },
+            "edit_ttft": {
+              "max": 83.044,
+              "n": 2,
+              "p50": 70.805,
+              "p95": 83.044,
+              "p99": 83.044
+            },
+            "edit_wait": {
+              "max": 28.479,
+              "n": 2,
+              "p50": 18.887,
+              "p95": 28.479,
+              "p99": 28.479
+            }
+          },
+          "output": 5052,
+          "peak_http": 2,
+          "peak_server": 2,
+          "poll_errors": 0,
+          "polls": 3789,
+          "prompt": 214488,
+          "queue_peak": {
+            "max": 36,
+            "n": 2,
+            "p50": 24,
+            "p95": 36,
+            "p99": 36
+          },
+          "recall_pct": 84.6154,
+          "required": 52,
+          "required_bot": 24,
+          "required_group": 24,
+          "required_telemetry": 4,
+          "retries": 0,
+          "retry_tokens": 0,
+          "route_bot_calls": 48,
+          "route_bot_tokens": 4664,
+          "route_calls": 2410,
+          "route_group_calls": 2352,
+          "route_group_tokens": 211772,
+          "route_items": 2410,
+          "route_saved_pct": 0.0,
+          "route_telemetry_calls": 8,
+          "route_telemetry_tokens": 886,
+          "route_tokens": 217574,
+          "route_voice_calls": 2,
+          "route_voice_tokens": 252,
+          "runs": 2,
+          "saturated": 2499,
+          "saved_pct": 0.0,
+          "tokens": 219540,
+          "truncated": 0,
+          "visible": 44
+        },
+        "guarded": {
+          "actual_multi": 90,
+          "batch_tokens": 50956,
+          "batches": 1168,
+          "cache_unknown": 0,
+          "calls": 632,
+          "chat_background_overlap": 15,
+          "chat_calls": 24,
+          "chat_ok": 24,
+          "chat_pct": 100.0,
+          "chat_tokens": 1796,
+          "confirmation_tokens": 2298,
+          "confirmations": 24,
+          "confirmed_positive": 12,
+          "edit_calls": 2,
+          "edit_ok": 2,
+          "edit_pct": 100.0,
+          "edit_tokens": 170,
+          "events": 2436,
+          "exact": 0,
+          "expired": 0,
+          "expired_required": 0,
+          "external": 2410,
+          "false": 0,
+          "false_pct": 0.0,
+          "fewer_calls_pct": 74.0558,
+          "hit": 44,
+          "hit_bot": 24,
+          "hit_group": 16,
+          "hit_telemetry": 4,
+          "invalid": 0,
+          "local_batches": 650,
+          "miss": 8,
+          "ms": {
+            "alert": {
+              "max": 305.453,
+              "n": 44,
+              "p50": 77.002,
+              "p95": 182.001,
+              "p99": 305.453
+            },
+            "alert_bot": {
+              "max": 152.282,
+              "n": 24,
+              "p50": 72.756,
+              "p95": 122.606,
+              "p99": 152.282
+            },
+            "alert_group": {
+              "max": 305.453,
+              "n": 16,
+              "p50": 170.834,
+              "p95": 305.453,
+              "p99": 305.453
+            },
+            "alert_telemetry": {
+              "max": 68.355,
+              "n": 4,
+              "p50": 5.608,
+              "p95": 68.355,
+              "p99": 68.355
+            },
+            "arrival_lag": {
+              "max": 10.254,
+              "n": 2436,
+              "p50": 4.896,
+              "p95": 10.058,
+              "p99": 10.099
+            },
+            "chat_after_first": {
+              "max": 174.322,
+              "n": 24,
+              "p50": 101.049,
+              "p95": 164.609,
+              "p99": 174.322
+            },
+            "chat_complete": {
+              "max": 244.772,
+              "n": 24,
+              "p50": 151.69,
+              "p95": 223.329,
+              "p99": 244.772
+            },
+            "chat_decode_server": {
+              "max": 174.154,
+              "n": 24,
+              "p50": 100.849,
+              "p95": 164.492,
+              "p99": 174.154
+            },
+            "chat_prompt_server": {
+              "max": 94.981,
+              "n": 24,
+              "p50": 44.482,
+              "p95": 55.354,
+              "p99": 94.981
+            },
+            "chat_ttft": {
+              "max": 99.298,
+              "n": 24,
+              "p50": 51.148,
+              "p95": 96.85,
+              "p99": 99.298
+            },
+            "chat_wait": {
+              "max": 7.443,
+              "n": 24,
+              "p50": 3.512,
+              "p95": 7.38,
+              "p99": 7.443
+            },
+            "drain": {
+              "max": 79.93,
+              "n": 2,
+              "p50": 70.886,
+              "p95": 79.93,
+              "p99": 79.93
+            },
+            "edit_complete": {
+              "max": 68.355,
+              "n": 2,
+              "p50": 60.121,
+              "p95": 68.355,
+              "p99": 68.355
+            },
+            "edit_ttft": {
+              "max": 59.756,
+              "n": 2,
+              "p50": 51.542,
+              "p95": 59.756,
+              "p99": 59.756
+            },
+            "edit_wait": {
+              "max": 3.382,
+              "n": 2,
+              "p50": 0.819,
+              "p95": 3.382,
+              "p99": 3.382
+            }
+          },
+          "other_than_group": 6630,
+          "output": 1444,
+          "over_target": 16156,
+          "peak_http": 2,
+          "peak_server": 2,
+          "poll_errors": 0,
+          "polls": 3907,
+          "prompt": 58620,
+          "queue_peak": {
+            "max": 3,
+            "n": 2,
+            "p50": 2,
+            "p95": 3,
+            "p99": 3
+          },
+          "recall_pct": 84.6154,
+          "required": 52,
+          "required_bot": 24,
+          "required_group": 24,
+          "required_telemetry": 4,
+          "retries": 0,
+          "retry_tokens": 0,
+          "route_bot_calls": 48,
+          "route_bot_tokens": 4664,
+          "route_calls": 606,
+          "route_group_calls": 558,
+          "route_group_tokens": 53434,
+          "route_items": 2424,
+          "route_saved_pct": 73.2974,
+          "route_tokens": 58098,
+          "runs": 2,
+          "saturated": 81,
+          "saved_pct": 72.641,
+          "screened": 1728,
+          "screened_singles": 14,
+          "target_tokens": 43908,
+          "tokens": 60064,
+          "truncated": 0,
+          "visible": 44
+        },
+        "recue": {
+          "batch_tokens": 51045,
+          "batches": 1166,
+          "cache_unknown": 0,
+          "calls": 623,
+          "chat_background_overlap": 13,
+          "chat_calls": 24,
+          "chat_ok": 24,
+          "chat_pct": 100.0,
+          "chat_tokens": 1796,
+          "edit_calls": 2,
+          "edit_ok": 2,
+          "edit_pct": 100.0,
+          "edit_tokens": 170,
+          "events": 2436,
+          "exact": 0,
+          "expired": 0,
+          "expired_required": 0,
+          "external": 2410,
+          "false": 10,
+          "false_pct": 17.8571,
+          "fewer_calls_pct": 74.4253,
+          "hit": 46,
+          "hit_bot": 24,
+          "hit_group": 18,
+          "hit_telemetry": 4,
+          "invalid": 0,
+          "local_batches": 633,
+          "miss": 6,
+          "ms": {
+            "alert": {
+              "max": 178.311,
+              "n": 46,
+              "p50": 86.818,
+              "p95": 144.811,
+              "p99": 178.311
+            },
+            "alert_bot": {
+              "max": 178.311,
+              "n": 24,
+              "p50": 87.161,
+              "p95": 154.231,
+              "p99": 178.311
+            },
+            "alert_group": {
+              "max": 144.811,
+              "n": 18,
+              "p50": 87.541,
+              "p95": 144.811,
+              "p99": 144.811
+            },
+            "alert_telemetry": {
+              "max": 64.867,
+              "n": 4,
+              "p50": 7.044,
+              "p95": 64.867,
+              "p99": 64.867
+            },
+            "arrival_lag": {
+              "max": 10.237,
+              "n": 2436,
+              "p50": 4.6,
+              "p95": 10.029,
+              "p99": 10.068
+            },
+            "chat_after_first": {
+              "max": 173.98,
+              "n": 24,
+              "p50": 97.952,
+              "p95": 172.07,
+              "p99": 173.98
+            },
+            "chat_complete": {
+              "max": 252.512,
+              "n": 24,
+              "p50": 153.097,
+              "p95": 220.408,
+              "p99": 252.512
+            },
+            "chat_decode_server": {
+              "max": 173.916,
+              "n": 24,
+              "p50": 97.76,
+              "p95": 172.004,
+              "p99": 173.916
+            },
+            "chat_prompt_server": {
+              "max": 55.289,
+              "n": 24,
+              "p50": 44.749,
+              "p95": 54.285,
+              "p99": 55.289
+            },
+            "chat_ttft": {
+              "max": 101.184,
+              "n": 24,
+              "p50": 49.637,
+              "p95": 93.003,
+              "p99": 101.184
+            },
+            "chat_wait": {
+              "max": 10.081,
+              "n": 24,
+              "p50": 2.118,
+              "p95": 8.884,
+              "p99": 10.081
+            },
+            "drain": {
+              "max": 124.975,
+              "n": 2,
+              "p50": 118.237,
+              "p95": 124.975,
+              "p99": 124.975
+            },
+            "edit_complete": {
+              "max": 64.867,
+              "n": 2,
+              "p50": 62.058,
+              "p95": 64.867,
+              "p99": 64.867
+            },
+            "edit_ttft": {
+              "max": 55.421,
+              "n": 2,
+              "p50": 54.203,
+              "p95": 55.421,
+              "p99": 55.421
+            },
+            "edit_wait": {
+              "max": 7.6,
+              "n": 2,
+              "p50": 5.165,
+              "p95": 7.6,
+              "p99": 7.6
+            }
+          },
+          "other_than_group": 6630,
+          "output": 1426,
+          "over_target": 15195,
+          "peak_http": 2,
+          "peak_server": 2,
+          "poll_errors": 0,
+          "polls": 3897,
+          "prompt": 57677,
+          "queue_peak": {
+            "max": 3,
+            "n": 2,
+            "p50": 3,
+            "p95": 3,
+            "p99": 3
+          },
+          "recall_pct": 88.4615,
+          "required": 52,
+          "required_bot": 24,
+          "required_group": 24,
+          "required_telemetry": 4,
+          "retries": 0,
+          "retry_tokens": 0,
+          "route_bot_calls": 48,
+          "route_bot_tokens": 4664,
+          "route_calls": 597,
+          "route_group_calls": 549,
+          "route_group_tokens": 52473,
+          "route_items": 2400,
+          "route_saved_pct": 73.739,
+          "route_tokens": 57137,
+          "runs": 2,
+          "saturated": 100,
+          "saved_pct": 73.0787,
+          "screened": 1713,
+          "target_tokens": 43908,
+          "tokens": 59103,
+          "truncated": 0,
+          "visible": 56
+        }
+      },
+      "r1": {
+        "direct": {
+          "batch_tokens": 0,
+          "batches": 0,
+          "cache_unknown": 0,
+          "calls": 1218,
+          "chat_background_overlap": 12,
+          "chat_calls": 12,
+          "chat_ok": 12,
+          "chat_pct": 100.0,
+          "chat_tokens": 898,
+          "edit_calls": 1,
+          "edit_ok": 1,
+          "edit_pct": 100.0,
+          "edit_tokens": 85,
+          "events": 1218,
+          "exact": 0,
+          "expired": 0,
+          "expired_required": 0,
+          "external": 1205,
+          "false": 0,
+          "false_pct": 0.0,
+          "fewer_calls_pct": 0.0,
+          "hit": 22,
+          "hit_bot": 12,
+          "hit_group": 8,
+          "hit_telemetry": 2,
+          "invalid": 0,
+          "local_batches": 0,
+          "miss": 4,
+          "ms": {
+            "alert": {
+              "max": 1831.597,
+              "n": 22,
+              "p50": 140.582,
+              "p95": 1711.236,
+              "p99": 1831.597
+            },
+            "alert_bot": {
+              "max": 206.1,
+              "n": 12,
+              "p50": 118.414,
+              "p95": 206.1,
+              "p99": 206.1
+            },
+            "alert_group": {
+              "max": 1831.597,
+              "n": 8,
+              "p50": 607.03,
+              "p95": 1831.597,
+              "p99": 1831.597
+            },
+            "alert_telemetry": {
+              "max": 156.709,
+              "n": 2,
+              "p50": 137.532,
+              "p95": 156.709,
+              "p99": 156.709
+            },
+            "arrival_lag": {
+              "max": 10.149,
+              "n": 1218,
+              "p50": 5.032,
+              "p95": 10.057,
+              "p99": 10.089
+            },
+            "chat_after_first": {
+              "max": 359.883,
+              "n": 12,
+              "p50": 192.445,
+              "p95": 359.883,
+              "p99": 359.883
+            },
+            "chat_complete": {
+              "max": 462.24,
+              "n": 12,
+              "p50": 268.595,
+              "p95": 462.24,
+              "p99": 462.24
+            },
+            "chat_decode_server": {
+              "max": 359.563,
+              "n": 12,
+              "p50": 192.402,
+              "p95": 359.563,
+              "p99": 359.563
+            },
+            "chat_prompt_server": {
+              "max": 50.908,
+              "n": 12,
+              "p50": 43.258,
+              "p95": 50.908,
+              "p99": 50.908
+            },
+            "chat_ttft": {
+              "max": 144.768,
+              "n": 12,
+              "p50": 76.399,
+              "p95": 144.768,
+              "p99": 144.768
+            },
+            "chat_wait": {
+              "max": 94.276,
+              "n": 12,
+              "p50": 23.903,
+              "p95": 94.276,
+              "p99": 94.276
+            },
+            "drain": {
+              "max": 183.042,
+              "n": 1,
+              "p50": 183.042,
+              "p95": 183.042,
+              "p99": 183.042
+            },
+            "edit_complete": {
+              "max": 137.532,
+              "n": 1,
+              "p50": 137.532,
+              "p95": 137.532,
+              "p99": 137.532
+            },
+            "edit_ttft": {
+              "max": 83.044,
+              "n": 1,
+              "p50": 83.044,
+              "p95": 83.044,
+              "p99": 83.044
+            },
+            "edit_wait": {
+              "max": 28.479,
+              "n": 1,
+              "p50": 28.479,
+              "p95": 28.479,
+              "p99": 28.479
+            }
+          },
+          "output": 2526,
+          "peak_http": 2,
+          "peak_server": 2,
+          "poll_errors": 0,
+          "polls": 1853,
+          "prompt": 107244,
+          "queue_peak": {
+            "max": 36,
+            "n": 1,
+            "p50": 36,
+            "p95": 36,
+            "p99": 36
+          },
+          "recall_pct": 84.6154,
+          "required": 26,
+          "required_bot": 12,
+          "required_group": 12,
+          "required_telemetry": 2,
+          "retries": 0,
+          "retry_tokens": 0,
+          "route_bot_calls": 24,
+          "route_bot_tokens": 2332,
+          "route_calls": 1205,
+          "route_group_calls": 1176,
+          "route_group_tokens": 105886,
+          "route_items": 1205,
+          "route_saved_pct": 0.0,
+          "route_telemetry_calls": 4,
+          "route_telemetry_tokens": 443,
+          "route_tokens": 108787,
+          "route_voice_calls": 1,
+          "route_voice_tokens": 126,
+          "runs": 1,
+          "saturated": 1204,
+          "saved_pct": 0.0,
+          "tokens": 109770,
+          "truncated": 0,
+          "visible": 22
+        },
+        "guarded": {
+          "actual_multi": 45,
+          "batch_tokens": 25478,
+          "batches": 584,
+          "cache_unknown": 0,
+          "calls": 316,
+          "chat_background_overlap": 8,
+          "chat_calls": 12,
+          "chat_ok": 12,
+          "chat_pct": 100.0,
+          "chat_tokens": 898,
+          "confirmation_tokens": 1149,
+          "confirmations": 12,
+          "confirmed_positive": 6,
+          "edit_calls": 1,
+          "edit_ok": 1,
+          "edit_pct": 100.0,
+          "edit_tokens": 85,
+          "events": 1218,
+          "exact": 0,
+          "expired": 0,
+          "expired_required": 0,
+          "external": 1205,
+          "false": 0,
+          "false_pct": 0.0,
+          "fewer_calls_pct": 74.0558,
+          "hit": 22,
+          "hit_bot": 12,
+          "hit_group": 8,
+          "hit_telemetry": 2,
+          "invalid": 0,
+          "local_batches": 325,
+          "miss": 4,
+          "ms": {
+            "alert": {
+              "max": 257.399,
+              "n": 22,
+              "p50": 77.628,
+              "p95": 182.001,
+              "p99": 257.399
+            },
+            "alert_bot": {
+              "max": 122.606,
+              "n": 12,
+              "p50": 73.258,
+              "p95": 122.606,
+              "p99": 122.606
+            },
+            "alert_group": {
+              "max": 257.399,
+              "n": 8,
+              "p50": 169.658,
+              "p95": 257.399,
+              "p99": 257.399
+            },
+            "alert_telemetry": {
+              "max": 68.355,
+              "n": 2,
+              "p50": 5.608,
+              "p95": 68.355,
+              "p99": 68.355
+            },
+            "arrival_lag": {
+              "max": 10.254,
+              "n": 1218,
+              "p50": 6.013,
+              "p95": 10.077,
+              "p99": 10.119
+            },
+            "chat_after_first": {
+              "max": 164.609,
+              "n": 12,
+              "p50": 97.304,
+              "p95": 164.609,
+              "p99": 164.609
+            },
+            "chat_complete": {
+              "max": 244.772,
+              "n": 12,
+              "p50": 142.975,
+              "p95": 244.772,
+              "p99": 244.772
+            },
+            "chat_decode_server": {
+              "max": 164.492,
+              "n": 12,
+              "p50": 97.122,
+              "p95": 164.492,
+              "p99": 164.492
+            },
+            "chat_prompt_server": {
+              "max": 55.354,
+              "n": 12,
+              "p50": 44.269,
+              "p95": 55.354,
+              "p99": 55.354
+            },
+            "chat_ttft": {
+              "max": 96.85,
+              "n": 12,
+              "p50": 53.393,
+              "p95": 96.85,
+              "p99": 96.85
+            },
+            "chat_wait": {
+              "max": 7.443,
+              "n": 12,
+              "p50": 5.692,
+              "p95": 7.443,
+              "p99": 7.443
+            },
+            "drain": {
+              "max": 70.886,
+              "n": 1,
+              "p50": 70.886,
+              "p95": 70.886,
+              "p99": 70.886
+            },
+            "edit_complete": {
+              "max": 68.355,
+              "n": 1,
+              "p50": 68.355,
+              "p95": 68.355,
+              "p99": 68.355
+            },
+            "edit_ttft": {
+              "max": 59.756,
+              "n": 1,
+              "p50": 59.756,
+              "p95": 59.756,
+              "p99": 59.756
+            },
+            "edit_wait": {
+              "max": 0.819,
+              "n": 1,
+              "p50": 0.819,
+              "p95": 0.819,
+              "p99": 0.819
+            }
+          },
+          "other_than_group": 3315,
+          "output": 722,
+          "over_target": 8078,
+          "peak_http": 2,
+          "peak_server": 2,
+          "poll_errors": 0,
+          "polls": 1841,
+          "prompt": 29310,
+          "queue_peak": {
+            "max": 3,
+            "n": 1,
+            "p50": 3,
+            "p95": 3,
+            "p99": 3
+          },
+          "recall_pct": 84.6154,
+          "required": 26,
+          "required_bot": 12,
+          "required_group": 12,
+          "required_telemetry": 2,
+          "retries": 0,
+          "retry_tokens": 0,
+          "route_bot_calls": 24,
+          "route_bot_tokens": 2332,
+          "route_calls": 303,
+          "route_group_calls": 279,
+          "route_group_tokens": 26717,
+          "route_items": 1212,
+          "route_saved_pct": 73.2974,
+          "route_tokens": 29049,
+          "runs": 1,
+          "saturated": 38,
+          "saved_pct": 72.641,
+          "screened": 864,
+          "screened_singles": 7,
+          "target_tokens": 21954,
+          "tokens": 30032,
+          "truncated": 0,
+          "visible": 22
+        },
+        "recue": {
+          "batch_tokens": 25568,
+          "batches": 584,
+          "cache_unknown": 0,
+          "calls": 311,
+          "chat_background_overlap": 7,
+          "chat_calls": 12,
+          "chat_ok": 12,
+          "chat_pct": 100.0,
+          "chat_tokens": 898,
+          "edit_calls": 1,
+          "edit_ok": 1,
+          "edit_pct": 100.0,
+          "edit_tokens": 85,
+          "events": 1218,
+          "exact": 0,
+          "expired": 0,
+          "expired_required": 0,
+          "external": 1205,
+          "false": 5,
+          "false_pct": 17.8571,
+          "fewer_calls_pct": 74.4663,
+          "hit": 23,
+          "hit_bot": 12,
+          "hit_group": 9,
+          "hit_telemetry": 2,
+          "invalid": 0,
+          "local_batches": 317,
+          "miss": 3,
+          "ms": {
+            "alert": {
+              "max": 143.548,
+              "n": 23,
+              "p50": 87.161,
+              "p95": 140.709,
+              "p99": 143.548
+            },
+            "alert_bot": {
+              "max": 135.43,
+              "n": 12,
+              "p50": 87.161,
+              "p95": 135.43,
+              "p99": 135.43
+            },
+            "alert_group": {
+              "max": 143.548,
+              "n": 9,
+              "p50": 87.541,
+              "p95": 143.548,
+              "p99": 143.548
+            },
+            "alert_telemetry": {
+              "max": 62.058,
+              "n": 2,
+              "p50": 7.044,
+              "p95": 62.058,
+              "p99": 62.058
+            },
+            "arrival_lag": {
+              "max": 10.237,
+              "n": 1218,
+              "p50": 5.661,
+              "p95": 10.039,
+              "p99": 10.085
+            },
+            "chat_after_first": {
+              "max": 172.07,
+              "n": 12,
+              "p50": 96.156,
+              "p95": 172.07,
+              "p99": 172.07
+            },
+            "chat_complete": {
+              "max": 252.512,
+              "n": 12,
+              "p50": 151.247,
+              "p95": 252.512,
+              "p99": 252.512
+            },
+            "chat_decode_server": {
+              "max": 172.004,
+              "n": 12,
+              "p50": 96.11,
+              "p95": 172.004,
+              "p99": 172.004
+            },
+            "chat_prompt_server": {
+              "max": 54.285,
+              "n": 12,
+              "p50": 45.381,
+              "p95": 54.285,
+              "p99": 54.285
+            },
+            "chat_ttft": {
+              "max": 101.184,
+              "n": 12,
+              "p50": 49.868,
+              "p95": 101.184,
+              "p99": 101.184
+            },
+            "chat_wait": {
+              "max": 10.081,
+              "n": 12,
+              "p50": 1.706,
+              "p95": 10.081,
+              "p99": 10.081
+            },
+            "drain": {
+              "max": 118.237,
+              "n": 1,
+              "p50": 118.237,
+              "p95": 118.237,
+              "p99": 118.237
+            },
+            "edit_complete": {
+              "max": 62.058,
+              "n": 1,
+              "p50": 62.058,
+              "p95": 62.058,
+              "p99": 62.058
+            },
+            "edit_ttft": {
+              "max": 54.203,
+              "n": 1,
+              "p50": 54.203,
+              "p95": 54.203,
+              "p99": 54.203
+            },
+            "edit_wait": {
+              "max": 7.6,
+              "n": 1,
+              "p50": 7.6,
+              "p95": 7.6,
+              "p99": 7.6
+            }
+          },
+          "other_than_group": 3315,
+          "output": 712,
+          "over_target": 7553,
+          "peak_http": 2,
+          "peak_server": 2,
+          "poll_errors": 0,
+          "polls": 1838,
+          "prompt": 28795,
+          "queue_peak": {
+            "max": 3,
+            "n": 1,
+            "p50": 3,
+            "p95": 3,
+            "p99": 3
+          },
+          "recall_pct": 88.4615,
+          "required": 26,
+          "required_bot": 12,
+          "required_group": 12,
+          "required_telemetry": 2,
+          "retries": 0,
+          "retry_tokens": 0,
+          "route_bot_calls": 24,
+          "route_bot_tokens": 2332,
+          "route_calls": 298,
+          "route_group_calls": 274,
+          "route_group_tokens": 26192,
+          "route_items": 1200,
+          "route_saved_pct": 73.78,
+          "route_tokens": 28524,
+          "runs": 1,
+          "saturated": 51,
+          "saved_pct": 73.1192,
+          "screened": 857,
+          "target_tokens": 21954,
+          "tokens": 29507,
+          "truncated": 0,
+          "visible": 28
+        }
+      },
+      "r2": {
+        "direct": {
+          "batch_tokens": 0,
+          "batches": 0,
+          "cache_unknown": 0,
+          "calls": 1218,
+          "chat_background_overlap": 12,
+          "chat_calls": 12,
+          "chat_ok": 12,
+          "chat_pct": 100.0,
+          "chat_tokens": 898,
+          "edit_calls": 1,
+          "edit_ok": 1,
+          "edit_pct": 100.0,
+          "edit_tokens": 85,
+          "events": 1218,
+          "exact": 0,
+          "expired": 0,
+          "expired_required": 0,
+          "external": 1205,
+          "false": 0,
+          "false_pct": 0.0,
+          "fewer_calls_pct": 0.0,
+          "hit": 22,
+          "hit_bot": 12,
+          "hit_group": 8,
+          "hit_telemetry": 2,
+          "invalid": 0,
+          "local_batches": 0,
+          "miss": 4,
+          "ms": {
+            "alert": {
+              "max": 1198.086,
+              "n": 22,
+              "p50": 158.454,
+              "p95": 764.591,
+              "p99": 1198.086
+            },
+            "alert_bot": {
+              "max": 181.258,
+              "n": 12,
+              "p50": 154.837,
+              "p95": 181.258,
+              "p99": 181.258
+            },
+            "alert_group": {
+              "max": 1198.086,
+              "n": 8,
+              "p50": 340.923,
+              "p95": 1198.086,
+              "p99": 1198.086
+            },
+            "alert_telemetry": {
+              "max": 202.034,
+              "n": 2,
+              "p50": 123.054,
+              "p95": 202.034,
+              "p99": 202.034
+            },
+            "arrival_lag": {
+              "max": 10.238,
+              "n": 1218,
+              "p50": 4.267,
+              "p95": 10.055,
+              "p99": 10.078
+            },
+            "chat_after_first": {
+              "max": 357.056,
+              "n": 12,
+              "p50": 204.846,
+              "p95": 357.056,
+              "p99": 357.056
+            },
+            "chat_complete": {
+              "max": 498.534,
+              "n": 12,
+              "p50": 284.533,
+              "p95": 498.534,
+              "p99": 498.534
+            },
+            "chat_decode_server": {
+              "max": 356.907,
+              "n": 12,
+              "p50": 204.749,
+              "p95": 356.907,
+              "p99": 356.907
+            },
+            "chat_prompt_server": {
+              "max": 44.477,
+              "n": 12,
+              "p50": 43.552,
+              "p95": 44.477,
+              "p99": 44.477
+            },
+            "chat_ttft": {
+              "max": 143.638,
+              "n": 12,
+              "p50": 107.403,
+              "p95": 143.638,
+              "p99": 143.638
+            },
+            "chat_wait": {
+              "max": 91.034,
+              "n": 12,
+              "p50": 56.377,
+              "p95": 91.034,
+              "p99": 91.034
+            },
+            "drain": {
+              "max": 147.296,
+              "n": 1,
+              "p50": 147.296,
+              "p95": 147.296,
+              "p99": 147.296
+            },
+            "edit_complete": {
+              "max": 123.054,
+              "n": 1,
+              "p50": 123.054,
+              "p95": 123.054,
+              "p99": 123.054
+            },
+            "edit_ttft": {
+              "max": 70.805,
+              "n": 1,
+              "p50": 70.805,
+              "p95": 70.805,
+              "p99": 70.805
+            },
+            "edit_wait": {
+              "max": 18.887,
+              "n": 1,
+              "p50": 18.887,
+              "p95": 18.887,
+              "p99": 18.887
+            }
+          },
+          "output": 2526,
+          "peak_http": 2,
+          "peak_server": 2,
+          "poll_errors": 0,
+          "polls": 1936,
+          "prompt": 107244,
+          "queue_peak": {
+            "max": 24,
+            "n": 1,
+            "p50": 24,
+            "p95": 24,
+            "p99": 24
+          },
+          "recall_pct": 84.6154,
+          "required": 26,
+          "required_bot": 12,
+          "required_group": 12,
+          "required_telemetry": 2,
+          "retries": 0,
+          "retry_tokens": 0,
+          "route_bot_calls": 24,
+          "route_bot_tokens": 2332,
+          "route_calls": 1205,
+          "route_group_calls": 1176,
+          "route_group_tokens": 105886,
+          "route_items": 1205,
+          "route_saved_pct": 0.0,
+          "route_telemetry_calls": 4,
+          "route_telemetry_tokens": 443,
+          "route_tokens": 108787,
+          "route_voice_calls": 1,
+          "route_voice_tokens": 126,
+          "runs": 1,
+          "saturated": 1295,
+          "saved_pct": 0.0,
+          "tokens": 109770,
+          "truncated": 0,
+          "visible": 22
+        },
+        "guarded": {
+          "actual_multi": 45,
+          "batch_tokens": 25478,
+          "batches": 584,
+          "cache_unknown": 0,
+          "calls": 316,
+          "chat_background_overlap": 7,
+          "chat_calls": 12,
+          "chat_ok": 12,
+          "chat_pct": 100.0,
+          "chat_tokens": 898,
+          "confirmation_tokens": 1149,
+          "confirmations": 12,
+          "confirmed_positive": 6,
+          "edit_calls": 1,
+          "edit_ok": 1,
+          "edit_pct": 100.0,
+          "edit_tokens": 85,
+          "events": 1218,
+          "exact": 0,
+          "expired": 0,
+          "expired_required": 0,
+          "external": 1205,
+          "false": 0,
+          "false_pct": 0.0,
+          "fewer_calls_pct": 74.0558,
+          "hit": 22,
+          "hit_bot": 12,
+          "hit_group": 8,
+          "hit_telemetry": 2,
+          "invalid": 0,
+          "local_batches": 325,
+          "miss": 4,
+          "ms": {
+            "alert": {
+              "max": 305.453,
+              "n": 22,
+              "p50": 72.756,
+              "p95": 179.81,
+              "p99": 305.453
+            },
+            "alert_bot": {
+              "max": 152.282,
+              "n": 12,
+              "p50": 70.469,
+              "p95": 152.282,
+              "p99": 152.282
+            },
+            "alert_group": {
+              "max": 305.453,
+              "n": 8,
+              "p50": 171.209,
+              "p95": 305.453,
+              "p99": 305.453
+            },
+            "alert_telemetry": {
+              "max": 60.121,
+              "n": 2,
+              "p50": 3.559,
+              "p95": 60.121,
+              "p99": 60.121
+            },
+            "arrival_lag": {
+              "max": 5.117,
+              "n": 1218,
+              "p50": 4.1,
+              "p95": 5.07,
+              "p99": 5.088
+            },
+            "chat_after_first": {
+              "max": 174.322,
+              "n": 12,
+              "p50": 103.309,
+              "p95": 174.322,
+              "p99": 174.322
+            },
+            "chat_complete": {
+              "max": 223.329,
+              "n": 12,
+              "p50": 151.69,
+              "p95": 223.329,
+              "p99": 223.329
+            },
+            "chat_decode_server": {
+              "max": 174.154,
+              "n": 12,
+              "p50": 103.183,
+              "p95": 174.154,
+              "p99": 174.154
+            },
+            "chat_prompt_server": {
+              "max": 94.981,
+              "n": 12,
+              "p50": 44.848,
+              "p95": 94.981,
+              "p99": 94.981
+            },
+            "chat_ttft": {
+              "max": 99.298,
+              "n": 12,
+              "p50": 49.007,
+              "p95": 99.298,
+              "p99": 99.298
+            },
+            "chat_wait": {
+              "max": 4.873,
+              "n": 12,
+              "p50": 2.514,
+              "p95": 4.873,
+              "p99": 4.873
+            },
+            "drain": {
+              "max": 79.93,
+              "n": 1,
+              "p50": 79.93,
+              "p95": 79.93,
+              "p99": 79.93
+            },
+            "edit_complete": {
+              "max": 60.121,
+              "n": 1,
+              "p50": 60.121,
+              "p95": 60.121,
+              "p99": 60.121
+            },
+            "edit_ttft": {
+              "max": 51.542,
+              "n": 1,
+              "p50": 51.542,
+              "p95": 51.542,
+              "p99": 51.542
+            },
+            "edit_wait": {
+              "max": 3.382,
+              "n": 1,
+              "p50": 3.382,
+              "p95": 3.382,
+              "p99": 3.382
+            }
+          },
+          "other_than_group": 3315,
+          "output": 722,
+          "over_target": 8078,
+          "peak_http": 2,
+          "peak_server": 2,
+          "poll_errors": 0,
+          "polls": 2066,
+          "prompt": 29310,
+          "queue_peak": {
+            "max": 2,
+            "n": 1,
+            "p50": 2,
+            "p95": 2,
+            "p99": 2
+          },
+          "recall_pct": 84.6154,
+          "required": 26,
+          "required_bot": 12,
+          "required_group": 12,
+          "required_telemetry": 2,
+          "retries": 0,
+          "retry_tokens": 0,
+          "route_bot_calls": 24,
+          "route_bot_tokens": 2332,
+          "route_calls": 303,
+          "route_group_calls": 279,
+          "route_group_tokens": 26717,
+          "route_items": 1212,
+          "route_saved_pct": 73.2974,
+          "route_tokens": 29049,
+          "runs": 1,
+          "saturated": 43,
+          "saved_pct": 72.641,
+          "screened": 864,
+          "screened_singles": 7,
+          "target_tokens": 21954,
+          "tokens": 30032,
+          "truncated": 0,
+          "visible": 22
+        },
+        "recue": {
+          "batch_tokens": 25477,
+          "batches": 582,
+          "cache_unknown": 0,
+          "calls": 312,
+          "chat_background_overlap": 6,
+          "chat_calls": 12,
+          "chat_ok": 12,
+          "chat_pct": 100.0,
+          "chat_tokens": 898,
+          "edit_calls": 1,
+          "edit_ok": 1,
+          "edit_pct": 100.0,
+          "edit_tokens": 85,
+          "events": 1218,
+          "exact": 0,
+          "expired": 0,
+          "expired_required": 0,
+          "external": 1205,
+          "false": 5,
+          "false_pct": 17.8571,
+          "fewer_calls_pct": 74.3842,
+          "hit": 23,
+          "hit_bot": 12,
+          "hit_group": 9,
+          "hit_telemetry": 2,
+          "invalid": 0,
+          "local_batches": 316,
+          "miss": 3,
+          "ms": {
+            "alert": {
+              "max": 178.311,
+              "n": 23,
+              "p50": 86.818,
+              "p95": 154.231,
+              "p99": 178.311
+            },
+            "alert_bot": {
+              "max": 178.311,
+              "n": 12,
+              "p50": 86.818,
+              "p95": 178.311,
+              "p99": 178.311
+            },
+            "alert_group": {
+              "max": 144.811,
+              "n": 9,
+              "p50": 118.721,
+              "p95": 144.811,
+              "p99": 144.811
+            },
+            "alert_telemetry": {
+              "max": 64.867,
+              "n": 2,
+              "p50": 1.706,
+              "p95": 64.867,
+              "p99": 64.867
+            },
+            "arrival_lag": {
+              "max": 5.252,
+              "n": 1218,
+              "p50": 4.216,
+              "p95": 5.112,
+              "p99": 5.136
+            },
+            "chat_after_first": {
+              "max": 173.98,
+              "n": 12,
+              "p50": 97.952,
+              "p95": 173.98,
+              "p99": 173.98
+            },
+            "chat_complete": {
+              "max": 219.537,
+              "n": 12,
+              "p50": 153.097,
+              "p95": 219.537,
+              "p99": 219.537
+            },
+            "chat_decode_server": {
+              "max": 173.916,
+              "n": 12,
+              "p50": 97.76,
+              "p95": 173.916,
+              "p99": 173.916
+            },
+            "chat_prompt_server": {
+              "max": 55.289,
+              "n": 12,
+              "p50": 44.417,
+              "p95": 55.289,
+              "p99": 55.289
+            },
+            "chat_ttft": {
+              "max": 93.003,
+              "n": 12,
+              "p50": 48.277,
+              "p95": 93.003,
+              "p99": 93.003
+            },
+            "chat_wait": {
+              "max": 5.144,
+              "n": 12,
+              "p50": 2.118,
+              "p95": 5.144,
+              "p99": 5.144
+            },
+            "drain": {
+              "max": 124.975,
+              "n": 1,
+              "p50": 124.975,
+              "p95": 124.975,
+              "p99": 124.975
+            },
+            "edit_complete": {
+              "max": 64.867,
+              "n": 1,
+              "p50": 64.867,
+              "p95": 64.867,
+              "p99": 64.867
+            },
+            "edit_ttft": {
+              "max": 55.421,
+              "n": 1,
+              "p50": 55.421,
+              "p95": 55.421,
+              "p99": 55.421
+            },
+            "edit_wait": {
+              "max": 5.165,
+              "n": 1,
+              "p50": 5.165,
+              "p95": 5.165,
+              "p99": 5.165
+            }
+          },
+          "other_than_group": 3315,
+          "output": 714,
+          "over_target": 7642,
+          "peak_http": 2,
+          "peak_server": 2,
+          "poll_errors": 0,
+          "polls": 2059,
+          "prompt": 28882,
+          "queue_peak": {
+            "max": 3,
+            "n": 1,
+            "p50": 3,
+            "p95": 3,
+            "p99": 3
+          },
+          "recall_pct": 88.4615,
+          "required": 26,
+          "required_bot": 12,
+          "required_group": 12,
+          "required_telemetry": 2,
+          "retries": 0,
+          "retry_tokens": 0,
+          "route_bot_calls": 24,
+          "route_bot_tokens": 2332,
+          "route_calls": 299,
+          "route_group_calls": 275,
+          "route_group_tokens": 26281,
+          "route_items": 1200,
+          "route_saved_pct": 73.6981,
+          "route_tokens": 28613,
+          "runs": 1,
+          "saturated": 49,
+          "saved_pct": 73.0382,
+          "screened": 856,
+          "target_tokens": 21954,
+          "tokens": 29596,
+          "truncated": 0,
+          "visible": 28
+        }
+      }
+    }
+  },
+  "start_utc": "2026-12-29T14:51:17.681139+00:00",
+  "study": "pressure",
+  "warm_calls": 8,
+  "warm_tokens": 240
+}
