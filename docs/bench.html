@@ -26,14 +26,15 @@
   <noscript>需要 JavaScript 展示交互结果。也可直接阅读 <a href="https://github.com/yzhai4/recue/blob/main/notes/local.md">实验报告</a>。</noscript>
   <div class="heading">
     <div>
-      <h1>逐条推理，<span>代价有多大？</span></h1>
-      <p>同一台 Mac、同一组消息、同一个本地模型。切换并发和负载，看省下的 Token 换来了什么。</p>
+      <h1>能省八成 Token，<span>又不多漏一条吗？</span></h1>
+      <p>同一台 Mac、同一组消息、同一个本地模型。切换并发和负载，逐条核对提醒与等待时间。</p>
     </div>
     <div class="eyebrow"><i></i>合成输入 · 真实推理 · 已归档</div>
   </div>
   <div class="filters">
-    <div class="segment" role="group" aria-label="实验">
-      <button data-study="initial">初测</button><button data-study="transfer">换文案复验</button>
+    <div class="segment studies" role="group" aria-label="实验">
+      <button data-study="confirm">初筛＋复核</button><button data-study="fresh">换文案</button>
+      <button data-study="isolation">单问</button><button data-study="transfer">行号合批</button><button data-study="initial">初版</button>
     </div>
     <div class="segment" role="group" aria-label="模型并发上限">
       <button data-n="1">单并发</button><button data-n="2">双并发</button>
@@ -46,6 +47,12 @@
   </div>
   <p id="scope"></p>
   <section id="totals" aria-live="polite" aria-label="ReCue 与逐条推理对照"></section>
+  <div id="changes" hidden>
+    <p id="paired"></p>
+    <button id="newmiss" hidden>定位新增漏报 ↓</button>
+  </div>
+  <p class="hint" id="sensitivity" hidden><span id="omit-repeat"></span>
+    <button id="read-fresh" type="button"></button></p>
   <section id="bars" class="sheet">
     <div class="linehead"><h2>Token 花在了哪里？</h2><span id="total-note"></span></div>
     <div class="bar-key"><span>事件判断</span><span>规则改口</span><span>普通问答</span></div>
@@ -73,16 +80,65 @@
       <label>测量<select id="rep" aria-label="测量"><option value="1">第一轮</option><option value="2">第二轮</option></select></label>
       <button id="problem">找下一处错误 ↓</button>
     </div>
+    <div class="compare-option" id="option" hidden>
+      <label>左侧参照 <select id="against">
+        <option value="direct">逐条推理</option>
+      </select></label><span>只切换下方样例的参照。上方节省率始终相对逐条推理。</span>
+    </div>
     <blockquote id="instruction"></blockquote>
+    <details id="trace">
+      <summary>展开真实请求时间线，查看每次推理与复核</summary>
+      <div class="trace-key" id="trace-key"></div>
+      <div id="tracks"></div>
+      <div class="trace-pick">
+        <button type="button" id="prevcall" aria-label="上一次请求">←</button>
+        <span id="receipt" aria-live="polite"></span>
+        <button type="button" id="nextcall" aria-label="下一次请求">→</button>
+      </div>
+      <p class="hint">横条从客户端发起请求到收完模型响应。两组按同一时间刻度排列。轨道仅为展示重叠，未绑定服务端槽号。点横条或用左右按钮逐次读账单。本地直接处理没有请求条。</p>
+    </details>
     <div id="comparison"></div>
     <p id="decoder" class="hint"></p>
+    <a class="context-link" href="context.html">同一条故障换到下一行，还会被选中吗？试着交换两行 →</a>
+    <details id="probe" class="sheet" hidden>
+      <summary>另一次实测 · 放宽初筛，能补回这些漏报吗？</summary>
+      <p>这是看到换文案组的漏报后，使用同一批文字另跑的三组对照。仅将普通群初筛从故障词换为工程话题，选出的故障仍需复核。三组都重新推理。下表展示当前并发的全部负载，时间为 P95 毫秒。下方两张卡片跟随上面的样例选择。</p>
+      <div id="probe-stats"></div>
+      <p id="probe-delta"></p>
+      <div id="probe-example"></div>
+      <a href="https://github.com/yzhai4/recue/blob/main/results/topic-probe/reading.md">核对诊断记录 ↗</a>
+    </details>
+  </section>
+  <section class="sheet" id="stress">
+    <div class="linehead"><h2>每秒 20 条，连续一分钟</h2><span id="stress-note"></span></div>
+    <p class="hint">独立压力测试。每次加入 1,200 条不同任务的办公消息，全部在订阅范围内。三组都跑两轮。此表只跟随上方的并发选择。</p>
+    <div id="pressure"></div>
+    <p id="stress-detail" class="hint"></p>
+    <details id="minute">
+      <summary>每 5 秒问一次，聊天能答完，哪些提醒却超时了？</summary>
+      <div class="minute-head">
+        <h3>普通群故障等了多久才开始处理？</h3>
+        <div class="minute-pick">
+          <label>并发<select id="minute-slots"><option value="1">单并发</option><option value="2">双并发</option></select></label>
+          <label>测量<select id="minute-round"><option value="1">第一轮</option><option value="2">换序复测</option></select></label>
+        </div>
+      </div>
+      <p>每格 5 秒，含一个短问和一条应报的普通群故障。点时间段核对原文、模型回答和提醒去向。两件事按各自的计划到达时刻独立计时。</p>
+      <div class="minute-key"><span>逐条推理</span><span>初筛＋复核</span><small id="minute-scale"></small></div>
+      <div id="windows" role="group" aria-label="选一段时间，比较普通群故障从抵达到首遍开始的用时"></div>
+      <div id="minute-case" aria-live="polite"></div>
+      <p>等待时间包括等空闲槽位和等合批。提醒时限为到达后 4 秒，超时的决定会被拦截。表中的命中延迟不含这些超时。构建机器人及主机信号计入上方总表。</p>
+    </details>
+    <a href="https://github.com/yzhai4/recue/blob/main/notes/pressure.md">压力测试协议 ↗</a>
   </section>
   <aside class="info">
     <b>复现实验</b>
     <p>Qwen3-4B-Instruct-2507 · Q4_K_M · llama.cpp b13797 · Apple M5 Max</p>
     <p>网页只读归档数据。克隆仓库后可用标准库离线复算。</p>
     <code id="report-command">python3 -m recue.live report</code>
-    <div><a href="https://github.com/yzhai4/recue/blob/main/notes/protocol.md">实验协议 ↗</a>
+    <div><a href="measurements.csv" download="ReCue-5.1.csv">下载六组对照 CSV</a><a href="local-bench.mp4">实测录屏</a><a id="protocol" href="https://github.com/yzhai4/recue/blob/main/notes/protocol.md">实验协议 ↗</a>
+      <a href="https://github.com/yzhai4/recue/blob/main/notes/comparison.md">逐项核对 ↗</a>
+      <a href="https://github.com/yzhai4/recue/blob/main/notes/branches.md">三种改口 ↗</a>
       <a href="https://github.com/yzhai4/recue/tree/main/results">逐请求记录 ↗</a>
       <a href="https://github.com/yzhai4/recue/blob/main/notes/local.md">本机复测 ↗</a></div>
   </aside>
