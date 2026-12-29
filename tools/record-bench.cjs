@@ -146,11 +146,4 @@ const {pathToFileURL}=require("node:url");
   }
   copyFileSync(await video.path(),join(dir,"source.webm"));
   writeFileSync(join(dir,"cues.json"),JSON.stringify(cues,null,2));
-  const metadata=[";FFMETADATA1","title=ReCue · 本机实测回放"];
-  cues.forEach(({id,label,start,hold},i)=>{
-    const end=cues[i+1]?.start ?? start+hold-200;
-    if (/[=;#\\]/.test(label) || end<=start) throw Error("unexpected chapter title or duration");
-    metadata.push("[CHAPTER]","TIMEBASE=1/1000","START="+start,"END="+end,"title="+id+" · "+label);
-  });
-  writeFileSync(join(dir,"chapters.ffmeta"),metadata.join("\n")+"\n");
 })().catch(e=>{console.error(e);process.exitCode=1});
