@@ -4,6 +4,7 @@ import hashlib
 import os
 import platform
 import re
+import secrets
 import socket
 import subprocess
 import threading
@@ -33,7 +34,8 @@ def flags(slots):
     return ["--host", "127.0.0.1", "--offline", "--alias", MODEL,
             "--parallel", str(slots), "--ctx-size", str(CONTEXT*slots),
             "--no-kv-unified", "--cont-batching", "--no-cache-prompt", "--cache-ram", "0",
-            "--flash-attn", "on", "--fit", "off", "--slots", "--metrics", "--no-webui",
+            "--flash-attn", "on", "--fit", "off", "--slots", "--no-ui",
+            "--cors-origins", "localhost", "--no-cache-idle-slots",
             "--n-gpu-layers", "99", "--threads", "6", "--threads-batch", "6"]
 
 
@@ -58,7 +60,8 @@ def launch(binary, weights, slots, log):
         port = sock.getsockname()[1]
     args = [str(binary), "-m", str(weights), "--port", str(port), *flags(slots)]
     env = {k: v for k, v in os.environ.items() if not k.startswith(("LLAMA_", "GGML_"))}
-    client = Client(port)
+    env["LLAMA_API_KEY"] = secrets.token_hex(32)
+    client = Client(port, env["LLAMA_API_KEY"])
     with log.open("xb") as f:
         proc = subprocess.Popen(args, stdout=f, stderr=subprocess.STDOUT, env=env)
         try:

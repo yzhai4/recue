@@ -1,4 +1,4 @@
-"""Loopback-only, non-caching, streamed inference. No API key and no fallback estimate."""
+"""Loopback-only streamed inference. No external credentials or fallback estimates."""
 
 import hashlib
 import http.client
@@ -97,13 +97,14 @@ def read_stream(lines, origin):
 
 
 class Client:
-    def __init__(self, port):
+    def __init__(self, port, token):
         self.port = port
+        self.headers = {"Authorization": "Bearer " + token}
 
     def get(self, path, timeout=10):
         conn = http.client.HTTPConnection("127.0.0.1", self.port, timeout=timeout)
         try:
-            conn.request("GET", path)
+            conn.request("GET", path, headers=self.headers)
             response = conn.getresponse()
             if response.status != 200:
                 raise RuntimeError(f"{path}: HTTP {response.status}")
@@ -117,7 +118,7 @@ class Client:
         try:
             conn.request("POST", "/v1/chat/completions",
                          json.dumps(payload(prompt), ensure_ascii=False).encode(),
-                         {"Content-Type": "application/json"})
+                         {"Content-Type": "application/json", **self.headers})
             resp = conn.getresponse()
             if resp.status != 200:
                 raise RuntimeError(f"HTTP {resp.status}: {resp.read(300)!r}")
