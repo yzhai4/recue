@@ -183,12 +183,16 @@ def assess(run, events, truth):
                 continue
             for pos, ident in enumerate(c["ids"]):
                 item = by_id[ident]
+                if pos == 0 and len(c["kept"]) >= 2:
+                    stats["many_requests"] += 1
                 if item.channel == "bot":
                     require(pos in c["kept"], "bot was screened")
                 elif item.channel == "group":
                     stats["eligible_rows"] += 1
                     stats["screened"] += pos not in c["kept"]
                     stats["screened_goals"] += item.ref in important and pos not in c["kept"]
+                    stats["many_goals"] += (item.ref in important and pos in c["kept"]
+                                            and len(c["kept"]) >= 2)
     samples["arrival_lag"] = [t-e.t for e, t in zip(events, run["arrivals"])]
     samples["drain"] = [run["end"]-events[-1].t]
     samples["queue_peak"] = [run["queue_peak"]]

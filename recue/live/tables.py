@@ -7,6 +7,7 @@ from .analysis import read_json, require
 from .cases import METHODS
 from .outcomes import compare
 from .transfer import ARMS
+from .isolation import ARMS as ISOLATION
 
 DEST = Path("notes/tables.md")
 NAMES = {"alone":"仅聊天", "direct":"逐条", "dedup":"仅去重", "filtered":"去重＋过滤",
@@ -33,12 +34,18 @@ def fraction(g, num, den):
 def render(summary, title, lines, source):
     add = lines.append
     second = summary["study"] == "transfer"
-    arms = ARMS if second else METHODS
+    third = summary["study"] == "isolation"
+    arms = ISOLATION if third else ARMS if second else METHODS
+    main = "isolated" if third else "recue"
+    labels = dict(NAMES, recue="前版合批", pooled="同筛合问", isolated="ReCue 单问") if third else NAMES
     groups = summary["slots"]
-    require(summary["rounds"] == 2 and summary["runs"] == (768 if second else 624), "two rounds")
+    require(summary["rounds"] == 2 and summary["runs"] == (576 if third else 768 if second else 624), "two rounds")
     add("## "+title)
     add("")
-    if second:
+    if third:
+        add("四个方法共用行号提示。前版合批在新文案上重跑 L2。同筛合问与 ReCue 单问对普通群消息"
+            "都筛话题和故障线索，只有送交模型的组织方式和等待时间不同。本节的预算及分组以单问为准。")
+    elif second:
         add("原合批与原逐条都使用四分类。改行号、ReCue 与逐条都用行号提示，ReCue 另加批内初筛。"
             "以下两套节省率各用匹配的逐条总量计算。")
     else:
@@ -47,8 +54,8 @@ def render(summary, title, lines, source):
     add(f"共 {summary['runs']} 次回放。每段另有两次相同预热，合计 {summary['warm_calls']} 次、"
         f"{summary['warm_tokens']} Token，未归入任一方法。")
     add("")
-    both = [(n, NAMES[arm], groups[n]["all"][arm]) for n in ("1","2") for arm in arms]
-    chat = [(n, NAMES[arm], groups[n]["all"][arm]) for n in ("1","2") for arm in (*arms,"alone")]
+    both = [(n, labels[arm], groups[n]["all"][arm]) for n in ("1","2") for arm in arms]
+    chat = both if third else [(n, labels[arm], groups[n]["all"][arm]) for n in ("1","2") for arm in (*arms,"alone")]
 
     def table(label, header, rows):
         add("### "+label)
@@ -64,7 +71,7 @@ def render(summary, title, lines, source):
           [(n, arm, g["calls"], g["prompt"], g["output"], g["tokens"], rate(g["saved_pct"]),
             g["route_tokens"], g["chat_tokens"], g["edit_tokens"], g["retries"])
            for n, arm, g in both])
-    budget = [(n, key, groups[n][key]["recue"]) for n in ("1", "2")
+    budget = [(n, key, groups[n][key][main]) for n in ("1", "2")
               for key in ("all", "quiet", "burst", "repeat", "rush")]
     table("距离总量减少八成还有多少", "并发 负载 八成目标下可用 实际总量 超出预算 普通群聊 其余调用",
           [(n, CUTS.get(key, "全部"), g["target_tokens"], g["tokens"], g["over_target"],
@@ -79,13 +86,21 @@ def render(summary, title, lines, source):
            for n, arm, g in both])
     targets, screens = compare(source, summary)
     table("同一件事是否被及时提醒", "并发 参照 共同命中 仅ReCue 仅参照 共同漏报 ReCue更早 延迟差P50 延迟差P95",
-          [(n, NAMES[ref], g["both"], g["gained"], g["lost"], g["neither"], g["earlier"],
+          [(n, labels[ref], g["both"], g["gained"], g["lost"], g["neither"], g["earlier"],
             latency(g, "change", "p50"), latency(g, "change"))
            for (n, ref), g in targets.items()])
     add("事后按轮次、场景、规则分支、任务、证据和时限配对。每行前四个结果之和为 216。"
         "更早次数与延迟差只取双方共同命中的目标，先逐条用 ReCue 减去参照再取分位数。")
     add("")
-    if second:
+    if third:
+        table("同一批候选的第一遍筛查", "并发 方法 普通行数 初筛跳过 应报中跳过 实际多行请求 其中应报数",
+              [(n, name, g["eligible_rows"], g["screened"], g["screened_goals"],
+                g.get("many_requests",0), g.get("many_goals",0))
+               for n, name, g in both if name in (labels["pooled"],labels["isolated"])])
+        add("复算器逐流核对合问与单问首遍交给模型的消息集合。该检查不包含格式错误后的重试。"
+            "本地任务统计可包含被初筛挡住的单条消息。")
+        add("")
+    elif second:
         table("普通多行批次的第一遍初筛", "并发 方法 批内消息 初筛跳过 批内应报消息 应报中跳过",
               [(n, "ReCue", g["batch_rows"], g["skipped"], g["important"], g["hidden"])
                for n, g in sorted(screens.items())])
@@ -116,25 +131,28 @@ def render(summary, title, lines, source):
             fraction(g, "hit_group","required_group"), latency(g,"alert_group"),
             fraction(g, "hit_telemetry","required_telemetry"), latency(g,"alert_telemetry"))
            for n, arm, g in both])
-    table("格式、重问与并发证据", "并发 方法 合批 本地整批 错格式 重问Token HTTP峰值 槽峰值 满槽样本 采样错误 缓存未知 到达滞后P95",
+    table("格式、重问与并发证据", "并发 方法 合批 本地任务 错格式 重问Token HTTP峰值 槽峰值 满槽样本 采样错误 缓存未知 到达滞后P95",
           [(n, arm, g["batches"], g["local_batches"], g["invalid"], g["retry_tokens"],
             g["peak_http"], g["peak_server"], g["saturated"], g["poll_errors"],
             g["cache_unknown"], latency(g,"arrival_lag")) for n, arm, g in both])
     add("重问已计入总量。错格式是无法解析的分类或改口请求数，内容判断错误另计。"
-        "合批统计工作线程收到的多条任务。本地整批表示没有向服务器发出请求。"
+        "合批统计工作线程收到的多条任务。本地任务表示没有向服务器发出请求。"
         "满槽样本是轮询看到全部槽位忙碌的次数，不能当作请求数或持续时间。")
     add("")
     comparison = {"recue_minus_direct":"ReCue 减逐条", "recue_minus_alone":"ReCue 减仅聊天",
                   "direct_minus_alone":"逐条减仅聊天"}
+    if third:
+        comparison.update(recue_minus_direct="前版减逐条", isolated_minus_direct="单问减逐条",
+                          isolated_minus_pooled="单问减合问")
     table("同题配对差值", "并发 前者减后者 同题数 完全相同回答 首段更早 首段差P50 首段差P95 答完更早 答完差P50 答完差P95",
           [(n, comparison[k], g["n"], g["same_answer"], g["earlier_first"],
             latency(g, "first", "p50"), latency(g, "first"), g["earlier_complete"],
             latency(g,"complete","p50"), latency(g,"complete"))
            for n,b in sorted(summary["paired_chat"].items()) for k,g in sorted(b.items())])
-    add("逐问题相减后再取分位数，负值表示前者较快。仅聊天参照只与同轮 A 分支配对。"
+    add("逐问题相减后再取分位数，负值表示前者较快。如有仅聊天参照，只与同轮 A 分支配对。"
         "所有配对先核对请求散列。差值包含系统波动。")
     add("")
-    pairs = [(n, v, groups[n][k]["direct"], groups[n][k]["recue"])
+    pairs = [(n, v, groups[n][k]["direct"], groups[n][k][main])
              for n in ("1","2") for k,v in CUTS.items()]
     table("分负载、分轮次和分规则", "并发 切片 每方回放 逐条Token ReCueToken 省 逐条首段 ReCue首段 逐条召回 ReCue召回 逐条误扰 ReCue误扰",
           [(n, cut, r["runs"], d["tokens"], r["tokens"], rate(r["saved_pct"]),
@@ -218,9 +236,10 @@ def export():
              "时间单位为毫秒。总量为提示与输出之和。提醒延迟只包括按时命中的事项。"
              "首段是收到首段非空正文，答完是完整答复回到事件循环。P95 使用最近秩。"
              "误打扰率按错误提醒数除以实发数计算。未发生分母的项目留空。", "",
-             "两项主实验各有 12 个脚本、3 种用户规则、2 次时序重测。每个主方法每个容量有 72 次回放、"
-             "3456 条外部信号、216 次短问答、72 次改口及 216 条应报事项。仅聊天参照每个容量有 72 问。", ""]
-    for path, title in [("transfer-v1","L2 · 换文案复验"), ("local-v1","L1 · 初版")]:
+             "三项主实验各有 12 个脚本、3 种用户规则、2 次时序重测。每个主方法每个容量有 72 次回放、"
+             "3456 条外部信号、216 次短问答、72 次改口及 216 条应报事项。L1、L2 的仅聊天参照每个容量有 72 问。", ""]
+    for path, title in [("isolation-v1","L3 · 同筛合问或单问"), ("transfer-v1","L2 · 换文案复验"),
+                        ("local-v1","L1 · 初版")]:
         source = Path("results")/path
         render(read_json(source/"summary.json"), title, lines, source)
     render_diagnostics(lines, read_json(Path("results/chat-probe/summary.json")),

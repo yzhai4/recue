@@ -45,6 +45,7 @@ def main():
         python("-m", "recue.export", "--check")
         audit(ROOT/"results", STUDIES)
         python("-m", "recue.live.tables", "--check")
+        python("-m", "recue.live.replies", "--check")
         python("-m", "recue.live.dashboard", "--check")
         return
     selected = [s for s in STUDIES if not args.studies or s in args.studies]
