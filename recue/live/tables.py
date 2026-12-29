@@ -145,6 +145,72 @@ def render(summary, title, lines, source):
     add("")
 
 
+def render_diagnostics(lines, probe, extra):
+    """Show repeated measurements separately from the principal two studies."""
+    add = lines.append
+
+    def header(fields, left=2):
+        labels = fields.split()
+        add("|"+"|".join(labels)+"|")
+        add("|"+"---|"*left+"---:|"*(len(labels)-left))
+    require(extra["study"] == "pressure" and extra["runs"] == 8, "complete pressure study")
+    add("## 一分钟连续压力流")
+    add("")
+    add("[压力协议](pressure.md)固定每 50 毫秒一条订阅内办公消息，另有一条转写与 4 次本机更新。"
+        "每种容量每种方法 2 次，共 2,400 条办公消息、24 个短问、2 次改口、52 项应报。"
+        "重复使用复验文案，全部任务和修订不同。节省率只以压力流逐条为参照。")
+    add("")
+    header("并发 方法 请求 输入 输出 总Token 省 重问 误扰/实发 按时/应报 因过期漏报")
+    rows = [(n,arm,extra["slots"][n]["all"][arm]) for n in ("1","2") for arm in ("direct","recue")]
+    for n, arm, g in rows:
+        add(f"|{n}|{NAMES[arm]}|{g['calls']}|{g['prompt']}|{g['output']}|{g['tokens']}|"
+            f"{rate(g['saved_pct'])}|{g['retries']}|{g['false']}/{g['visible']} ({rate(g['false_pct'])})|"
+            f"{g['hit']}/{g['required']}|{g['expired_required']}|")
+    add("")
+    header("并发 方法 队列峰值 排空最长 排队P95 首段P95 答完P95 答完最慢 改口P95 短问核对 改口核对")
+    for n, arm, g in rows:
+        add(f"|{n}|{NAMES[arm]}|{g['queue_peak']['max']}|{latency(g,'drain','max')}|"
+            f"{latency(g,'chat_wait')}|{latency(g,'chat_ttft')}|{latency(g,'chat_complete')}|"
+            f"{latency(g,'chat_complete','max')}|{latency(g,'edit_complete')}|"
+            f"{g['chat_ok']}/{g['chat_calls']}|{g['edit_ok']}/{g['edit_calls']}|")
+    add("")
+    add("以下每行一次完整的 60 秒压力回放。峰值按等待队列里的条目计算，排空时长从最后一条输入的"
+        "预定到达时刻起算。提醒 P95 只含按时命中。过期拦截也可能拦下本来就不应发的消息。")
+    add("")
+    header("并发 轮次 方法 Token 队列峰值 排空 机器人 普通群 本机 误扰/实发 提醒P95 过期拦截", 3)
+    for n in ("1","2"):
+        for rep in ("r1","r2"):
+            for arm in ("direct","recue"):
+                g = extra["slots"][n][rep][arm]
+                hits = "|".join(f"{g['hit_'+k]}/{g['required_'+k]}" for k in ("bot","group","telemetry"))
+                add(f"|{n}|{rep[-1]}|{NAMES[arm]}|{g['tokens']}|{g['queue_peak']['max']}|"
+                    f"{latency(g,'drain')}|{hits}|{g['false']}/{g['visible']}|{latency(g,'alert')}|{g['expired']}|")
+    add("")
+    add("## 双槽前后台重叠诊断")
+    add("")
+    add("[配对诊断协议](chat-probe.md)把四条普通消息安排在提问后 60 毫秒。每组测 72 遍，"
+        "共 36 个短问各两次。聊天从提问起算，后台从消息到达起算。")
+    add("")
+    header("策略 调用 Token 答完P50 答完P95 后台开始P50 后台全完P95 正确短答 误扰/实发 命中/应报", 1)
+    for arm, name in (("open","随时启动"), ("hold","等待聊天结束")):
+        g = probe[arm]
+        add(f"|{name}|{g['calls']}|{g['tokens']}|{latency(g,'chat_complete','p50')}|"
+            f"{latency(g,'chat_complete')}|{latency(g,'background_start','p50')}|"
+            f"{latency(g,'background_done')}|{g['chat_ok']}/72|{g['false']}/{g['visible']}|"
+            f"{g['hit']}/{g['required']}|")
+    add("")
+    change = probe["hold_minus_open"]
+    add(f"{change['pairs']} 对中，等待聊天结束的一组有 {change['faster_chat']} 次更早答完，"
+        f"{change['same_outputs']} 对所有原答完全相同。以下为逐对相减的毫秒数，负值表示等待组较快。")
+    add("")
+    header("等待组减随时启动组 可配对数 差值P50 差值P95", 1)
+    for key, name in (("chat_ttft","首段"), ("chat_complete","答完"),
+                      ("background_start","首次后台开始"), ("background_done","全部后台完成"),
+                      ("alert","成功送达的提醒")):
+        add(f"|{name}|{change['ms'][key]['n']}|{latency(change,key,'p50')}|{latency(change,key)}|")
+    add("")
+
+
 def export():
     lines = ["# 本地模型对照 · 全部量化结果", "",
              "[回到报告](local.md) · [交互对照](https://yzhai4.github.io/recue/bench.html) · "
@@ -152,11 +218,13 @@ def export():
              "时间单位为毫秒。总量为提示与输出之和。提醒延迟只包括按时命中的事项。"
              "首段是收到首段非空正文，答完是完整答复回到事件循环。P95 使用最近秩。"
              "误打扰率按错误提醒数除以实发数计算。未发生分母的项目留空。", "",
-             "两项实验各有 12 个脚本、3 种用户规则、2 次时序重测。每个主方法每个容量有 72 次回放、"
+             "两项主实验各有 12 个脚本、3 种用户规则、2 次时序重测。每个主方法每个容量有 72 次回放、"
              "3456 条外部信号、216 次短问答、72 次改口及 216 条应报事项。仅聊天参照每个容量有 72 问。", ""]
     for path, title in [("transfer-v1","L2 · 换文案复验"), ("local-v1","L1 · 初版")]:
         source = Path("results")/path
         render(read_json(source/"summary.json"), title, lines, source)
+    render_diagnostics(lines, read_json(Path("results/chat-probe/summary.json")),
+                       read_json(Path("results/pressure-v1/summary.json")))
     lines.append("表格由 `python3 -m recue.live.tables` 生成。")
     return ("\n".join(lines)+"\n").encode()
 

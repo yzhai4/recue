@@ -6,7 +6,8 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-STUDIES = ("local-v1", "transfer-v1", "chat-probe")
+STUDIES = ("local-v1", "transfer-v1", "chat-probe", "pressure-v1")
+EXTRA = {"chat-probe": "recue.live.probe", "pressure-v1": "recue.live.pressure"}
 
 
 def python(*args):
@@ -16,9 +17,11 @@ def python(*args):
 
 def audit(base, studies):
     for study in studies:
-        python("tools/ledger.py",base/study)
-        if study == "chat-probe":
-            python("-m", "recue.live.probe", "report", base/study)
+        python("tools/ledger.py", base/study)
+        if study in EXTRA:
+            python("-m", EXTRA[study], "report", base/study)
+            if study == "pressure-v1":
+                python("tools/pressure-crosscheck.py", base/study)
             continue
         python("-m", "recue.live", "report", base/study)
         python("tools/recount.py", base/study, "--check")
@@ -55,11 +58,12 @@ def main():
         python("-m", "recue.live", "run", *local, *flags, "--smoke", "--out", base/(folder+"-smoke"))
         python("-m", "recue.live", "run", *local, *flags, "--out", base/folder)
         python("-m", "recue.live", "report", base/folder, "--write")
-    if "chat-probe" in selected:
-        python("-m", "recue.live.probe", "run", *local, "--out", base/"chat-probe")
-        python("-m", "recue.live.probe", "report", base/"chat-probe", "--write")
+    for folder, module in EXTRA.items():
+        if folder in selected:
+            python("-m", module, "run", *local, "--out", base/folder)
+            python("-m", module, "report", base/folder, "--write")
     for study in selected:
-        python("tools/ledger.py", base/study,"--write")
+        python("tools/ledger.py", base/study, "--write")
     audit(base, selected)
 
 
