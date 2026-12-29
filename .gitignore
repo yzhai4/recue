@@ -10,3 +10,6 @@ dist/
 .env*
 node_modules/
 recue-a.jsonl
+*.gguf
+*.log
+runs/

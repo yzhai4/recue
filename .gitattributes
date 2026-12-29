@@ -2,3 +2,5 @@
 *.png binary
 *.mp4 binary
 docs/traces.js linguist-generated=true
+*.gz binary
+docs/metrics.js linguist-generated=true

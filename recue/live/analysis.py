@@ -1,0 +1,356 @@
+"""Offline accounting: rebuild prompts, replay receipts and score against scenario keys."""
+
+import csv
+import gzip
+import io
+import json
+import math
+import re
+from collections import Counter, defaultdict
+from dataclasses import asdict
+
+from .cases import METHODS, PROFILES, build, case_id, digest, manifest
+from .client import SEED, prompts, request_hash
+from .runner import code_hashes, schedule
+from .runtime import BATCH_MS, BATCH_SIZE, State, accepts_reply, local_action
+from .server import WEIGHT_HASH, digest_file, flags
+
+
+def require(ok, message):
+    if not ok:
+        raise ValueError(message)
+
+
+def distribution(samples):
+    """Nearest rank. Do not silently turn missing measurements into a zero."""
+    values = sorted(samples)
+    return dict(n=len(values), **{
+        name: round(values[math.ceil(p*len(values))-1], 3) if values else None
+        for name, p in [("p50", .50), ("p95", .95), ("p99", .99), ("max", 1)]
+    })
+
+
+def answer_ok(text, target):
+    if "job" in target:
+        state = re.search(r"oom|内存溢出|内存不足|内存耗尽", text, re.I)
+        contradicted = re.search(r"已恢复|已正常|没有发生|未发生|无异常|并未|不是|未出现", text)
+        return bool(target["job"] in text and state and not contradicted)
+    if "time" in target:
+        return re.findall(r"\d{1,2}:\d{2}", text.replace("：", ":")) == [target["time"]]
+    numbers = re.findall(r"(\d+)\s*次", text)
+    if not numbers:
+        numbers = re.findall(r"\d+", text)
+    return bool(numbers and int(numbers[-1]) == target["number"])
+
+
+def trace_check(run, events):
+    """Check full admission, charges, overlap, causality and visible trace reconstruction."""
+    method, slots = run["method"], run["slots"]
+    require(run["inputs"] == digest([asdict(s) for s in events]), "stream changed")
+    arrivals = run["arrivals"]
+    require(len(arrivals) == len(events) and arrivals == sorted(arrivals), "arrival log")
+    expected, actions = [], Counter()
+    state, seen, actions_at, snapshots = State(), set(), {}, {}
+    for stamp, event in zip(arrivals, events):
+        require(event.t <= stamp <= run["end"], "early or late release")
+        duplicate = event.ref in seen
+        if not duplicate:
+            state.observe(event)
+        seen.add(event.ref)
+        action = local_action(event, method, duplicate)
+        if method == "alone" and event.source != "chat":
+            action = "context"
+        if action == "model":
+            expected.append(event.id)
+        actions_at[event.id] = action
+        snapshots[event.id] = state.snapshot(event)
+        actions[action] += 1
+    require(dict(actions) == run["actions"], "admission log")
+    by_id = {s.id: s for s in events}
+    actual = dict(zip(by_id, arrivals))
+    originals, retries, need_retry, spans = [], [], [], []
+    calls = run["calls"]
+    require(sorted(c["seq"] for c in calls) == list(range(len(calls))), "request id gap")
+    require(0 < run["admitted_peak"] <= slots, "admission cap")
+    require(len(run["activity"]) == slots+1 and sum(run["activity"]), "no server samples")
+    invalid = 0
+    retry_after = {}
+    for call in calls:
+        ids, kind = call["ids"], call["kind"]
+        group = [by_id[i] for i in ids]
+        require(0 < len(ids) <= BATCH_SIZE, "bad batch")
+        require(kind == (group[0].source if group[0].source in ("chat", "edit") else "route"),
+                "wrong operation")
+        if call["retry"]:
+            require(len(ids) == 1 and ids[0] in retry_after
+                    and retry_after[ids[0]] <= call["start"], "retry before failed batch")
+        if len(ids) > 1:
+            require(method == "recue" and all(e.channel == "group" for e in group), "illegal batch")
+        prompt = prompts(kind, group, snapshots[ids[0]])
+        require(call["request"] == request_hash(prompt), "unmatched model prompt")
+        require(type(call["prompt"]) is int and type(call["output"]) is int
+                and call["prompt"] > 0 and call["output"] >= 0
+                and call["cached"] in (None, 0), "usage")
+        require(max(actual[i] for i in ids) <= call["start"] <= call["end"]
+                <= call["applied"] <= run["end"], "impossible request clock")
+        first = call["first"]
+        require((first is None and not call["text"].strip())
+                or (first is not None and call["start"] <= first <= call["end"]), "first chunk")
+        spans.extend([(call["start"], 1), (call["end"], -1)])
+        (retries if call["retry"] else originals).extend(ids)
+        if kind != "chat" and accepts_reply(kind, call["text"], len(group)) is None:
+            invalid += 1
+            if len(group) > 1:
+                need_retry.extend(ids)
+                retry_after.update({key:call["applied"] for key in ids})
+    require(sorted(originals) == sorted(expected), "missing or duplicate original request")
+    require(sorted(retries) == sorted(need_retry) and run["invalid"] == invalid, "retry ledger")
+    require(all(c["applied"] <= d["applied"] for c, d in zip(calls, calls[1:])), "apply order")
+    current, peak = 0, 0
+    for _, change in sorted(spans):
+        current += change
+        peak = max(peak, current)
+    require(current == 0 and peak <= slots, "HTTP concurrency")
+    # Rebuild all decisions using only delivered signals and actual recorded outputs.
+    timeline = [(t, 0, i) for i, t in enumerate(arrivals)]
+    timeline.extend((c["applied"], 1, i) for i, c in enumerate(calls))
+    state = State()
+    for t, kind, i in sorted(timeline):
+        if not kind:
+            item = events[i]
+            if item.ref not in state.original:
+                state.observe(item)
+            if actions_at[item.id] in ("M", "N", "O"):
+                state.apply(item, actions_at[item.id])
+        else:
+            c = calls[i]
+            labels = accepts_reply(c["kind"], c["text"], len(c["ids"]))
+            for key, label in zip(c["ids"], labels or ""):
+                state.apply(by_id[key], label)
+        state.commit(t)
+    require(state.alerts == run["alerts"] and state.expired == run["expired"]
+            and state.mode == run["mode"], "cannot reconstruct receipts")
+    return peak
+
+
+def assess(run, events, truth):
+    """Every visible notification counts once, including wrong-scope and late ones."""
+    stats = Counter(runs=1, events=len(events), calls=len(run["calls"]), invalid=run["invalid"],
+                    expired=len(run["expired"]), poll_errors=run["poll_errors"],
+                    peak_http=trace_check(run, events))
+    stats["peak_server"] = max(i for i, n in enumerate(run["activity"]) if n)
+    stats["saturated"] = run["activity"][-1]
+    stats["polls"] = sum(run["activity"])
+    stats["external"] = sum(e.source not in ("edit", "chat") for e in events)
+    stats["batches"] = sum(len(c["ids"]) > 1 for c in run["calls"])
+    stats["route_items"] = sum(len(c["ids"]) for c in run["calls"]
+                               if c["kind"] == "route" and not c["retry"])
+    samples = defaultdict(list)
+    failures = []
+    by_id = {s.id:s for s in events}
+    samples["arrival_lag"] = [t-e.t for e, t in zip(events, run["arrivals"])]
+    samples["drain"] = [run["end"]-events[-1].t]
+    samples["queue_peak"] = [run["queue_peak"]]
+    for c in run["calls"]:
+        kind = c["kind"]
+        stats["prompt"] += c["prompt"]
+        stats["output"] += c["output"]
+        stats["cache_unknown"] += c["cached"] is None
+        stats["truncated"] += c["finish"] == "length"
+        stats["retries"] += c["retry"]
+        stats[kind+"_tokens"] += c["prompt"]+c["output"]
+        stats[kind+"_calls"] += 1
+        if kind not in ("chat", "edit"):
+            continue
+        key = c["ids"][0]
+        arrival = by_id[key].t
+        samples[kind+"_wait"].append(c["start"]-arrival)
+        if c["first"] is not None:
+            samples[kind+"_ttft"].append(c["first"]-arrival)
+        samples[kind+"_complete"].append(c["applied"]-arrival)
+        correct = (answer_ok(c["text"], truth["questions"][key]) if kind == "chat"
+                   else run["mode"] == truth["mode"])
+        stats[kind+"_ok"] += correct
+        if not correct:
+            failures.append({"type": kind, "id": key, "text": c["text"]})
+    stats["tokens"] = stats["prompt"]+stats["output"]
+    if run["method"] == "alone":
+        return stats, samples, failures
+    goals = {g["job"]: g for g in truth["goals"]}
+    stats["required"] = len(goals)
+    stats["visible"] = len(run["alerts"])
+    for g in goals.values():
+        channel = by_id[g["refs"][-1]].channel
+        stats["required_"+channel] += 1
+    for receipt in run["alerts"]:
+        job, at = receipt["job"], receipt["t"]
+        g = goals.get(job)
+        if (g and g["start"] <= at <= g["deadline"]
+                and all(receipt[k] == g[k] for k in ("claim", "project", "rule", "refs"))
+                and receipt["incident"] == g["refs"][-1]):
+            stats["hit"] += 1
+            del goals[job]
+            latency = at-g["start"]
+            samples["alert"].append(latency)
+            channel = by_id[receipt["incident"]].channel
+            samples["alert_"+channel].append(latency)
+            stats["hit_"+channel] += 1
+        else:
+            failures.append(dict(type="false", job=job, refs=receipt["refs"], t=at))
+    stats["false"] = stats["visible"]-stats["hit"]
+    stats["miss"] = len(goals)
+    stats["exact"] = int(not goals and not stats["false"])
+    for name, g in goals.items():
+        failures.append(dict(type="miss", job=name, refs=g["refs"]))
+    return stats, samples, failures
+
+
+class Group:
+    """Aggregate token totals and pool individual latencies, never average percentiles."""
+
+    def __init__(self):
+        self.counts = Counter()
+        self.samples = defaultdict(list)
+
+    def add(self, counts, samples):
+        for key, value in counts.items():
+            if key.startswith("peak_"):
+                self.counts[key] = max(self.counts[key], value)
+            else:
+                self.counts[key] += value
+        for key, values in samples.items():
+            self.samples[key].extend(values)
+
+    def metrics(self):
+        counts = self.counts
+        result = dict(counts)
+        for key in ("hit", "visible", "required", "miss", "false", "exact", "chat_ok",
+                    "edit_ok", "edit_calls", "chat_calls", "route_calls", "route_tokens",
+                    "edit_tokens", "chat_tokens", "required_bot", "required_group",
+                    "required_telemetry", "hit_bot", "hit_group", "hit_telemetry"):
+            result[key] = counts[key]
+        for name, a, b in (("false_pct", "false", "visible"), ("recall_pct", "hit", "required"),
+                           ("chat_pct", "chat_ok", "chat_calls"), ("edit_pct", "edit_ok", "edit_calls")):
+            result[name] = pct(counts[a], counts[b])
+        for key in ("chat_ttft", "chat_complete", "chat_wait", "edit_complete", "alert",
+                    "alert_group", "alert_bot", "alert_telemetry"):
+            self.samples.setdefault(key, [])
+        result["ms"] = {key:distribution(values) for key, values in self.samples.items()
+                        if key != "queue_peak"}
+        result["queue_peak"] = distribution(self.samples["queue_peak"])
+        return result
+
+
+def pct(a, b):
+    return round(100*a/b, 4) if b else None
+
+
+def summarize(groups):
+    values = {key:g.metrics() for key, g in groups.items()}
+    direct = values["direct"]
+    for key, group in values.items():
+        for out, col in (("saved_pct", "tokens"), ("route_saved_pct", "route_tokens"),
+                         ("fewer_calls_pct", "calls")):
+            group[out] = pct(direct[col]-group[col], direct[col]) if key != "alone" else None
+    return values
+
+
+def read_json(path):
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def verified_rows(path, spec, done):
+    """Reject partial experiments, drift, dev runs and missing concurrency evidence."""
+    rounds = spec["rounds"]
+    require(not spec["smoke"] and rounds in (1, 2), "expected a full protocol, not smoke")
+    require(spec["environment"]["weights_sha256"] == WEIGHT_HASH, "model mismatch")
+    require(spec["args"] == {str(n):flags(n) for n in (1, 2)}, "capacity flags changed")
+    require(spec["source"] == code_hashes() and manifest() == spec["scenarios"], "source or input drift")
+    require((spec["seed"], spec["batch_size"], spec["batch_ms"]) == (SEED, BATCH_SIZE, BATCH_MS),
+            "different acquisition settings")
+    require(len(done["blocks"]) == rounds*2, "incomplete block list")
+    total = 0
+    for block, (rep, n, items) in zip(done["blocks"], schedule(rounds)):
+        key = f"r{rep+1}-n{n}"
+        file = path/(key+".jsonl.gz")
+        require(block["key"] == key and block["sha256"] == digest_file(file), "trace hash")
+        require(len(block["warm"]) == 2 and all("56" in warm["text"] and not warm["cached"]
+                and warm["request"] == request_hash(("简短回答。", "八乘七是多少？只写阿拉伯数字。", 10))
+                for warm in block["warm"]), "startup probe mismatch")
+        full = 0
+        count = 0
+        with gzip.open(file, "rt", encoding="utf-8") as f:
+            for i, b, method in items:
+                line = f.readline()
+                require(bool(line), "missing run")
+                row = json.loads(line)
+                require((row["scenario"], row["rep"], row["slots"], row["method"])
+                        == (case_id(i, b), rep+1, n, method), "schedule mismatch")
+                count += 1
+                full += row["activity"][-1]
+                yield row, i, b
+            require(not f.read(), "extra run")
+        require(full > 0 and full == block["saturated"], "no measured saturation")
+        require(count == block["runs"], "wrong run count")
+        total += count
+    require(total == done["runs"], "incomplete run list")
+
+
+def calculate(path):
+    spec, done = read_json(path/"manifest.json"), read_json(path/"complete.json")
+    groups = {str(n):defaultdict(lambda:defaultdict(Group)) for n in (1, 2)}
+    issues, per_run = [], []
+    for run, i, b in verified_rows(path, spec, done):
+        events, truth = build(i, b)
+        counts, times, errors = assess(run, events, truth)
+        capacity, method = str(run["slots"]), run["method"]
+        profile = PROFILES[i % len(PROFILES)]
+        for bucket in ("all", profile, f"r{run['rep']}", b):
+            groups[capacity][bucket][method].add(counts, times)
+        meta = {k:run[k] for k in ("scenario", "rep", "slots", "method")}
+        meta["profile"] = profile
+        issues.extend(dict(**meta, **err) for err in errors)
+        data = {name:counts[name] for name in
+                ("external", "calls", "prompt", "output", "tokens", "route_tokens", "retries",
+                 "invalid", "required", "visible", "hit", "false", "miss", "expired",
+                 "chat_ok", "edit_ok", "peak_http", "peak_server", "poll_errors")}
+        latency = {name+"_ms":distribution(times[name])["max"] for name in
+                   ("chat_ttft", "chat_complete", "edit_complete", "alert_bot",
+                    "alert_group", "alert_telemetry", "drain")}
+        per_run.append({**meta, **data, **{"max_"+k:v for k, v in latency.items()}})
+    base = {"rounds":spec["rounds"], "runs":len(per_run), "environment":spec["environment"],
+            "start_utc":spec["start_utc"], "end_utc":done["end_utc"],
+            "warm_calls":sum(len(b["warm"]) for b in done["blocks"]),
+            "warm_tokens":sum(c["prompt"]+c["output"] for b in done["blocks"] for c in b["warm"])}
+    base["slots"] = {n:{key:summarize(group) for key, group in buckets.items()}
+                     for n, buckets in groups.items()}
+    buf = io.StringIO()
+    writer = csv.DictWriter(buf, fieldnames=list(per_run[0]), lineterminator="\n")
+    writer.writeheader()
+    writer.writerows(per_run)
+    return base, issues, buf.getvalue()
+
+
+def report(path, write=False):
+    result, issues, table = calculate(path)
+    files = {"runs.csv":table}
+    for name, obj in [("summary", result), ("issues", issues)]:
+        files[name+".json"] = json.dumps(obj, ensure_ascii=False, indent=2, sort_keys=True)+"\n"
+    for name, value in files.items():
+        file = path/name
+        if write:
+            file.write_bytes(value.encode("utf-8"))
+        else:
+            require(file.read_bytes() == value.encode("utf-8"), "stale: "+str(file))
+    print(f"{result['runs']} replays verified. Excluded {result['warm_calls']} warm-ups"
+          f" ({result['warm_tokens']} tokens).")
+    print("slots method    tokens  saved%   chatTTFT95 / end95 (ms)  false/visible  hit/required")
+    for n, groups in result["slots"].items():
+        for name in (*METHODS, "alone"):
+            g = groups["all"][name]
+            ms = g["ms"]
+            saved = "-" if g["saved_pct"] is None else f"{g['saved_pct']:.2f}"
+            print(f"{n:>5} {name:8} {g['tokens']:7} {saved:>7}   "
+                  f"{str(ms['chat_ttft']['p95']):>10} / {str(ms['chat_complete']['p95']):<10}"
+                  f"  {g['false']:4}/{g['visible']:<4}       {g['hit']:4}/{g['required']}")
+    return result

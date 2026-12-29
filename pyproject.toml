@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "recue-replay"
-version = "0.1.0"
+version = "0.2.0"
 description = "Deterministic replay of scoped alert policy changes under low concurrency"
 readme = "README.md"
 requires-python = ">=3.9"
@@ -18,7 +18,7 @@ Demo = "https://yzhai4.github.io/recue/"
 recue = "recue.__main__:main"
 
 [tool.setuptools]
-packages = ["recue"]
+packages = ["recue", "recue.live"]
 
 [tool.setuptools.package-data]
 recue = ["data/*.json", "data/*.jsonl"]

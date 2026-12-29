@@ -1,0 +1,31 @@
+"""Run a real local model or recompute metrics from published traces."""
+
+import argparse
+from pathlib import Path
+
+from .server import DEFAULT_SERVER, DEFAULT_MODEL
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    sub = parser.add_subparsers(dest="command", required=True)
+    acquire = sub.add_parser("run")
+    acquire.add_argument("--server", type=Path, default=DEFAULT_SERVER)
+    acquire.add_argument("--model", type=Path, default=DEFAULT_MODEL)
+    acquire.add_argument("--out", type=Path, required=True, help="new directory, never overwritten")
+    acquire.add_argument("--smoke", action="store_true", help="separate development stream")
+    acquire.add_argument("--rounds", type=int, choices=(1, 2), default=2)
+    audit = sub.add_parser("report")
+    audit.add_argument("path", type=Path, nargs="?", default=Path("results/local-v1"))
+    audit.add_argument("--write", action="store_true")
+    args = parser.parse_args()
+    if args.command == "run":
+        from .runner import run
+        run(args)
+    else:
+        from .analysis import report
+        report(args.path, args.write)
+
+
+if __name__ == "__main__":
+    main()
