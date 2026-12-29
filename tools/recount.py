@@ -256,7 +256,8 @@ def quantiles(values):
     n = len(ordered)
     result = {"n": n}
     for p in (50, 95):
-        result[f"p{p}"] = round(ordered[(p * n - 1) // 100], 6) if n else None
+        # Preserve the observed offset. Round only once, at report comparison.
+        result[f"p{p}"] = ordered[(p * n - 1) // 100] if n else None
     return result
 
 

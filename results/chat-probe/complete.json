@@ -1,0 +1,77 @@
+{
+  "blocks": [
+    {
+      "key": "r1",
+      "sha256": "8b7a7b7c910d086441e99102febcc467b9da790f67f7cfbb7abd026636eb4d8a",
+      "warm": [
+        {
+          "cached": 0,
+          "end": 53.886333,
+          "finish": "stop",
+          "first": 40.169541,
+          "output": 3,
+          "prompt": 27,
+          "request": "ef51666d62c218d1",
+          "server_ms": [
+            39.499,
+            13.71
+          ],
+          "start": 0.000666,
+          "text": "56"
+        },
+        {
+          "cached": 0,
+          "end": 53.543833,
+          "finish": "stop",
+          "first": 39.502916,
+          "output": 3,
+          "prompt": 27,
+          "request": "ef51666d62c218d1",
+          "server_ms": [
+            38.753,
+            13.977
+          ],
+          "start": 0.00025,
+          "text": "56"
+        }
+      ]
+    },
+    {
+      "key": "r2",
+      "sha256": "c804f75a81cd593f3b51d361035fc3acd2c435302b40a96b4507d372ad1b0413",
+      "warm": [
+        {
+          "cached": 0,
+          "end": 53.896167,
+          "finish": "stop",
+          "first": 39.956083,
+          "output": 3,
+          "prompt": 27,
+          "request": "ef51666d62c218d1",
+          "server_ms": [
+            39.243,
+            13.899
+          ],
+          "start": 0.0005,
+          "text": "56"
+        },
+        {
+          "cached": 0,
+          "end": 53.243209,
+          "finish": "stop",
+          "first": 39.437459,
+          "output": 3,
+          "prompt": 27,
+          "request": "ef51666d62c218d1",
+          "server_ms": [
+            38.775,
+            13.667
+          ],
+          "start": 0.000125,
+          "text": "56"
+        }
+      ]
+    }
+  ],
+  "end_utc": "2026-12-29T13:25:19.705960+00:00"
+}
