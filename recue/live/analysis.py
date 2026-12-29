@@ -12,6 +12,7 @@ from dataclasses import asdict
 from . import confirmation, isolation, runner, transfer
 from .confirm_runtime import SCREEN, VERIFY, needs_check
 from .eligibility import verify_qualified
+from .intake import validate
 from .adapter import SYMPTOM, verify_call
 from .cases import METHODS, PROFILES, build, digest
 from .client import SEED, prompts, request_hash
@@ -48,6 +49,7 @@ def answer_ok(text, target):
 
 def trace_check(run, events):
     """Check full admission, charges, overlap, causality and visible trace reconstruction."""
+    validate(events)
     method, slots = run["method"], run["slots"]
     require(run["inputs"] == digest([asdict(s) for s in events]), "stream changed")
     arrivals = run["arrivals"]

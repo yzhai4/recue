@@ -52,7 +52,7 @@ def explain(row, goal, by_id):
         return "not_routed"
     c, pos = history[-1]
     if c.get("confirm"):
-        return "confirmation_invalid" if c["text"]=="?" else "confirmation_rejected"
+        return {"?":"confirmation_invalid", "F":"state_or_rule"}.get(c["text"],"confirmation_rejected")
     if pos not in c["kept"]:
         return "screen_single" if len(c["ids"])==1 else "screen_batch"
     if c["text"]=="?":
@@ -84,7 +84,7 @@ def pair(rows, events, truth, reference, candidate="guarded"):
             item = source[key[-1]]
             reason = (explain(new if kind=="lost" else old,goals[key],source)
                       if kind in ("lost","gained") else None)
-            details.append(dict(change=kind, reason=reason, task=key[1], message=item.body,
+            details.append(dict(change=kind, reason=reason, project=key[0], task=key[1], claim=key[2], message=item.body,
                                 source=item.channel, incident=key[-1], refs=list(key[-2]), rule=key[3],
                                 rep=old["rep"], scene=old["scenario"]))
     return count,[b[key]-a[key] for key in common],details
@@ -156,6 +156,19 @@ def blocks(path,study):
     require(not bucket, "missing pair")
 
 
+def sensitivity(families):
+    """Remove one full script at a time, including all branches and timing repeats."""
+    overall = sum(families.values(),Counter())
+    def without(key):
+        group = families[key]
+        a,b = overall["baseline"]-group["baseline"], overall["measured"]-group["measured"]
+        require(a>0 and b>0,"empty sensitivity subset")
+        return dict(direct=a,guarded=b,remaining_pct=round(100*b/a,5),
+                    lost=overall["lost"]-group["lost"],new_false=overall["new_false"]-group["new_false"],
+                    budget_ok=(5*b<=a))
+    return {key:without(key) for key in sorted(families)}
+
+
 def compare(path):
     summary = read_json(path/"summary.json")
     study = summary["study"]
@@ -163,6 +176,7 @@ def compare(path):
     refs = ("direct","recue") if study=="pressure" else ("direct","recue","screen")
     records = defaultdict(Counter)
     cost, waiting = defaultdict(Counter), defaultdict(list)
+    families = defaultdict(lambda:defaultdict(Counter))
     deltas, details = defaultdict(list), defaultdict(list)
     for data, events, truth, profile in blocks(path,study):
         new = data["guarded"]
@@ -180,6 +194,12 @@ def compare(path):
                                negative=int(c["text"]=="N"), invalid=int(c["text"] not in ("F","N")))
         for ref in refs:
             tally, delta, changes = pair(data,events,truth,ref)
+            if ref=="direct" and profile:
+                script = new["scenario"].rsplit("-",1)[0]
+                def charge(r):
+                    return sum(c["prompt"]+c["output"] for c in r["calls"])
+                families[slots][script].update(baseline=charge(data["direct"]),measured=charge(new),
+                                               lost=tally["lost"],new_false=tally["new_false"],runs=1)
             for cut in cuts:
                 records[slots,cut,ref].update(tally)
                 deltas[slots,cut,ref].extend(delta)
@@ -214,6 +234,9 @@ def compare(path):
                 result["vs"][ref] = matches
             result["passes"] = result["token_pass"] and result["vs"]["direct"]["no_new_error"]
             output["slots"][n][cut] = result
+        if study!="pressure":
+            require(len(families[n])==12 and all(f["runs"]==6 for f in families[n].values()), "script groups")
+            output.setdefault("omit_script",{})[n] = sensitivity(families[n])
     return output
 
 
@@ -269,6 +292,23 @@ def headline(lines, estimate, studies):
                                   check["headroom"],delta["lost"],delta["gained"],delta["new_false"],
                                   "通过" if check["passes"] else "未通过"))
     matrix(lines,"输入 并发 逐条Token 候选Token 剩余 节省 余量 新漏 挽回 新误扰 同时通过",headline_rows)
+    lines.extend(["### 这个比例多依赖脚本选择？", "",
+        "只改统计范围，不再推理。每次移除一个完整脚本，包括其三种改口和两次测量，"
+        "以其余 11 个脚本的总量重新计算。再单独排除整类重投压力。"
+        "这是描述性敏感度检查，不能当作置信区间。单个脚本的结果保存在 paired.json 的 omit_script。", ""])
+    ranges = []
+    for summary,paired in studies:
+        if "omit_script" not in paired:
+            continue
+        for n,leave in paired["omit_script"].items():
+            amounts = [g["remaining_pct"] for g in leave.values()]
+            passed = sum(g["budget_ok"] for g in leave.values())
+            total = summary["slots"][n]["all"]
+            repeat = summary["slots"][n]["repeat"]
+            d,r = [total[k]["tokens"]-repeat[k]["tokens"] for k in ("direct","guarded")]
+            ranges.append((HEADINGS[summary["study"]], n, f"{min(amounts):.3f}%",f"{max(amounts):.3f}%",
+                           f"{passed}/{len(leave)}",d,r,f"{100*r/d:.3f}%"))
+    matrix(lines,"输入 并发 最少剩余 最多剩余 成本过线 去重投组逐条Token 去重投组候选Token 去重投组剩余",ranges)
     lines.extend(["## 19.54% 从哪里来", "",
         "下面第一行是 **事后静态估算**，取此前 L2 第一轮单槽的 36 个配对。"
         f"从 {e['before']:,} 中扣去 {e['skipped']} 次单条调用的 {e['saved']:,} Token，"

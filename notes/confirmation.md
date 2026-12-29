@@ -38,9 +38,9 @@
 
 ```sh
 python3 -m recue.live report results/confirm-v1
-python3 tools/confirm-crosscheck.py results/confirm-v1
+python3 tools/confirm-crosscheck.py results/confirm-v1 --paired
 python3 -m recue.live report results/fresh-v1
-python3 tools/confirm-crosscheck.py results/fresh-v1
+python3 tools/confirm-crosscheck.py results/fresh-v1 --paired
 ```
 
-[总报告](local.md) · [机制复现](../results/confirm-v1) · [新文案复验](../results/fresh-v1) · [连续压力](pressure.md)
+[逐项目对照](comparison.md) · [同文不同判断](neighbors.md) · [总报告](local.md) · [机制复现](../results/confirm-v1) · [新文案复验](../results/fresh-v1) · [连续压力](pressure.md)

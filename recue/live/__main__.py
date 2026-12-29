@@ -6,6 +6,21 @@ from pathlib import Path
 from .server import DEFAULT_SERVER, DEFAULT_MODEL
 
 
+def validate_dataset(args):
+    """Only validate the input contract. No scoring or estimates before acquisition."""
+    from . import cases, confirmation, isolation, transfer, runner
+    from .intake import validate
+    if args.smoke:
+        validate(transfer.pilot() if any((args.transfer,args.confirm,args.fresh,args.isolation))
+                 else runner.pilot())
+        return
+    build = (confirmation.fresh_build if args.fresh else isolation.build if args.isolation
+             else transfer.build if args.confirm or args.transfer else cases.build)
+    for i in range(12):
+        for b in "ABC":
+            validate(build(i,b)[0])
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(dest="command", required=True)
@@ -35,6 +50,7 @@ def main():
         from .example import run
         run(args)
     elif args.command == "run":
+        validate_dataset(args)
         if args.confirm or args.fresh:
             from .confirmation import run
         elif args.isolation:

@@ -10,6 +10,7 @@ from .confirm_runtime import replay
 from .adapter import OfficeClient
 from .analysis import assess, require
 from .cases import PROFILES, digest
+from .intake import validate
 from .eligibility import QualifiedClient, channels
 from .runtime import replay_live
 from .server import Sampler, environment, launch
@@ -67,6 +68,7 @@ def run(args):
     name = args.case or {"confirm":"receipt", "fresh":"harbor", "isolation":"willow"}[args.study]
     profile, (events,truth) = select(name,args.branch,args.study)
     arms = ("direct","isolated") if args.study == "isolation" else ("direct","recue","guarded")
+    validate(events)
     binary, model = args.server.resolve(), args.model.resolve()
     env = environment(binary,model)
     print("本机实时推理 · 合成输入 ·",env["model"])

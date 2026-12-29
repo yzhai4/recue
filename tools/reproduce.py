@@ -26,7 +26,7 @@ def audit(base, studies):
             continue
         python("-m", "recue.live", "report", base/study)
         if study in ("confirm-v1","fresh-v1"):
-            python("tools/confirm-crosscheck.py", base/study)
+            python("tools/confirm-crosscheck.py", base/study, "--paired")
         elif study == "isolation-v1":
             python("tools/isolation-crosscheck.py", base/study)
         else:
@@ -48,6 +48,7 @@ def main():
         python("-m", "recue.export", "--check")
         audit(ROOT/"results", STUDIES)
         python("-m", "recue.live.comparison", "--check")
+        python("-m", "recue.live.withdrawal")
         python("-m", "recue.live.tables", "--check")
         python("-m", "recue.live.replies", "--check")
         python("-m", "recue.live.neighbors", "--check")
@@ -75,10 +76,10 @@ def main():
             python("-m", module, "report", base/folder, "--write")
     for study in selected:
         python("tools/ledger.py", base/study, "--write")
-    audit(base, selected)
     for study in selected:
         if study in ("confirm-v1", "fresh-v1", "pressure-v1"):
             python("-m","recue.live.comparison","--study",base/study)
+    audit(base, selected)
 
 
 if __name__ == "__main__":

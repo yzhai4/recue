@@ -266,9 +266,11 @@ def pair(rows, reference):
         for key in sorted(after - before):
             examples.append(dict(block=block, scenario=name, change="new_miss",
                                  identity=key, evidence=row["missed"][key]))
-        for key, count in sorted(added.items()):
-            examples.append(dict(block=block, scenario=name, change="new_false",
-                                 identity=key, count=count))
+        for key in sorted(before - after):
+            examples.append(dict(block=block, scenario=name, change="recovered", identity=key))
+        for change, multiset in (("new_false",added), ("removed_false",removed)):
+            for key, count in sorted(multiset.items()):
+                examples.append(dict(block=block, scenario=name, change=change, identity=key, count=count))
     return dict(delta, examples=examples)
 
 
@@ -363,9 +365,31 @@ def check(result, summary):
         require(summary["total"] == total, "published total differs from grouped charges")
 
 
+def compare_pairs(result, recorded):
+    """Check every changed incident, not just a matching overall count."""
+    require(recorded["study"] == result["study"], "paired report from different study")
+    changes = {"new_miss":"lost","recovered":"gained","new_false":"new_false","removed_false":"fixed_false"}
+    for n, arms in result["diagnostics"].items():
+        group = recorded["slots"][n]["all"]
+        require(group["token_pass"] == arms["guarded"]["at_least_80_pct"], "budget status")
+        for ref, counted in arms["guarded"]["vs"].items():
+            claimed = group["vs"][ref]
+            for a,b in {**changes, "both_hit":"both", "both_miss":"neither"}.items():
+                require(counted[a] == claimed[b],f"paired {b} count differs in {n}/{ref}")
+            expected, saved = Counter(), Counter()
+            for x in counted["examples"]:
+                expected[(x["block"],x["scenario"],changes[x["change"]],*x["identity"])] += x.get("count",1)
+            for x in claimed["changes"]:
+                block = f"r{x['rep']}-n{n}"
+                saved[block,x["scene"],x["change"],x["project"],x["task"],x["claim"],
+                      x["rule"],tuple(sorted(x["refs"])),x["incident"]] += 1
+            require(expected == saved,f"paired identities differ in {n}/{ref}")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("directory", type=Path)
+    parser.add_argument("--paired",action="store_true",help="also verify the per-incident paired.json")
     parser.add_argument("--json", action="store_true", help="include measurements and paired counterexamples")
     args = parser.parse_args()
     try:
@@ -373,12 +397,16 @@ def main():
         if args.json:
             print(json.dumps(result, ensure_ascii=False, indent=2, allow_nan=False))
         check(result, json.loads((args.directory / "summary.json").read_text(encoding="utf-8")))
+        if args.paired:
+            compare_pairs(result,json.loads((args.directory/"paired.json").read_text(encoding="utf-8")))
     except READ_ERRORS + (ImportError,) as exc:
         print(f"FAIL: {exc}", file=sys.stderr)
         return 2
     if not args.json:
         print(f"PASS: {result['study']}, {result['runs']} replays. "
               "Confirmation chains, costs, notifications and latency agree.")
+        if args.paired:
+            print("PASS: every changed obligation and false delivery matches paired.json.")
         for n, slot in result["slots"].items():
             m = slot["all"]["guarded"]
             print(f"slots={n} guarded: {m['confirmations']} checks, "

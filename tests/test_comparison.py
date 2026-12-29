@@ -2,9 +2,10 @@
 
 import unittest
 from copy import deepcopy
+from collections import Counter
 
 from recue.live.cases import Signal
-from recue.live.comparison import pair, outcomes, explain
+from recue.live.comparison import pair, outcomes, explain, sensitivity
 
 
 class PairedChanges(unittest.TestCase):
@@ -17,6 +18,15 @@ class PairedChanges(unittest.TestCase):
         run = dict(rep=1,scenario="test",inputs="fixed",slots=1,calls=[],expired=[])
         self.data = dict(direct=dict(run, alerts=self.good[:2]),
                          guarded=dict(run, alerts=[dict(self.good[0],t=400),self.good[2]]))
+
+    def test_budget_uses_total_not_average_and_does_not_round_to_pass(self):
+        x=sensitivity({"a":Counter(baseline=50000,measured=10001,lost=2),
+                       "b":Counter(baseline=500,measured=100,new_false=3),
+                       "c":Counter(baseline=1500,measured=300,lost=1)})
+        self.assertEqual((x["a"]["remaining_pct"],x["a"]["budget_ok"]),(20,True))
+        self.assertEqual((x["b"]["lost"],x["b"]["new_false"]),(3,0))
+        self.assertFalse(x["c"]["budget_ok"])
+        self.assertEqual(round(x["c"]["remaining_pct"],2),20)
 
     def test_equal_totals_can_conceal_new_miss(self):
         counts,delta,changed = pair(self.data,self.inputs,self.truth,"direct")
@@ -52,6 +62,7 @@ class PairedChanges(unittest.TestCase):
         row["calls"].append(dict(ids=["2"],kept=[0],confirm=True,text="N"))
         self.assertEqual(explain(row,goal,lookup),"confirmation_rejected")
         row["calls"][-1]["text"]="F"
+        self.assertEqual(explain(row,goal,lookup),"state_or_rule")
         row["expired"] = [dict(self.good[1],t=4001)]
         self.assertEqual(explain(row,goal,lookup),"expired")
 
