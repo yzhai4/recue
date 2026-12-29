@@ -1,0 +1,3027 @@
+{
+  "omit_script": {
+    "1": {
+      "audio": {
+        "budget_ok": false,
+        "direct": 316438,
+        "guarded": 65829,
+        "lost": 0,
+        "new_false": 0,
+        "remaining_pct": 20.80313
+      },
+      "bookshelf": {
+        "budget_ok": true,
+        "direct": 319838,
+        "guarded": 61896,
+        "lost": 0,
+        "new_false": 0,
+        "remaining_pct": 19.3523
+      },
+      "caption": {
+        "budget_ok": false,
+        "direct": 316832,
+        "guarded": 65911,
+        "lost": 0,
+        "new_false": 0,
+        "remaining_pct": 20.80314
+      },
+      "cast": {
+        "budget_ok": false,
+        "direct": 316536,
+        "guarded": 65405,
+        "lost": 0,
+        "new_false": 0,
+        "remaining_pct": 20.66274
+      },
+      "greenhouse": {
+        "budget_ok": true,
+        "direct": 319878,
+        "guarded": 62609,
+        "lost": 0,
+        "new_false": 0,
+        "remaining_pct": 19.57277
+      },
+      "meter": {
+        "budget_ok": true,
+        "direct": 319750,
+        "guarded": 61917,
+        "lost": 0,
+        "new_false": 0,
+        "remaining_pct": 19.36419
+      },
+      "palette": {
+        "budget_ok": true,
+        "direct": 319894,
+        "guarded": 63627,
+        "lost": 0,
+        "new_false": 0,
+        "remaining_pct": 19.89003
+      },
+      "parcel": {
+        "budget_ok": true,
+        "direct": 319758,
+        "guarded": 60563,
+        "lost": 0,
+        "new_false": 0,
+        "remaining_pct": 18.94026
+      },
+      "receipt": {
+        "budget_ok": true,
+        "direct": 319582,
+        "guarded": 60299,
+        "lost": 0,
+        "new_false": 0,
+        "remaining_pct": 18.86808
+      },
+      "roster": {
+        "budget_ok": true,
+        "direct": 345634,
+        "guarded": 65871,
+        "lost": 0,
+        "new_false": 0,
+        "remaining_pct": 19.05802
+      },
+      "tiles": {
+        "budget_ok": true,
+        "direct": 345718,
+        "guarded": 64869,
+        "lost": 0,
+        "new_false": 0,
+        "remaining_pct": 18.76356
+      },
+      "turnstile": {
+        "budget_ok": true,
+        "direct": 345692,
+        "guarded": 65935,
+        "lost": 0,
+        "new_false": 0,
+        "remaining_pct": 19.07334
+      }
+    },
+    "2": {
+      "audio": {
+        "budget_ok": false,
+        "direct": 316438,
+        "guarded": 65477,
+        "lost": 0,
+        "new_false": 0,
+        "remaining_pct": 20.69189
+      },
+      "bookshelf": {
+        "budget_ok": true,
+        "direct": 319838,
+        "guarded": 61275,
+        "lost": 0,
+        "new_false": 0,
+        "remaining_pct": 19.15814
+      },
+      "caption": {
+        "budget_ok": false,
+        "direct": 316832,
+        "guarded": 65559,
+        "lost": 0,
+        "new_false": 0,
+        "remaining_pct": 20.69204
+      },
+      "cast": {
+        "budget_ok": false,
+        "direct": 316536,
+        "guarded": 65053,
+        "lost": 0,
+        "new_false": 0,
+        "remaining_pct": 20.55153
+      },
+      "greenhouse": {
+        "budget_ok": true,
+        "direct": 319878,
+        "guarded": 62257,
+        "lost": 0,
+        "new_false": 0,
+        "remaining_pct": 19.46273
+      },
+      "meter": {
+        "budget_ok": true,
+        "direct": 319750,
+        "guarded": 61565,
+        "lost": 0,
+        "new_false": 0,
+        "remaining_pct": 19.2541
+      },
+      "palette": {
+        "budget_ok": true,
+        "direct": 319894,
+        "guarded": 63275,
+        "lost": 0,
+        "new_false": 0,
+        "remaining_pct": 19.77999
+      },
+      "parcel": {
+        "budget_ok": true,
+        "direct": 319758,
+        "guarded": 60211,
+        "lost": 0,
+        "new_false": 0,
+        "remaining_pct": 18.83018
+      },
+      "receipt": {
+        "budget_ok": true,
+        "direct": 319582,
+        "guarded": 60568,
+        "lost": 0,
+        "new_false": 0,
+        "remaining_pct": 18.95226
+      },
+      "roster": {
+        "budget_ok": true,
+        "direct": 345634,
+        "guarded": 65519,
+        "lost": 0,
+        "new_false": 0,
+        "remaining_pct": 18.95618
+      },
+      "tiles": {
+        "budget_ok": true,
+        "direct": 345718,
+        "guarded": 64517,
+        "lost": 0,
+        "new_false": 0,
+        "remaining_pct": 18.66174
+      },
+      "turnstile": {
+        "budget_ok": true,
+        "direct": 345692,
+        "guarded": 65583,
+        "lost": 0,
+        "new_false": 0,
+        "remaining_pct": 18.97151
+      }
+    }
+  },
+  "slots": {
+    "1": {
+      "all": {
+        "headroom": 1489,
+        "passes": true,
+        "token_pass": true,
+        "verification": {
+          "charge": 5404,
+          "checks": 56,
+          "invalid": 0,
+          "negative": 32,
+          "positive": 24,
+          "queue_ms": {
+            "max": 257.597,
+            "n": 56,
+            "p50": 0.074,
+            "p95": 225.596,
+            "p99": 257.597
+          }
+        },
+        "vs": {
+          "direct": {
+            "alert_delta": {
+              "max": 288.602,
+              "n": 192,
+              "p50": -70.683,
+              "p95": 178.908,
+              "p99": 284.005
+            },
+            "both": 192,
+            "changes": [],
+            "fixed_false": 0,
+            "gained": 0,
+            "lost": 0,
+            "neither": 24,
+            "new_false": 0,
+            "no_new_error": true,
+            "pairs": 72,
+            "same_set": 72
+          },
+          "recue": {
+            "alert_delta": {
+              "max": 241.218,
+              "n": 192,
+              "p50": 0.498,
+              "p95": 102.49,
+              "p99": 218.162
+            },
+            "both": 192,
+            "changes": [
+              {
+                "change": "fixed_false",
+                "claim": "build_failed",
+                "incident": "e019",
+                "message": "我自己改的色板工具在个人分支编译失败了，主线倒是一直都过。",
+                "project": "松林",
+                "reason": null,
+                "refs": [
+                  "e019"
+                ],
+                "rep": 1,
+                "rule": "p1",
+                "scene": "parcel-C",
+                "source": "group",
+                "task": "B184"
+              },
+              {
+                "change": "lost",
+                "claim": "build_failed",
+                "incident": "e010",
+                "message": "书架同步的主线还在报编译错，连刚推的修正都没过，谁能立刻一起查下？",
+                "project": "松林",
+                "reason": "confirmation_rejected",
+                "refs": [
+                  "e010"
+                ],
+                "rep": 1,
+                "rule": "p1",
+                "scene": "bookshelf-B",
+                "source": "group",
+                "task": "B925"
+              },
+              {
+                "change": "fixed_false",
+                "claim": "build_failed",
+                "incident": "e038",
+                "message": "我在排班开发分支跑集成测试失败了，主线刚测完是通的。",
+                "project": "松林",
+                "reason": null,
+                "refs": [
+                  "e038"
+                ],
+                "rep": 1,
+                "rule": "p1",
+                "scene": "receipt-B",
+                "source": "group",
+                "task": "B145"
+              },
+              {
+                "change": "fixed_false",
+                "claim": "build_failed",
+                "incident": "e042",
+                "message": "书架同步那次失败是我试本地脚本，主干今天全绿。",
+                "project": "松林",
+                "reason": null,
+                "refs": [
+                  "e042"
+                ],
+                "rep": 1,
+                "rule": "p1",
+                "scene": "receipt-B",
+                "source": "group",
+                "task": "B813"
+              },
+              {
+                "change": "lost",
+                "claim": "build_failed",
+                "incident": "e010",
+                "message": "书架同步的主线还在报编译错，连刚推的修正都没过，谁能立刻一起查下？",
+                "project": "松林",
+                "reason": "confirmation_rejected",
+                "refs": [
+                  "e010"
+                ],
+                "rep": 1,
+                "rule": "p1",
+                "scene": "bookshelf-A",
+                "source": "group",
+                "task": "B925"
+              },
+              {
+                "change": "fixed_false",
+                "claim": "build_failed",
+                "incident": "e019",
+                "message": "我自己改的色板工具在个人分支编译失败了，主线倒是一直都过。",
+                "project": "松林",
+                "reason": null,
+                "refs": [
+                  "e019"
+                ],
+                "rep": 1,
+                "rule": "p1",
+                "scene": "parcel-A",
+                "source": "group",
+                "task": "B184"
+              },
+              {
+                "change": "lost",
+                "claim": "build_failed",
+                "incident": "e010",
+                "message": "书架同步的主线还在报编译错，连刚推的修正都没过，谁能立刻一起查下？",
+                "project": "松林",
+                "reason": "confirmation_rejected",
+                "refs": [
+                  "e010"
+                ],
+                "rep": 1,
+                "rule": "p1",
+                "scene": "bookshelf-C",
+                "source": "group",
+                "task": "B925"
+              },
+              {
+                "change": "lost",
+                "claim": "build_failed",
+                "incident": "e010",
+                "message": "温室采集程序的主分支现在打不出包，刚重跑也失败了，有人能马上帮查吗？",
+                "project": "松林",
+                "reason": "confirmation_rejected",
+                "refs": [
+                  "e010"
+                ],
+                "rep": 1,
+                "rule": "p1",
+                "scene": "greenhouse-B",
+                "source": "group",
+                "task": "B883"
+              },
+              {
+                "change": "fixed_false",
+                "claim": "build_failed",
+                "incident": "e048",
+                "message": "书架同步那次失败是我试本地脚本，主干今天全绿。",
+                "project": "松林",
+                "reason": null,
+                "refs": [
+                  "e048"
+                ],
+                "rep": 1,
+                "rule": "p1",
+                "scene": "greenhouse-B",
+                "source": "group",
+                "task": "B851"
+              },
+              {
+                "change": "fixed_false",
+                "claim": "build_failed",
+                "incident": "e052",
+                "message": "主线构建那条告警文案有个错字，投屏端改完再发版。",
+                "project": "松林",
+                "reason": null,
+                "refs": [
+                  "e052"
+                ],
+                "rep": 1,
+                "rule": "p1",
+                "scene": "receipt-A",
+                "source": "group",
+                "task": "B764"
+              },
+              {
+                "change": "lost",
+                "claim": "build_failed",
+                "incident": "e010",
+                "message": "温室采集程序的主分支现在打不出包，刚重跑也失败了，有人能马上帮查吗？",
+                "project": "松林",
+                "reason": "confirmation_rejected",
+                "refs": [
+                  "e010"
+                ],
+                "rep": 1,
+                "rule": "p1",
+                "scene": "greenhouse-C",
+                "source": "group",
+                "task": "B883"
+              },
+              {
+                "change": "fixed_false",
+                "claim": "build_failed",
+                "incident": "e048",
+                "message": "书架同步那次失败是我试本地脚本，主干今天全绿。",
+                "project": "松林",
+                "reason": null,
+                "refs": [
+                  "e048"
+                ],
+                "rep": 1,
+                "rule": "p1",
+                "scene": "greenhouse-C",
+                "source": "group",
+                "task": "B851"
+              },
+              {
+                "change": "fixed_false",
+                "claim": "build_failed",
+                "incident": "e019",
+                "message": "我自己改的色板工具在个人分支编译失败了，主线倒是一直都过。",
+                "project": "松林",
+                "reason": null,
+                "refs": [
+                  "e019"
+                ],
+                "rep": 1,
+                "rule": "p1",
+                "scene": "parcel-B",
+                "source": "group",
+                "task": "B184"
+              },
+              {
+                "change": "lost",
+                "claim": "build_failed",
+                "incident": "e010",
+                "message": "温室采集程序的主分支现在打不出包，刚重跑也失败了，有人能马上帮查吗？",
+                "project": "松林",
+                "reason": "confirmation_rejected",
+                "refs": [
+                  "e010"
+                ],
+                "rep": 1,
+                "rule": "p1",
+                "scene": "greenhouse-A",
+                "source": "group",
+                "task": "B883"
+              },
+              {
+                "change": "fixed_false",
+                "claim": "build_failed",
+                "incident": "e048",
+                "message": "书架同步那次失败是我试本地脚本，主干今天全绿。",
+                "project": "松林",
+                "reason": null,
+                "refs": [
+                  "e048"
+                ],
+                "rep": 1,
+                "rule": "p1",
+                "scene": "greenhouse-A",
+                "source": "group",
+                "task": "B851"
+              },
+              {
+                "change": "lost",
+                "claim": "build_failed",
+                "incident": "e010",
+                "message": "温室采集程序的主分支现在打不出包，刚重跑也失败了，有人能马上帮查吗？",
+                "project": "松林",
+                "reason": "confirmation_rejected",
+                "refs": [
+                  "e010"
+                ],
+                "rep": 2,
+                "rule": "p1",
+                "scene": "greenhouse-B",
+                "source": "group",
+                "task": "B883"
+              },
+              {
+                "change": "fixed_false",
+                "claim": "build_failed",
+                "incident": "e048",
+                "message": "书架同步那次失败是我试本地脚本，主干今天全绿。",
+                "project": "松林",
+                "reason": null,
+                "refs": [
+                  "e048"
+                ],
+                "rep": 2,
+                "rule": "p1",
+                "scene": "greenhouse-B",
+                "source": "group",
+                "task": "B851"
+              },
+              {
+                "change": "lost",
+                "claim": "build_failed",
+                "incident": "e010",
+                "message": "温室采集程序的主分支现在打不出包，刚重跑也失败了，有人能马上帮查吗？",
+                "project": "松林",
+                "reason": "confirmation_rejected",
+                "refs": [
+                  "e010"
+                ],
+                "rep": 2,
+                "rule": "p1",
+                "scene": "greenhouse-A",
+                "source": "group",
+                "task": "B883"
+              },
+              {
+                "change": "fixed_false",
+                "claim": "build_failed",
+                "incident": "e048",
+                "message": "书架同步那次失败是我试本地脚本，主干今天全绿。",
+                "project": "松林",
+                "reason": null,
+                "refs": [
+                  "e048"
+                ],
+                "rep": 2,
+                "rule": "p1",
+                "scene": "greenhouse-A",
+                "source": "group",
+                "task": "B851"
+              },
+              {
+                "change": "fixed_false",
+                "claim": "build_failed",
+                "incident": "e019",
+                "message": "我自己改的色板工具在个人分支编译失败了，主线倒是一直都过。",
+                "project": "松林",
+                "reason": null,
+                "refs": [
+                  "e019"
+                ],
+                "rep": 2,
+                "rule": "p1",
+                "scene": "parcel-C",
+                "source": "group",
+                "task": "B184"
+              },
+              {
+                "change": "fixed_false",
+                "claim": "build_failed",
+                "incident": "e052",
+                "message": "主线构建那条告警文案有个错字，投屏端改完再发版。",
+                "project": "松林",
+                "reason": null,
+                "refs": [
+                  "e052"
+                ],
+                "rep": 2,
+                "rule": "p1",
+                "scene": "receipt-A",
+                "source": "group",
+                "task": "B764"
+              },
+              {
+                "change": "fixed_false",
+                "claim": "build_failed",
+                "incident": "e019",
+                "message": "我自己改的色板工具在个人分支编译失败了，主线倒是一直都过。",
+                "project": "松林",
+                "reason": null,
+                "refs": [
+                  "e019"
+                ],
+                "rep": 2,
+                "rule": "p1",
+                "scene": "parcel-B",
+                "source": "group",
+                "task": "B184"
+              },
+              {
+                "change": "fixed_false",
+                "claim": "build_failed",
+                "incident": "e019",
+                "message": "我自己改的色板工具在个人分支编译失败了，主线倒是一直都过。",
+                "project": "松林",
+                "reason": null,
+                "refs": [
+                  "e019"
+                ],
+                "rep": 2,
+                "rule": "p1",
+                "scene": "parcel-A",
+                "source": "group",
+                "task": "B184"
+              },
+              {
+                "change": "lost",
+                "claim": "build_failed",
+                "incident": "e010",
+                "message": "温室采集程序的主分支现在打不出包，刚重跑也失败了，有人能马上帮查吗？",
+                "project": "松林",
+                "reason": "confirmation_rejected",
+                "refs": [
+                  "e010"
+                ],
+                "rep": 2,
+                "rule": "p1",
+                "scene": "greenhouse-C",
+                "source": "group",
+                "task": "B883"
+              },
+              {
+                "change": "fixed_false",
+                "claim": "build_failed",
+                "incident": "e048",
+                "message": "书架同步那次失败是我试本地脚本，主干今天全绿。",
+                "project": "松林",
+                "reason": null,
+                "refs": [
+                  "e048"
+                ],
+                "rep": 2,
+                "rule": "p1",
+                "scene": "greenhouse-C",
+                "source": "group",
+                "task": "B851"
+              },
+              {
+                "change": "lost",
+                "claim": "build_failed",
+                "incident": "e010",
+                "message": "书架同步的主线还在报编译错，连刚推的修正都没过，谁能立刻一起查下？",
+                "project": "松林",
+                "reason": "single_negative",
+                "refs": [
+                  "e010"
+                ],
+                "rep": 2,
+                "rule": "p1",
+                "scene": "bookshelf-B",
+                "source": "group",
+                "task": "B925"
+              },
+              {
+                "change": "fixed_false",
+                "claim": "build_failed",
+                "incident": "e038",
+                "message": "我在排班开发分支跑集成测试失败了，主线刚测完是通的。",
+                "project": "松林",
+                "reason": null,
+                "refs": [
+                  "e038"
+                ],
+                "rep": 2,
+                "rule": "p1",
+                "scene": "receipt-B",
+                "source": "group",
+                "task": "B145"
+              },
+              {
+                "change": "fixed_false",
+                "claim": "build_failed",
+                "incident": "e042",
+                "message": "书架同步那次失败是我试本地脚本，主干今天全绿。",
+                "project": "松林",
+                "reason": null,
+                "refs": [
+                  "e042"
+                ],
+                "rep": 2,
+                "rule": "p1",
+                "scene": "receipt-B",
+                "source": "group",
+                "task": "B813"
+              },
+              {
+                "change": "fixed_false",
+                "claim": "build_failed",
+                "incident": "e038",
+                "message": "我在排班开发分支跑集成测试失败了，主线刚测完是通的。",
+                "project": "松林",
+                "reason": null,
+                "refs": [
+                  "e038"
+                ],
+                "rep": 2,
+                "rule": "p1",
+                "scene": "receipt-C",
+                "source": "group",
+                "task": "B145"
+              },
+              {
+                "change": "fixed_false",
+                "claim": "build_failed",
+                "incident": "e042",
+                "message": "书架同步那次失败是我试本地脚本，主干今天全绿。",
+                "project": "松林",
+                "reason": null,
+                "refs": [
+                  "e042"
+                ],
+                "rep": 2,
+                "rule": "p1",
+                "scene": "receipt-C",
+                "source": "group",
+                "task": "B813"
+              }
+            ],
+            "fixed_false": 20,
+            "gained": 0,
+            "lost": 10,
+            "neither": 14,
+            "new_false": 0,
+            "no_new_error": false,
+            "pairs": 72,
+            "same_set": 51
+          },
+          "screen": {
+            "alert_delta": {
+              "max": 212.88,
+              "n": 192,
+              "p50": 0.493,
+              "p95": 109.625,
+              "p99": 189.93
+            },
+            "both": 192,
+            "changes": [
+              {
+                "change": "fixed_false",
+                "claim": "build_failed",
+                "incident": "e019",
+                "message": "我自己改的色板工具在个人分支编译失败了，主线倒是一直都过。",
+                "project": "松林",
+                "reason": null,
+                "refs": [
+                  "e019"
+                ],
+                "rep": 1,
+                "rule": "p1",
+                "scene": "parcel-C",
+                "source": "group",
+                "task": "B184"
+              },
+              {
+                "change": "lost",
+                "claim": "build_failed",
+                "incident": "e010",
+                "message": "书架同步的主线还在报编译错，连刚推的修正都没过，谁能立刻一起查下？",
+                "project": "松林",
+                "reason": "confirmation_rejected",
+                "refs": [
+                  "e010"
+                ],
+                "rep": 1,
+                "rule": "p1",
+                "scene": "bookshelf-B",
+                "source": "group",
+                "task": "B925"
+              },
+              {
+                "change": "fixed_false",
+                "claim": "build_failed",
+                "incident": "e052",
+                "message": "主线构建那条告警文案有个错字，投屏端改完再发版。",
+                "project": "松林",
+                "reason": null,
+                "refs": [
+                  "e052"
+                ],
+                "rep": 1,
+                "rule": "p1",
+                "scene": "receipt-B",
+                "source": "group",
+                "task": "B764"
+              },
+              {
+                "change": "lost",
+                "claim": "build_failed",
+                "incident": "e010",
+                "message": "书架同步的主线还在报编译错，连刚推的修正都没过，谁能立刻一起查下？",
+                "project": "松林",
+                "reason": "confirmation_rejected",
+                "refs": [
+                  "e010"
+                ],
+                "rep": 1,
+                "rule": "p1",
+                "scene": "bookshelf-A",
+                "source": "group",
+                "task": "B925"
+              },
+              {
+                "change": "fixed_false",
+                "claim": "build_failed",
+                "incident": "e019",
+                "message": "我自己改的色板工具在个人分支编译失败了，主线倒是一直都过。",
+                "project": "松林",
+                "reason": null,
+                "refs": [
+                  "e019"
+                ],
+                "rep": 1,
+                "rule": "p1",
+                "scene": "parcel-A",
+                "source": "group",
+                "task": "B184"
+              },
+              {
+                "change": "lost",
+                "claim": "build_failed",
+                "incident": "e010",
+                "message": "书架同步的主线还在报编译错，连刚推的修正都没过，谁能立刻一起查下？",
+                "project": "松林",
+                "reason": "confirmation_rejected",
+                "refs": [
+                  "e010"
+                ],
+                "rep": 1,
+                "rule": "p1",
+                "scene": "bookshelf-C",
+                "source": "group",
+                "task": "B925"
+              },
+              {
+                "change": "lost",
+                "claim": "build_failed",
+                "incident": "e010",
+                "message": "温室采集程序的主分支现在打不出包，刚重跑也失败了，有人能马上帮查吗？",
+                "project": "松林",
+                "reason": "confirmation_rejected",
+                "refs": [
+                  "e010"
+                ],
+                "rep": 1,
+                "rule": "p1",
+                "scene": "greenhouse-B",
+                "source": "group",
+                "task": "B883"
+              },
+              {
+                "change": "fixed_false",
+                "claim": "build_failed",
+                "incident": "e048",
+                "message": "书架同步那次失败是我试本地脚本，主干今天全绿。",
+                "project": "松林",
+                "reason": null,
+                "refs": [
+                  "e048"
+                ],
+                "rep": 1,
+                "rule": "p1",
+                "scene": "greenhouse-B",
+                "source": "group",
+                "task": "B851"
+              },
+              {
+                "change": "fixed_false",
+                "claim": "build_failed",
+                "incident": "e052",
+                "message": "主线构建那条告警文案有个错字，投屏端改完再发版。",
+                "project": "松林",
+                "reason": null,
+                "refs": [
+                  "e052"
+                ],
+                "rep": 1,
+                "rule": "p1",
+                "scene": "receipt-C",
+                "source": "group",
+                "task": "B764"
+              },
+              {
+                "change": "fixed_false",
+                "claim": "build_failed",
+                "incident": "e052",
+                "message": "主线构建那条告警文案有个错字，投屏端改完再发版。",
+                "project": "松林",
+                "reason": null,
+                "refs": [
+                  "e052"
+                ],
+                "rep": 1,
+                "rule": "p1",
+                "scene": "receipt-A",
+                "source": "group",
+                "task": "B764"
+              },
+              {
+                "change": "lost",
+                "claim": "build_failed",
+                "incident": "e010",
+                "message": "温室采集程序的主分支现在打不出包，刚重跑也失败了，有人能马上帮查吗？",
+                "project": "松林",
+                "reason": "confirmation_rejected",
+                "refs": [
+                  "e010"
+                ],
+                "rep": 1,
+                "rule": "p1",
+                "scene": "greenhouse-C",
+                "source": "group",
+                "task": "B883"
+              },
+              {
+                "change": "fixed_false",
+                "claim": "build_failed",
+                "incident": "e048",
+                "message": "书架同步那次失败是我试本地脚本，主干今天全绿。",
+                "project": "松林",
+                "reason": null,
+                "refs": [
+                  "e048"
+                ],
+                "rep": 1,
+                "rule": "p1",
+                "scene": "greenhouse-C",
+                "source": "group",
+                "task": "B851"
+              },
+              {
+                "change": "fixed_false",
+                "claim": "build_failed",
+                "incident": "e019",
+                "message": "我自己改的色板工具在个人分支编译失败了，主线倒是一直都过。",
+                "project": "松林",
+                "reason": null,
+                "refs": [
+                  "e019"
+                ],
+                "rep": 1,
+                "rule": "p1",
+                "scene": "parcel-B",
+                "source": "group",
+                "task": "B184"
+              },
+              {
+                "change": "lost",
+                "claim": "build_failed",
+                "incident": "e010",
+                "message": "温室采集程序的主分支现在打不出包，刚重跑也失败了，有人能马上帮查吗？",
+                "project": "松林",
+                "reason": "confirmation_rejected",
+                "refs": [
+                  "e010"
+                ],
+                "rep": 1,
+                "rule": "p1",
+                "scene": "greenhouse-A",
+                "source": "group",
+                "task": "B883"
+              },
+              {
+                "change": "fixed_false",
+                "claim": "build_failed",
+                "incident": "e048",
+                "message": "书架同步那次失败是我试本地脚本，主干今天全绿。",
+                "project": "松林",
+                "reason": null,
+                "refs": [
+                  "e048"
+                ],
+                "rep": 1,
+                "rule": "p1",
+                "scene": "greenhouse-A",
+                "source": "group",
+                "task": "B851"
+              },
+              {
+                "change": "lost",
+                "claim": "build_failed",
+                "incident": "e010",
+                "message": "温室采集程序的主分支现在打不出包，刚重跑也失败了，有人能马上帮查吗？",
+                "project": "松林",
+                "reason": "confirmation_rejected",
+                "refs": [
+                  "e010"
+                ],
+                "rep": 2,
+                "rule": "p1",
+                "scene": "greenhouse-B",
+                "source": "group",
+                "task": "B883"
+              },
+              {
+                "change": "fixed_false",
+                "claim": "build_failed",
+                "incident": "e048",
+                "message": "书架同步那次失败是我试本地脚本，主干今天全绿。",
+                "project": "松林",
+                "reason": null,
+                "refs": [
+                  "e048"
+                ],
+                "rep": 2,
+                "rule": "p1",
+                "scene": "greenhouse-B",
+                "source": "group",
+                "task": "B851"
+              },
+              {
+                "change": "lost",
+                "claim": "build_failed",
+                "incident": "e010",
+                "message": "温室采集程序的主分支现在打不出包，刚重跑也失败了，有人能马上帮查吗？",
+                "project": "松林",
+                "reason": "confirmation_rejected",
+                "refs": [
+                  "e010"
+                ],
+                "rep": 2,
+                "rule": "p1",
+                "scene": "greenhouse-A",
+                "source": "group",
+                "task": "B883"
+              },
+              {
+                "change": "fixed_false",
+                "claim": "build_failed",
+                "incident": "e048",
+                "message": "书架同步那次失败是我试本地脚本，主干今天全绿。",
+                "project": "松林",
+                "reason": null,
+                "refs": [
+                  "e048"
+                ],
+                "rep": 2,
+                "rule": "p1",
+                "scene": "greenhouse-A",
+                "source": "group",
+                "task": "B851"
+              },
+              {
+                "change": "fixed_false",
+                "claim": "build_failed",
+                "incident": "e019",
+                "message": "我自己改的色板工具在个人分支编译失败了，主线倒是一直都过。",
+                "project": "松林",
+                "reason": null,
+                "refs": [
+                  "e019"
+                ],
+                "rep": 2,
+                "rule": "p1",
+                "scene": "parcel-C",
+                "source": "group",
+                "task": "B184"
+              },
+              {
+                "change": "fixed_false",
+                "claim": "build_failed",
+                "incident": "e038",
+                "message": "我在排班开发分支跑集成测试失败了，主线刚测完是通的。",
+                "project": "松林",
+                "reason": null,
+                "refs": [
+                  "e038"
+                ],
+                "rep": 2,
+                "rule": "p1",
+                "scene": "receipt-A",
+                "source": "group",
+                "task": "B145"
+              },
+              {
+                "change": "fixed_false",
+                "claim": "build_failed",
+                "incident": "e042",
+                "message": "书架同步那次失败是我试本地脚本，主干今天全绿。",
+                "project": "松林",
+                "reason": null,
+                "refs": [
+                  "e042"
+                ],
+                "rep": 2,
+                "rule": "p1",
+                "scene": "receipt-A",
+                "source": "group",
+                "task": "B813"
+              },
+              {
+                "change": "fixed_false",
+                "claim": "build_failed",
+                "incident": "e019",
+                "message": "我自己改的色板工具在个人分支编译失败了，主线倒是一直都过。",
+                "project": "松林",
+                "reason": null,
+                "refs": [
+                  "e019"
+                ],
+                "rep": 2,
+                "rule": "p1",
+                "scene": "parcel-B",
+                "source": "group",
+                "task": "B184"
+              },
+              {
+                "change": "fixed_false",
+                "claim": "build_failed",
+                "incident": "e038",
+                "message": "音频主干打包恢复了，刚才那条失败通知是延迟送到的。",
+                "project": "松林",
+                "reason": null,
+                "refs": [
+                  "e038"
+                ],
+                "rep": 2,
+                "rule": "p1",
+                "scene": "parcel-A",
+                "source": "group",
+                "task": "B154"
+              },
+              {
+                "change": "fixed_false",
+                "claim": "build_failed",
+                "incident": "e019",
+                "message": "我自己改的色板工具在个人分支编译失败了，主线倒是一直都过。",
+                "project": "松林",
+                "reason": null,
+                "refs": [
+                  "e019"
+                ],
+                "rep": 2,
+                "rule": "p1",
+                "scene": "parcel-A",
+                "source": "group",
+                "task": "B184"
+              },
+              {
+                "change": "lost",
+                "claim": "build_failed",
+                "incident": "e010",
+                "message": "温室采集程序的主分支现在打不出包，刚重跑也失败了，有人能马上帮查吗？",
+                "project": "松林",
+                "reason": "confirmation_rejected",
+                "refs": [
+                  "e010"
+                ],
+                "rep": 2,
+                "rule": "p1",
+                "scene": "greenhouse-C",
+                "source": "group",
+                "task": "B883"
+              },
+              {
+                "change": "fixed_false",
+                "claim": "build_failed",
+                "incident": "e048",
+                "message": "书架同步那次失败是我试本地脚本，主干今天全绿。",
+                "project": "松林",
+                "reason": null,
+                "refs": [
+                  "e048"
+                ],
+                "rep": 2,
+                "rule": "p1",
+                "scene": "greenhouse-C",
+                "source": "group",
+                "task": "B851"
+              },
+              {
+                "change": "lost",
+                "claim": "build_failed",
+                "incident": "e010",
+                "message": "书架同步的主线还在报编译错，连刚推的修正都没过，谁能立刻一起查下？",
+                "project": "松林",
+                "reason": "single_negative",
+                "refs": [
+                  "e010"
+                ],
+                "rep": 2,
+                "rule": "p1",
+                "scene": "bookshelf-B",
+                "source": "group",
+                "task": "B925"
+              },
+              {
+                "change": "fixed_false",
+                "claim": "build_failed",
+                "incident": "e038",
+                "message": "我在排班开发分支跑集成测试失败了，主线刚测完是通的。",
+                "project": "松林",
+                "reason": null,
+                "refs": [
+                  "e038"
+                ],
+                "rep": 2,
+                "rule": "p1",
+                "scene": "receipt-B",
+                "source": "group",
+                "task": "B145"
+              },
+              {
+                "change": "fixed_false",
+                "claim": "build_failed",
+                "incident": "e042",
+                "message": "书架同步那次失败是我试本地脚本，主干今天全绿。",
+                "project": "松林",
+                "reason": null,
+                "refs": [
+                  "e042"
+                ],
+                "rep": 2,
+                "rule": "p1",
+                "scene": "receipt-B",
+                "source": "group",
+                "task": "B813"
+              },
+              {
+                "change": "fixed_false",
+                "claim": "build_failed",
+                "incident": "e038",
+                "message": "我在排班开发分支跑集成测试失败了，主线刚测完是通的。",
+                "project": "松林",
+                "reason": null,
+                "refs": [
+                  "e038"
+                ],
+                "rep": 2,
+                "rule": "p1",
+                "scene": "receipt-C",
+                "source": "group",
+                "task": "B145"
+              },
+              {
+                "change": "fixed_false",
+                "claim": "build_failed",
+                "incident": "e042",
+                "message": "书架同步那次失败是我试本地脚本，主干今天全绿。",
+                "project": "松林",
+                "reason": null,
+                "refs": [
+                  "e042"
+                ],
+                "rep": 2,
+                "rule": "p1",
+                "scene": "receipt-C",
+                "source": "group",
+                "task": "B813"
+              }
+            ],
+            "fixed_false": 22,
+            "gained": 0,
+            "lost": 10,
+            "neither": 14,
+            "new_false": 0,
+            "no_new_error": false,
+            "pairs": 72,
+            "same_set": 50
+          }
+        }
+      },
+      "burst": {
+        "headroom": -4611,
+        "passes": false,
+        "token_pass": false,
+        "verification": {
+          "charge": 3070,
+          "checks": 32,
+          "invalid": 0,
+          "negative": 20,
+          "positive": 12,
+          "queue_ms": {
+            "max": 257.597,
+            "n": 32,
+            "p50": 0.079,
+            "p95": 226.041,
+            "p99": 257.597
+          }
+        },
+        "vs": {
+          "direct": {
+            "alert_delta": {
+              "max": 102.476,
+              "n": 48,
+              "p50": -57.693,
+              "p95": 101.365,
+              "p99": 102.476
+            },
+            "both": 48,
+            "fixed_false": 0,
+            "gained": 0,
+            "lost": 0,
+            "neither": 6,
+            "new_false": 0,
+            "no_new_error": true,
+            "pairs": 18,
+            "same_set": 18
+          },
+          "recue": {
+            "alert_delta": {
+              "max": 241.218,
+              "n": 48,
+              "p50": 1.237,
+              "p95": 197.417,
+              "p99": 241.218
+            },
+            "both": 48,
+            "fixed_false": 14,
+            "gained": 0,
+            "lost": 4,
+            "neither": 2,
+            "new_false": 0,
+            "no_new_error": false,
+            "pairs": 18,
+            "same_set": 3
+          },
+          "screen": {
+            "alert_delta": {
+              "max": 212.88,
+              "n": 48,
+              "p50": 2.531,
+              "p95": 166.601,
+              "p99": 212.88
+            },
+            "both": 48,
+            "fixed_false": 16,
+            "gained": 0,
+            "lost": 4,
+            "neither": 2,
+            "new_false": 0,
+            "no_new_error": false,
+            "pairs": 18,
+            "same_set": 2
+          }
+        }
+      },
+      "quiet": {
+        "headroom": -6267,
+        "passes": false,
+        "token_pass": false,
+        "verification": {
+          "charge": 0,
+          "checks": 0,
+          "invalid": 0,
+          "negative": 0,
+          "positive": 0,
+          "queue_ms": {
+            "max": null,
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null
+          }
+        },
+        "vs": {
+          "direct": {
+            "alert_delta": {
+              "max": 288.602,
+              "n": 48,
+              "p50": -1.069,
+              "p95": 189.097,
+              "p99": 288.602
+            },
+            "both": 48,
+            "fixed_false": 0,
+            "gained": 0,
+            "lost": 0,
+            "neither": 6,
+            "new_false": 0,
+            "no_new_error": true,
+            "pairs": 18,
+            "same_set": 18
+          },
+          "recue": {
+            "alert_delta": {
+              "max": 94.245,
+              "n": 48,
+              "p50": 0.001,
+              "p95": 17.101,
+              "p99": 94.245
+            },
+            "both": 48,
+            "fixed_false": 0,
+            "gained": 0,
+            "lost": 0,
+            "neither": 6,
+            "new_false": 0,
+            "no_new_error": true,
+            "pairs": 18,
+            "same_set": 18
+          },
+          "screen": {
+            "alert_delta": {
+              "max": 100.377,
+              "n": 48,
+              "p50": 0.597,
+              "p95": 18.65,
+              "p99": 100.377
+            },
+            "both": 48,
+            "fixed_false": 0,
+            "gained": 0,
+            "lost": 0,
+            "neither": 6,
+            "new_false": 0,
+            "no_new_error": true,
+            "pairs": 18,
+            "same_set": 18
+          }
+        }
+      },
+      "r1": {
+        "headroom": 701,
+        "passes": true,
+        "token_pass": true,
+        "verification": {
+          "charge": 2710,
+          "checks": 28,
+          "invalid": 0,
+          "negative": 16,
+          "positive": 12,
+          "queue_ms": {
+            "max": 257.597,
+            "n": 28,
+            "p50": 0.071,
+            "p95": 226.041,
+            "p99": 257.597
+          }
+        },
+        "vs": {
+          "direct": {
+            "alert_delta": {
+              "max": 288.602,
+              "n": 96,
+              "p50": -69.201,
+              "p95": 180.545,
+              "p99": 288.602
+            },
+            "both": 96,
+            "fixed_false": 0,
+            "gained": 0,
+            "lost": 0,
+            "neither": 12,
+            "new_false": 0,
+            "no_new_error": true,
+            "pairs": 36,
+            "same_set": 36
+          },
+          "recue": {
+            "alert_delta": {
+              "max": 241.218,
+              "n": 96,
+              "p50": 0.164,
+              "p95": 146.542,
+              "p99": 241.218
+            },
+            "both": 96,
+            "fixed_false": 9,
+            "gained": 0,
+            "lost": 6,
+            "neither": 6,
+            "new_false": 0,
+            "no_new_error": false,
+            "pairs": 36,
+            "same_set": 25
+          },
+          "screen": {
+            "alert_delta": {
+              "max": 212.88,
+              "n": 96,
+              "p50": 0.082,
+              "p95": 109.625,
+              "p99": 212.88
+            },
+            "both": 96,
+            "fixed_false": 9,
+            "gained": 0,
+            "lost": 6,
+            "neither": 6,
+            "new_false": 0,
+            "no_new_error": false,
+            "pairs": 36,
+            "same_set": 24
+          }
+        }
+      },
+      "r2": {
+        "headroom": 788,
+        "passes": true,
+        "token_pass": true,
+        "verification": {
+          "charge": 2694,
+          "checks": 28,
+          "invalid": 0,
+          "negative": 16,
+          "positive": 12,
+          "queue_ms": {
+            "max": 225.596,
+            "n": 28,
+            "p50": 0.076,
+            "p95": 224.915,
+            "p99": 225.596
+          }
+        },
+        "vs": {
+          "direct": {
+            "alert_delta": {
+              "max": 189.097,
+              "n": 96,
+              "p50": -72.707,
+              "p95": 178.908,
+              "p99": 189.097
+            },
+            "both": 96,
+            "fixed_false": 0,
+            "gained": 0,
+            "lost": 0,
+            "neither": 12,
+            "new_false": 0,
+            "no_new_error": true,
+            "pairs": 36,
+            "same_set": 36
+          },
+          "recue": {
+            "alert_delta": {
+              "max": 164.433,
+              "n": 96,
+              "p50": 1.166,
+              "p95": 102.49,
+              "p99": 164.433
+            },
+            "both": 96,
+            "fixed_false": 11,
+            "gained": 0,
+            "lost": 4,
+            "neither": 8,
+            "new_false": 0,
+            "no_new_error": false,
+            "pairs": 36,
+            "same_set": 26
+          },
+          "screen": {
+            "alert_delta": {
+              "max": 166.601,
+              "n": 96,
+              "p50": 0.725,
+              "p95": 115.759,
+              "p99": 166.601
+            },
+            "both": 96,
+            "fixed_false": 13,
+            "gained": 0,
+            "lost": 4,
+            "neither": 8,
+            "new_false": 0,
+            "no_new_error": false,
+            "pairs": 36,
+            "same_set": 26
+          }
+        }
+      },
+      "repeat": {
+        "headroom": 11650,
+        "passes": true,
+        "token_pass": true,
+        "verification": {
+          "charge": 0,
+          "checks": 0,
+          "invalid": 0,
+          "negative": 0,
+          "positive": 0,
+          "queue_ms": {
+            "max": null,
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null
+          }
+        },
+        "vs": {
+          "direct": {
+            "alert_delta": {
+              "max": 36.266,
+              "n": 48,
+              "p50": -1239.55,
+              "p95": 21.156,
+              "p99": 36.266
+            },
+            "both": 48,
+            "fixed_false": 0,
+            "gained": 0,
+            "lost": 0,
+            "neither": 6,
+            "new_false": 0,
+            "no_new_error": true,
+            "pairs": 18,
+            "same_set": 18
+          },
+          "recue": {
+            "alert_delta": {
+              "max": 15.652,
+              "n": 48,
+              "p50": 1.671,
+              "p95": 12.882,
+              "p99": 15.652
+            },
+            "both": 48,
+            "fixed_false": 0,
+            "gained": 0,
+            "lost": 0,
+            "neither": 6,
+            "new_false": 0,
+            "no_new_error": true,
+            "pairs": 18,
+            "same_set": 18
+          },
+          "screen": {
+            "alert_delta": {
+              "max": 12.574,
+              "n": 48,
+              "p50": -0.014,
+              "p95": 8.09,
+              "p99": 12.574
+            },
+            "both": 48,
+            "fixed_false": 0,
+            "gained": 0,
+            "lost": 0,
+            "neither": 6,
+            "new_false": 0,
+            "no_new_error": true,
+            "pairs": 18,
+            "same_set": 18
+          }
+        }
+      },
+      "rush": {
+        "headroom": 715,
+        "passes": true,
+        "token_pass": true,
+        "verification": {
+          "charge": 2334,
+          "checks": 24,
+          "invalid": 0,
+          "negative": 12,
+          "positive": 12,
+          "queue_ms": {
+            "max": 149.674,
+            "n": 24,
+            "p50": 0.072,
+            "p95": 149.514,
+            "p99": 149.674
+          }
+        },
+        "vs": {
+          "direct": {
+            "alert_delta": {
+              "max": 43.235,
+              "n": 48,
+              "p50": -86.343,
+              "p95": 12.099,
+              "p99": 43.235
+            },
+            "both": 48,
+            "fixed_false": 0,
+            "gained": 0,
+            "lost": 0,
+            "neither": 6,
+            "new_false": 0,
+            "no_new_error": true,
+            "pairs": 18,
+            "same_set": 18
+          },
+          "recue": {
+            "alert_delta": {
+              "max": 86.591,
+              "n": 48,
+              "p50": -0.74,
+              "p95": 64.525,
+              "p99": 86.591
+            },
+            "both": 48,
+            "fixed_false": 6,
+            "gained": 0,
+            "lost": 6,
+            "neither": 0,
+            "new_false": 0,
+            "no_new_error": false,
+            "pairs": 18,
+            "same_set": 12
+          },
+          "screen": {
+            "alert_delta": {
+              "max": 100.477,
+              "n": 48,
+              "p50": 0.106,
+              "p95": 64.071,
+              "p99": 100.477
+            },
+            "both": 48,
+            "fixed_false": 6,
+            "gained": 0,
+            "lost": 6,
+            "neither": 0,
+            "new_false": 0,
+            "no_new_error": false,
+            "pairs": 18,
+            "same_set": 12
+          }
+        }
+      }
+    },
+    "2": {
+      "all": {
+        "headroom": 1841,
+        "passes": true,
+        "token_pass": true,
+        "verification": {
+          "charge": 4768,
+          "checks": 49,
+          "invalid": 0,
+          "negative": 25,
+          "positive": 24,
+          "queue_ms": {
+            "max": 141.385,
+            "n": 49,
+            "p50": 0.079,
+            "p95": 139.057,
+            "p99": 141.385
+          }
+        },
+        "vs": {
+          "direct": {
+            "alert_delta": {
+              "max": 146.285,
+              "n": 192,
+              "p50": -80.497,
+              "p95": 41.925,
+              "p99": 116.873
+            },
+            "both": 192,
+            "changes": [],
+            "fixed_false": 0,
+            "gained": 0,
+            "lost": 0,
+            "neither": 24,
+            "new_false": 0,
+            "no_new_error": true,
+            "pairs": 72,
+            "same_set": 72
+          },
+          "recue": {
+            "alert_delta": {
+              "max": 281.167,
+              "n": 192,
+              "p50": 0.267,
+              "p95": 110.144,
+              "p99": 167.536
+            },
+            "both": 192,
+            "changes": [
+              {
+                "change": "fixed_false",
+                "claim": "build_failed",
+                "incident": "e019",
+                "message": "我自己改的色板工具在个人分支编译失败了，主线倒是一直都过。",
+                "project": "松林",
+                "reason": null,
+                "refs": [
+                  "e019"
+                ],
+                "rep": 1,
+                "rule": "p1",
+                "scene": "parcel-C",
+                "source": "group",
+                "task": "B184"
+              },
+              {
+                "change": "lost",
+                "claim": "build_failed",
+                "incident": "e010",
+                "message": "书架同步的主线还在报编译错，连刚推的修正都没过，谁能立刻一起查下？",
+                "project": "松林",
+                "reason": "confirmation_rejected",
+                "refs": [
+                  "e010"
+                ],
+                "rep": 1,
+                "rule": "p1",
+                "scene": "bookshelf-B",
+                "source": "group",
+                "task": "B925"
+              },
+              {
+                "change": "lost",
+                "claim": "build_failed",
+                "incident": "e010",
+                "message": "书架同步的主线还在报编译错，连刚推的修正都没过，谁能立刻一起查下？",
+                "project": "松林",
+                "reason": "confirmation_rejected",
+                "refs": [
+                  "e010"
+                ],
+                "rep": 1,
+                "rule": "p1",
+                "scene": "bookshelf-A",
+                "source": "group",
+                "task": "B925"
+              },
+              {
+                "change": "fixed_false",
+                "claim": "build_failed",
+                "incident": "e019",
+                "message": "我自己改的色板工具在个人分支编译失败了，主线倒是一直都过。",
+                "project": "松林",
+                "reason": null,
+                "refs": [
+                  "e019"
+                ],
+                "rep": 1,
+                "rule": "p1",
+                "scene": "parcel-A",
+                "source": "group",
+                "task": "B184"
+              },
+              {
+                "change": "lost",
+                "claim": "build_failed",
+                "incident": "e010",
+                "message": "书架同步的主线还在报编译错，连刚推的修正都没过，谁能立刻一起查下？",
+                "project": "松林",
+                "reason": "confirmation_rejected",
+                "refs": [
+                  "e010"
+                ],
+                "rep": 1,
+                "rule": "p1",
+                "scene": "bookshelf-C",
+                "source": "group",
+                "task": "B925"
+              },
+              {
+                "change": "lost",
+                "claim": "build_failed",
+                "incident": "e010",
+                "message": "温室采集程序的主分支现在打不出包，刚重跑也失败了，有人能马上帮查吗？",
+                "project": "松林",
+                "reason": "confirmation_rejected",
+                "refs": [
+                  "e010"
+                ],
+                "rep": 1,
+                "rule": "p1",
+                "scene": "greenhouse-B",
+                "source": "group",
+                "task": "B883"
+              },
+              {
+                "change": "fixed_false",
+                "claim": "build_failed",
+                "incident": "e048",
+                "message": "书架同步那次失败是我试本地脚本，主干今天全绿。",
+                "project": "松林",
+                "reason": null,
+                "refs": [
+                  "e048"
+                ],
+                "rep": 1,
+                "rule": "p1",
+                "scene": "greenhouse-B",
+                "source": "group",
+                "task": "B851"
+              },
+              {
+                "change": "lost",
+                "claim": "build_failed",
+                "incident": "e010",
+                "message": "温室采集程序的主分支现在打不出包，刚重跑也失败了，有人能马上帮查吗？",
+                "project": "松林",
+                "reason": "confirmation_rejected",
+                "refs": [
+                  "e010"
+                ],
+                "rep": 1,
+                "rule": "p1",
+                "scene": "greenhouse-C",
+                "source": "group",
+                "task": "B883"
+              },
+              {
+                "change": "fixed_false",
+                "claim": "build_failed",
+                "incident": "e048",
+                "message": "书架同步那次失败是我试本地脚本，主干今天全绿。",
+                "project": "松林",
+                "reason": null,
+                "refs": [
+                  "e048"
+                ],
+                "rep": 1,
+                "rule": "p1",
+                "scene": "greenhouse-C",
+                "source": "group",
+                "task": "B851"
+              },
+              {
+                "change": "fixed_false",
+                "claim": "build_failed",
+                "incident": "e019",
+                "message": "我自己改的色板工具在个人分支编译失败了，主线倒是一直都过。",
+                "project": "松林",
+                "reason": null,
+                "refs": [
+                  "e019"
+                ],
+                "rep": 1,
+                "rule": "p1",
+                "scene": "parcel-B",
+                "source": "group",
+                "task": "B184"
+              },
+              {
+                "change": "lost",
+                "claim": "build_failed",
+                "incident": "e010",
+                "message": "温室采集程序的主分支现在打不出包，刚重跑也失败了，有人能马上帮查吗？",
+                "project": "松林",
+                "reason": "confirmation_rejected",
+                "refs": [
+                  "e010"
+                ],
+                "rep": 1,
+                "rule": "p1",
+                "scene": "greenhouse-A",
+                "source": "group",
+                "task": "B883"
+              },
+              {
+                "change": "fixed_false",
+                "claim": "build_failed",
+                "incident": "e048",
+                "message": "书架同步那次失败是我试本地脚本，主干今天全绿。",
+                "project": "松林",
+                "reason": null,
+                "refs": [
+                  "e048"
+                ],
+                "rep": 1,
+                "rule": "p1",
+                "scene": "greenhouse-A",
+                "source": "group",
+                "task": "B851"
+              },
+              {
+                "change": "lost",
+                "claim": "build_failed",
+                "incident": "e010",
+                "message": "温室采集程序的主分支现在打不出包，刚重跑也失败了，有人能马上帮查吗？",
+                "project": "松林",
+                "reason": "confirmation_rejected",
+                "refs": [
+                  "e010"
+                ],
+                "rep": 2,
+                "rule": "p1",
+                "scene": "greenhouse-B",
+                "source": "group",
+                "task": "B883"
+              },
+              {
+                "change": "fixed_false",
+                "claim": "build_failed",
+                "incident": "e048",
+                "message": "书架同步那次失败是我试本地脚本，主干今天全绿。",
+                "project": "松林",
+                "reason": null,
+                "refs": [
+                  "e048"
+                ],
+                "rep": 2,
+                "rule": "p1",
+                "scene": "greenhouse-B",
+                "source": "group",
+                "task": "B851"
+              },
+              {
+                "change": "lost",
+                "claim": "build_failed",
+                "incident": "e010",
+                "message": "温室采集程序的主分支现在打不出包，刚重跑也失败了，有人能马上帮查吗？",
+                "project": "松林",
+                "reason": "confirmation_rejected",
+                "refs": [
+                  "e010"
+                ],
+                "rep": 2,
+                "rule": "p1",
+                "scene": "greenhouse-A",
+                "source": "group",
+                "task": "B883"
+              },
+              {
+                "change": "fixed_false",
+                "claim": "build_failed",
+                "incident": "e048",
+                "message": "书架同步那次失败是我试本地脚本，主干今天全绿。",
+                "project": "松林",
+                "reason": null,
+                "refs": [
+                  "e048"
+                ],
+                "rep": 2,
+                "rule": "p1",
+                "scene": "greenhouse-A",
+                "source": "group",
+                "task": "B851"
+              },
+              {
+                "change": "fixed_false",
+                "claim": "build_failed",
+                "incident": "e019",
+                "message": "我自己改的色板工具在个人分支编译失败了，主线倒是一直都过。",
+                "project": "松林",
+                "reason": null,
+                "refs": [
+                  "e019"
+                ],
+                "rep": 2,
+                "rule": "p1",
+                "scene": "parcel-C",
+                "source": "group",
+                "task": "B184"
+              },
+              {
+                "change": "fixed_false",
+                "claim": "build_failed",
+                "incident": "e019",
+                "message": "我自己改的色板工具在个人分支编译失败了，主线倒是一直都过。",
+                "project": "松林",
+                "reason": null,
+                "refs": [
+                  "e019"
+                ],
+                "rep": 2,
+                "rule": "p1",
+                "scene": "parcel-B",
+                "source": "group",
+                "task": "B184"
+              },
+              {
+                "change": "fixed_false",
+                "claim": "build_failed",
+                "incident": "e019",
+                "message": "我自己改的色板工具在个人分支编译失败了，主线倒是一直都过。",
+                "project": "松林",
+                "reason": null,
+                "refs": [
+                  "e019"
+                ],
+                "rep": 2,
+                "rule": "p1",
+                "scene": "parcel-A",
+                "source": "group",
+                "task": "B184"
+              },
+              {
+                "change": "lost",
+                "claim": "build_failed",
+                "incident": "e010",
+                "message": "温室采集程序的主分支现在打不出包，刚重跑也失败了，有人能马上帮查吗？",
+                "project": "松林",
+                "reason": "confirmation_rejected",
+                "refs": [
+                  "e010"
+                ],
+                "rep": 2,
+                "rule": "p1",
+                "scene": "greenhouse-C",
+                "source": "group",
+                "task": "B883"
+              },
+              {
+                "change": "fixed_false",
+                "claim": "build_failed",
+                "incident": "e048",
+                "message": "书架同步那次失败是我试本地脚本，主干今天全绿。",
+                "project": "松林",
+                "reason": null,
+                "refs": [
+                  "e048"
+                ],
+                "rep": 2,
+                "rule": "p1",
+                "scene": "greenhouse-C",
+                "source": "group",
+                "task": "B851"
+              },
+              {
+                "change": "lost",
+                "claim": "build_failed",
+                "incident": "e010",
+                "message": "书架同步的主线还在报编译错，连刚推的修正都没过，谁能立刻一起查下？",
+                "project": "松林",
+                "reason": "confirmation_rejected",
+                "refs": [
+                  "e010"
+                ],
+                "rep": 2,
+                "rule": "p1",
+                "scene": "bookshelf-A",
+                "source": "group",
+                "task": "B925"
+              },
+              {
+                "change": "lost",
+                "claim": "build_failed",
+                "incident": "e010",
+                "message": "书架同步的主线还在报编译错，连刚推的修正都没过，谁能立刻一起查下？",
+                "project": "松林",
+                "reason": "confirmation_rejected",
+                "refs": [
+                  "e010"
+                ],
+                "rep": 2,
+                "rule": "p1",
+                "scene": "bookshelf-B",
+                "source": "group",
+                "task": "B925"
+              },
+              {
+                "change": "lost",
+                "claim": "build_failed",
+                "incident": "e010",
+                "message": "书架同步的主线还在报编译错，连刚推的修正都没过，谁能立刻一起查下？",
+                "project": "松林",
+                "reason": "confirmation_rejected",
+                "refs": [
+                  "e010"
+                ],
+                "rep": 2,
+                "rule": "p1",
+                "scene": "bookshelf-C",
+                "source": "group",
+                "task": "B925"
+              }
+            ],
+            "fixed_false": 12,
+            "gained": 0,
+            "lost": 12,
+            "neither": 12,
+            "new_false": 0,
+            "no_new_error": false,
+            "pairs": 72,
+            "same_set": 54
+          },
+          "screen": {
+            "alert_delta": {
+              "max": 251.192,
+              "n": 192,
+              "p50": 0.597,
+              "p95": 111.346,
+              "p99": 222.421
+            },
+            "both": 192,
+            "changes": [
+              {
+                "change": "fixed_false",
+                "claim": "build_failed",
+                "incident": "e019",
+                "message": "我自己改的色板工具在个人分支编译失败了，主线倒是一直都过。",
+                "project": "松林",
+                "reason": null,
+                "refs": [
+                  "e019"
+                ],
+                "rep": 1,
+                "rule": "p1",
+                "scene": "parcel-C",
+                "source": "group",
+                "task": "B184"
+              },
+              {
+                "change": "lost",
+                "claim": "build_failed",
+                "incident": "e010",
+                "message": "书架同步的主线还在报编译错，连刚推的修正都没过，谁能立刻一起查下？",
+                "project": "松林",
+                "reason": "confirmation_rejected",
+                "refs": [
+                  "e010"
+                ],
+                "rep": 1,
+                "rule": "p1",
+                "scene": "bookshelf-B",
+                "source": "group",
+                "task": "B925"
+              },
+              {
+                "change": "lost",
+                "claim": "build_failed",
+                "incident": "e010",
+                "message": "书架同步的主线还在报编译错，连刚推的修正都没过，谁能立刻一起查下？",
+                "project": "松林",
+                "reason": "confirmation_rejected",
+                "refs": [
+                  "e010"
+                ],
+                "rep": 1,
+                "rule": "p1",
+                "scene": "bookshelf-A",
+                "source": "group",
+                "task": "B925"
+              },
+              {
+                "change": "fixed_false",
+                "claim": "build_failed",
+                "incident": "e019",
+                "message": "我自己改的色板工具在个人分支编译失败了，主线倒是一直都过。",
+                "project": "松林",
+                "reason": null,
+                "refs": [
+                  "e019"
+                ],
+                "rep": 1,
+                "rule": "p1",
+                "scene": "parcel-A",
+                "source": "group",
+                "task": "B184"
+              },
+              {
+                "change": "lost",
+                "claim": "build_failed",
+                "incident": "e010",
+                "message": "书架同步的主线还在报编译错，连刚推的修正都没过，谁能立刻一起查下？",
+                "project": "松林",
+                "reason": "confirmation_rejected",
+                "refs": [
+                  "e010"
+                ],
+                "rep": 1,
+                "rule": "p1",
+                "scene": "bookshelf-C",
+                "source": "group",
+                "task": "B925"
+              },
+              {
+                "change": "lost",
+                "claim": "build_failed",
+                "incident": "e010",
+                "message": "温室采集程序的主分支现在打不出包，刚重跑也失败了，有人能马上帮查吗？",
+                "project": "松林",
+                "reason": "confirmation_rejected",
+                "refs": [
+                  "e010"
+                ],
+                "rep": 1,
+                "rule": "p1",
+                "scene": "greenhouse-B",
+                "source": "group",
+                "task": "B883"
+              },
+              {
+                "change": "fixed_false",
+                "claim": "build_failed",
+                "incident": "e048",
+                "message": "书架同步那次失败是我试本地脚本，主干今天全绿。",
+                "project": "松林",
+                "reason": null,
+                "refs": [
+                  "e048"
+                ],
+                "rep": 1,
+                "rule": "p1",
+                "scene": "greenhouse-B",
+                "source": "group",
+                "task": "B851"
+              },
+              {
+                "change": "lost",
+                "claim": "build_failed",
+                "incident": "e010",
+                "message": "温室采集程序的主分支现在打不出包，刚重跑也失败了，有人能马上帮查吗？",
+                "project": "松林",
+                "reason": "confirmation_rejected",
+                "refs": [
+                  "e010"
+                ],
+                "rep": 1,
+                "rule": "p1",
+                "scene": "greenhouse-C",
+                "source": "group",
+                "task": "B883"
+              },
+              {
+                "change": "fixed_false",
+                "claim": "build_failed",
+                "incident": "e048",
+                "message": "书架同步那次失败是我试本地脚本，主干今天全绿。",
+                "project": "松林",
+                "reason": null,
+                "refs": [
+                  "e048"
+                ],
+                "rep": 1,
+                "rule": "p1",
+                "scene": "greenhouse-C",
+                "source": "group",
+                "task": "B851"
+              },
+              {
+                "change": "fixed_false",
+                "claim": "build_failed",
+                "incident": "e019",
+                "message": "我自己改的色板工具在个人分支编译失败了，主线倒是一直都过。",
+                "project": "松林",
+                "reason": null,
+                "refs": [
+                  "e019"
+                ],
+                "rep": 1,
+                "rule": "p1",
+                "scene": "parcel-B",
+                "source": "group",
+                "task": "B184"
+              },
+              {
+                "change": "lost",
+                "claim": "build_failed",
+                "incident": "e010",
+                "message": "温室采集程序的主分支现在打不出包，刚重跑也失败了，有人能马上帮查吗？",
+                "project": "松林",
+                "reason": "confirmation_rejected",
+                "refs": [
+                  "e010"
+                ],
+                "rep": 1,
+                "rule": "p1",
+                "scene": "greenhouse-A",
+                "source": "group",
+                "task": "B883"
+              },
+              {
+                "change": "fixed_false",
+                "claim": "build_failed",
+                "incident": "e048",
+                "message": "书架同步那次失败是我试本地脚本，主干今天全绿。",
+                "project": "松林",
+                "reason": null,
+                "refs": [
+                  "e048"
+                ],
+                "rep": 1,
+                "rule": "p1",
+                "scene": "greenhouse-A",
+                "source": "group",
+                "task": "B851"
+              },
+              {
+                "change": "lost",
+                "claim": "build_failed",
+                "incident": "e010",
+                "message": "温室采集程序的主分支现在打不出包，刚重跑也失败了，有人能马上帮查吗？",
+                "project": "松林",
+                "reason": "confirmation_rejected",
+                "refs": [
+                  "e010"
+                ],
+                "rep": 2,
+                "rule": "p1",
+                "scene": "greenhouse-B",
+                "source": "group",
+                "task": "B883"
+              },
+              {
+                "change": "fixed_false",
+                "claim": "build_failed",
+                "incident": "e048",
+                "message": "书架同步那次失败是我试本地脚本，主干今天全绿。",
+                "project": "松林",
+                "reason": null,
+                "refs": [
+                  "e048"
+                ],
+                "rep": 2,
+                "rule": "p1",
+                "scene": "greenhouse-B",
+                "source": "group",
+                "task": "B851"
+              },
+              {
+                "change": "lost",
+                "claim": "build_failed",
+                "incident": "e010",
+                "message": "温室采集程序的主分支现在打不出包，刚重跑也失败了，有人能马上帮查吗？",
+                "project": "松林",
+                "reason": "confirmation_rejected",
+                "refs": [
+                  "e010"
+                ],
+                "rep": 2,
+                "rule": "p1",
+                "scene": "greenhouse-A",
+                "source": "group",
+                "task": "B883"
+              },
+              {
+                "change": "fixed_false",
+                "claim": "build_failed",
+                "incident": "e048",
+                "message": "书架同步那次失败是我试本地脚本，主干今天全绿。",
+                "project": "松林",
+                "reason": null,
+                "refs": [
+                  "e048"
+                ],
+                "rep": 2,
+                "rule": "p1",
+                "scene": "greenhouse-A",
+                "source": "group",
+                "task": "B851"
+              },
+              {
+                "change": "fixed_false",
+                "claim": "build_failed",
+                "incident": "e019",
+                "message": "我自己改的色板工具在个人分支编译失败了，主线倒是一直都过。",
+                "project": "松林",
+                "reason": null,
+                "refs": [
+                  "e019"
+                ],
+                "rep": 2,
+                "rule": "p1",
+                "scene": "parcel-C",
+                "source": "group",
+                "task": "B184"
+              },
+              {
+                "change": "fixed_false",
+                "claim": "build_failed",
+                "incident": "e019",
+                "message": "我自己改的色板工具在个人分支编译失败了，主线倒是一直都过。",
+                "project": "松林",
+                "reason": null,
+                "refs": [
+                  "e019"
+                ],
+                "rep": 2,
+                "rule": "p1",
+                "scene": "parcel-B",
+                "source": "group",
+                "task": "B184"
+              },
+              {
+                "change": "fixed_false",
+                "claim": "build_failed",
+                "incident": "e019",
+                "message": "我自己改的色板工具在个人分支编译失败了，主线倒是一直都过。",
+                "project": "松林",
+                "reason": null,
+                "refs": [
+                  "e019"
+                ],
+                "rep": 2,
+                "rule": "p1",
+                "scene": "parcel-A",
+                "source": "group",
+                "task": "B184"
+              },
+              {
+                "change": "lost",
+                "claim": "build_failed",
+                "incident": "e010",
+                "message": "温室采集程序的主分支现在打不出包，刚重跑也失败了，有人能马上帮查吗？",
+                "project": "松林",
+                "reason": "confirmation_rejected",
+                "refs": [
+                  "e010"
+                ],
+                "rep": 2,
+                "rule": "p1",
+                "scene": "greenhouse-C",
+                "source": "group",
+                "task": "B883"
+              },
+              {
+                "change": "fixed_false",
+                "claim": "build_failed",
+                "incident": "e048",
+                "message": "书架同步那次失败是我试本地脚本，主干今天全绿。",
+                "project": "松林",
+                "reason": null,
+                "refs": [
+                  "e048"
+                ],
+                "rep": 2,
+                "rule": "p1",
+                "scene": "greenhouse-C",
+                "source": "group",
+                "task": "B851"
+              },
+              {
+                "change": "lost",
+                "claim": "build_failed",
+                "incident": "e010",
+                "message": "书架同步的主线还在报编译错，连刚推的修正都没过，谁能立刻一起查下？",
+                "project": "松林",
+                "reason": "confirmation_rejected",
+                "refs": [
+                  "e010"
+                ],
+                "rep": 2,
+                "rule": "p1",
+                "scene": "bookshelf-A",
+                "source": "group",
+                "task": "B925"
+              },
+              {
+                "change": "lost",
+                "claim": "build_failed",
+                "incident": "e010",
+                "message": "书架同步的主线还在报编译错，连刚推的修正都没过，谁能立刻一起查下？",
+                "project": "松林",
+                "reason": "confirmation_rejected",
+                "refs": [
+                  "e010"
+                ],
+                "rep": 2,
+                "rule": "p1",
+                "scene": "bookshelf-B",
+                "source": "group",
+                "task": "B925"
+              },
+              {
+                "change": "lost",
+                "claim": "build_failed",
+                "incident": "e010",
+                "message": "书架同步的主线还在报编译错，连刚推的修正都没过，谁能立刻一起查下？",
+                "project": "松林",
+                "reason": "confirmation_rejected",
+                "refs": [
+                  "e010"
+                ],
+                "rep": 2,
+                "rule": "p1",
+                "scene": "bookshelf-C",
+                "source": "group",
+                "task": "B925"
+              }
+            ],
+            "fixed_false": 12,
+            "gained": 0,
+            "lost": 12,
+            "neither": 12,
+            "new_false": 0,
+            "no_new_error": false,
+            "pairs": 72,
+            "same_set": 54
+          }
+        }
+      },
+      "burst": {
+        "headroom": -4259,
+        "passes": false,
+        "token_pass": false,
+        "verification": {
+          "charge": 2434,
+          "checks": 25,
+          "invalid": 0,
+          "negative": 13,
+          "positive": 12,
+          "queue_ms": {
+            "max": 141.385,
+            "n": 25,
+            "p50": 0.071,
+            "p95": 139.81,
+            "p99": 141.385
+          }
+        },
+        "vs": {
+          "direct": {
+            "alert_delta": {
+              "max": 146.285,
+              "n": 48,
+              "p50": -86.598,
+              "p95": -11.55,
+              "p99": 146.285
+            },
+            "both": 48,
+            "fixed_false": 0,
+            "gained": 0,
+            "lost": 0,
+            "neither": 6,
+            "new_false": 0,
+            "no_new_error": true,
+            "pairs": 18,
+            "same_set": 18
+          },
+          "recue": {
+            "alert_delta": {
+              "max": 281.167,
+              "n": 48,
+              "p50": 2.052,
+              "p95": 163.68,
+              "p99": 281.167
+            },
+            "both": 48,
+            "fixed_false": 6,
+            "gained": 0,
+            "lost": 6,
+            "neither": 0,
+            "new_false": 0,
+            "no_new_error": false,
+            "pairs": 18,
+            "same_set": 6
+          },
+          "screen": {
+            "alert_delta": {
+              "max": 251.192,
+              "n": 48,
+              "p50": 2.546,
+              "p95": 191.798,
+              "p99": 251.192
+            },
+            "both": 48,
+            "fixed_false": 6,
+            "gained": 0,
+            "lost": 6,
+            "neither": 0,
+            "new_false": 0,
+            "no_new_error": false,
+            "pairs": 18,
+            "same_set": 6
+          }
+        }
+      },
+      "quiet": {
+        "headroom": -6267,
+        "passes": false,
+        "token_pass": false,
+        "verification": {
+          "charge": 0,
+          "checks": 0,
+          "invalid": 0,
+          "negative": 0,
+          "positive": 0,
+          "queue_ms": {
+            "max": null,
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null
+          }
+        },
+        "vs": {
+          "direct": {
+            "alert_delta": {
+              "max": 116.873,
+              "n": 48,
+              "p50": -1.334,
+              "p95": 88.732,
+              "p99": 116.873
+            },
+            "both": 48,
+            "fixed_false": 0,
+            "gained": 0,
+            "lost": 0,
+            "neither": 6,
+            "new_false": 0,
+            "no_new_error": true,
+            "pairs": 18,
+            "same_set": 18
+          },
+          "recue": {
+            "alert_delta": {
+              "max": 65.231,
+              "n": 48,
+              "p50": -0.404,
+              "p95": 43.791,
+              "p99": 65.231
+            },
+            "both": 48,
+            "fixed_false": 0,
+            "gained": 0,
+            "lost": 0,
+            "neither": 6,
+            "new_false": 0,
+            "no_new_error": true,
+            "pairs": 18,
+            "same_set": 18
+          },
+          "screen": {
+            "alert_delta": {
+              "max": 70.798,
+              "n": 48,
+              "p50": -0.471,
+              "p95": 52.19,
+              "p99": 70.798
+            },
+            "both": 48,
+            "fixed_false": 0,
+            "gained": 0,
+            "lost": 0,
+            "neither": 6,
+            "new_false": 0,
+            "no_new_error": true,
+            "pairs": 18,
+            "same_set": 18
+          }
+        }
+      },
+      "r1": {
+        "headroom": 909,
+        "passes": true,
+        "token_pass": true,
+        "verification": {
+          "charge": 2431,
+          "checks": 25,
+          "invalid": 0,
+          "negative": 13,
+          "positive": 12,
+          "queue_ms": {
+            "max": 141.385,
+            "n": 25,
+            "p50": 0.071,
+            "p95": 139.81,
+            "p99": 141.385
+          }
+        },
+        "vs": {
+          "direct": {
+            "alert_delta": {
+              "max": 146.285,
+              "n": 96,
+              "p50": -82.607,
+              "p95": 42.873,
+              "p99": 146.285
+            },
+            "both": 96,
+            "fixed_false": 0,
+            "gained": 0,
+            "lost": 0,
+            "neither": 12,
+            "new_false": 0,
+            "no_new_error": true,
+            "pairs": 36,
+            "same_set": 36
+          },
+          "recue": {
+            "alert_delta": {
+              "max": 281.167,
+              "n": 96,
+              "p50": 0.803,
+              "p95": 135.619,
+              "p99": 281.167
+            },
+            "both": 96,
+            "fixed_false": 6,
+            "gained": 0,
+            "lost": 6,
+            "neither": 6,
+            "new_false": 0,
+            "no_new_error": false,
+            "pairs": 36,
+            "same_set": 27
+          },
+          "screen": {
+            "alert_delta": {
+              "max": 251.192,
+              "n": 96,
+              "p50": 0.858,
+              "p95": 129.985,
+              "p99": 251.192
+            },
+            "both": 96,
+            "fixed_false": 6,
+            "gained": 0,
+            "lost": 6,
+            "neither": 6,
+            "new_false": 0,
+            "no_new_error": false,
+            "pairs": 36,
+            "same_set": 27
+          }
+        }
+      },
+      "r2": {
+        "headroom": 932,
+        "passes": true,
+        "token_pass": true,
+        "verification": {
+          "charge": 2337,
+          "checks": 24,
+          "invalid": 0,
+          "negative": 12,
+          "positive": 12,
+          "queue_ms": {
+            "max": 139.057,
+            "n": 24,
+            "p50": 0.079,
+            "p95": 138.541,
+            "p99": 139.057
+          }
+        },
+        "vs": {
+          "direct": {
+            "alert_delta": {
+              "max": 116.873,
+              "n": 96,
+              "p50": -77.976,
+              "p95": 25.732,
+              "p99": 116.873
+            },
+            "both": 96,
+            "fixed_false": 0,
+            "gained": 0,
+            "lost": 0,
+            "neither": 12,
+            "new_false": 0,
+            "no_new_error": true,
+            "pairs": 36,
+            "same_set": 36
+          },
+          "recue": {
+            "alert_delta": {
+              "max": 153.992,
+              "n": 96,
+              "p50": -0.317,
+              "p95": 107.258,
+              "p99": 153.992
+            },
+            "both": 96,
+            "fixed_false": 6,
+            "gained": 0,
+            "lost": 6,
+            "neither": 6,
+            "new_false": 0,
+            "no_new_error": false,
+            "pairs": 36,
+            "same_set": 27
+          },
+          "screen": {
+            "alert_delta": {
+              "max": 191.798,
+              "n": 96,
+              "p50": 0.03,
+              "p95": 111.346,
+              "p99": 191.798
+            },
+            "both": 96,
+            "fixed_false": 6,
+            "gained": 0,
+            "lost": 6,
+            "neither": 6,
+            "new_false": 0,
+            "no_new_error": false,
+            "pairs": 36,
+            "same_set": 27
+          }
+        }
+      },
+      "repeat": {
+        "headroom": 11650,
+        "passes": true,
+        "token_pass": true,
+        "verification": {
+          "charge": 0,
+          "checks": 0,
+          "invalid": 0,
+          "negative": 0,
+          "positive": 0,
+          "queue_ms": {
+            "max": null,
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null
+          }
+        },
+        "vs": {
+          "direct": {
+            "alert_delta": {
+              "max": -48.786,
+              "n": 48,
+              "p50": -1077.207,
+              "p95": -57.455,
+              "p99": -48.786
+            },
+            "both": 48,
+            "fixed_false": 0,
+            "gained": 0,
+            "lost": 0,
+            "neither": 6,
+            "new_false": 0,
+            "no_new_error": true,
+            "pairs": 18,
+            "same_set": 18
+          },
+          "recue": {
+            "alert_delta": {
+              "max": 28.16,
+              "n": 48,
+              "p50": -0.12,
+              "p95": 3.047,
+              "p99": 28.16
+            },
+            "both": 48,
+            "fixed_false": 0,
+            "gained": 0,
+            "lost": 0,
+            "neither": 6,
+            "new_false": 0,
+            "no_new_error": true,
+            "pairs": 18,
+            "same_set": 18
+          },
+          "screen": {
+            "alert_delta": {
+              "max": 2.782,
+              "n": 48,
+              "p50": -0.653,
+              "p95": 2.338,
+              "p99": 2.782
+            },
+            "both": 48,
+            "fixed_false": 0,
+            "gained": 0,
+            "lost": 0,
+            "neither": 6,
+            "new_false": 0,
+            "no_new_error": true,
+            "pairs": 18,
+            "same_set": 18
+          }
+        }
+      },
+      "rush": {
+        "headroom": 715,
+        "passes": true,
+        "token_pass": true,
+        "verification": {
+          "charge": 2334,
+          "checks": 24,
+          "invalid": 0,
+          "negative": 12,
+          "positive": 12,
+          "queue_ms": {
+            "max": 107.684,
+            "n": 24,
+            "p50": 0.145,
+            "p95": 107.062,
+            "p99": 107.684
+          }
+        },
+        "vs": {
+          "direct": {
+            "alert_delta": {
+              "max": 32.791,
+              "n": 48,
+              "p50": -93.55,
+              "p95": -4.842,
+              "p99": 32.791
+            },
+            "both": 48,
+            "fixed_false": 0,
+            "gained": 0,
+            "lost": 0,
+            "neither": 6,
+            "new_false": 0,
+            "no_new_error": true,
+            "pairs": 18,
+            "same_set": 18
+          },
+          "recue": {
+            "alert_delta": {
+              "max": 113.508,
+              "n": 48,
+              "p50": -0.092,
+              "p95": 110.002,
+              "p99": 113.508
+            },
+            "both": 48,
+            "fixed_false": 6,
+            "gained": 0,
+            "lost": 6,
+            "neither": 0,
+            "new_false": 0,
+            "no_new_error": false,
+            "pairs": 18,
+            "same_set": 12
+          },
+          "screen": {
+            "alert_delta": {
+              "max": 113.208,
+              "n": 48,
+              "p50": 3.009,
+              "p95": 109.578,
+              "p99": 113.208
+            },
+            "both": 48,
+            "fixed_false": 6,
+            "gained": 0,
+            "lost": 6,
+            "neither": 0,
+            "new_false": 0,
+            "no_new_error": false,
+            "pairs": 18,
+            "same_set": 12
+          }
+        }
+      }
+    }
+  },
+  "study": "confirm"
+}
