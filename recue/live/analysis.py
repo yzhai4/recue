@@ -186,8 +186,14 @@ def assess(run, events, truth):
         stats["cache_unknown"] += c["cached"] is None
         stats["truncated"] += c["finish"] == "length"
         stats["retries"] += c["retry"]
+        stats["retry_tokens"] += (c["prompt"]+c["output"]) * c["retry"]
+        stats["batch_tokens"] += (c["prompt"]+c["output"]) * (len(c["ids"]) > 1)
         stats[kind+"_tokens"] += c["prompt"]+c["output"]
         stats[kind+"_calls"] += 1
+        if kind == "route":
+            channel = by_id[c["ids"][0]].channel or "voice"
+            stats["route_"+channel+"_tokens"] += c["prompt"]+c["output"]
+            stats["route_"+channel+"_calls"] += 1
         if kind not in ("chat", "edit"):
             continue
         key = c["ids"][0]
@@ -196,6 +202,15 @@ def assess(run, events, truth):
         if c["first"] is not None:
             samples[kind+"_ttft"].append(c["first"]-arrival)
         samples[kind+"_complete"].append(c["applied"]-arrival)
+        if kind == "chat":
+            if c["first"] is not None:
+                samples["chat_after_first"].append(c["applied"]-c["first"])
+            if c.get("server_ms") and all(x is not None for x in c["server_ms"]):
+                samples["chat_prompt_server"].append(c["server_ms"][0])
+                samples["chat_decode_server"].append(c["server_ms"][1])
+            stats["chat_background_overlap"] += any(
+                x["kind"] == "route" and x["finish"] != "local" and x["start"] < c["end"]
+                and x["end"] > c["start"] for x in run["calls"])
         correct = (answer_ok(c["text"], truth["questions"][key]) if kind == "chat"
                    else run["mode"] == truth["mode"])
         stats[kind+"_ok"] += correct
@@ -280,6 +295,11 @@ def summarize(groups):
         for out, col in (("saved_pct", "tokens"), ("route_saved_pct", "route_tokens"),
                          ("fewer_calls_pct", "calls")):
             group[out] = pct(direct[col]-group[col], direct[col]) if key != "alone" else None
+    r = values["recue"]
+    remaining = values["direct"]["tokens"] // 5
+    r["target_tokens"] = remaining
+    r["over_target"] = r["tokens"]-remaining
+    r["other_than_group"] = r["tokens"]-r.get("route_group_tokens", 0)
     return values
 
 
@@ -333,13 +353,56 @@ def verified_rows(path, spec, done):
     require(total == done["runs"], "incomplete run list")
 
 
+def note_pair(pairs, run, events):
+    """Join only within the same capacity, repeat, scenario and actual chat question."""
+    times = {s.id:s.t for s in events}
+    name = run.get("arm", run["method"])
+    index = (str(run["slots"]), run["rep"], run["scenario"])
+    for call in run["calls"]:
+        if call["kind"] == "chat":
+            item = call["ids"][0]
+            bucket = pairs[index+(item,)]
+            require(name not in bucket, "chat repeated")
+            bucket[name] = dict(request=call["request"], text=call["text"],
+                                first=None if call["first"] is None else call["first"]-times[item],
+                                complete=call["applied"]-times[item], wait=call["start"]-times[item])
+
+
+def compare_pairs(pairs):
+    """Per-question signed differences. This is not a difference of two P95s."""
+    groups = defaultdict(lambda:defaultdict(lambda:defaultdict(list)))
+    for (capacity, _, _, _), row in pairs.items():
+        require(len({c["request"] for c in row.values()}) == 1, "chat prompts differ across arms")
+        keys = [("recue","direct")]
+        if "alone" in row:
+            keys.extend([("recue","alone"), ("direct","alone")])
+        for method, ref in keys:
+            group = groups[capacity][method+"_minus_"+ref]
+            a, b = row[method], row[ref]
+            group["same"].append(a["text"] == b["text"])
+            for metric in ("first", "complete", "wait"):
+                if a[metric] is not None and b[metric] is not None:
+                    group[metric].append(a[metric]-b[metric])
+    result = {}
+    for n, values in groups.items():
+        result[n] = {}
+        for k, g in values.items():
+            result[n][k] = dict(n=len(g["same"]), same_answer=sum(g["same"]),
+                                earlier_first=sum(v < 0 for v in g["first"]),
+                                earlier_complete=sum(v < 0 for v in g["complete"]),
+                                ms={key:distribution(g[key]) for key in ("first","complete","wait")})
+    return result
+
+
 def calculate(path):
     spec, done = read_json(path/"manifest.json"), read_json(path/"complete.json")
     groups = {str(n):defaultdict(lambda:defaultdict(Group)) for n in (1, 2)}
     issues, per_run = [], []
+    pairs = defaultdict(dict)
     for run, i, b in verified_rows(path, spec, done):
         events, truth = (transfer.build if "arm" in run else build)(i, b)
         counts, times, errors = assess(run, events, truth)
+        note_pair(pairs, run, events)
         capacity, method = str(run["slots"]), run.get("arm", run["method"])
         profile = PROFILES[i % len(PROFILES)]
         for bucket in ("all", profile, f"r{run['rep']}", b):
@@ -362,6 +425,7 @@ def calculate(path):
             "warm_tokens":sum(c["prompt"]+c["output"] for b in done["blocks"] for c in b["warm"])}
     base["slots"] = {n:{key:summarize(group) for key, group in buckets.items()}
                      for n, buckets in groups.items()}
+    base["paired_chat"] = compare_pairs(pairs)
     buf = io.StringIO()
     writer = csv.DictWriter(buf, fieldnames=list(per_run[0]), lineterminator="\n")
     writer.writeheader()

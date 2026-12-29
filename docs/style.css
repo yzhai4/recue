@@ -264,3 +264,12 @@ footer a {margin-left:auto;color:var(--sea);font-weight:600}
   nav {font-size:12px;gap:9px}
   .logo {gap:6px;font-size:20px}
 }
+.real-link {font-weight:650;color:var(--sea)}
+.small-real {display:none}
+@media(max-width:980px) {
+  #replay .heading p:before {content:"虚拟回放 · ";color:var(--sea);font-weight:600}
+}
+@media(max-width:570px) {
+  nav .real-link {display:none}
+  .small-real {display:inline-block;font-size:13px}
+}

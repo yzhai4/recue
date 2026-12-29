@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="在一台 Mac 上固定 Qwen3-4B 模型，切换并发与流量，核对逐条推理、去重、过滤与合批的 Token、对话延迟、误打扰和召回。">
+  <title>ReCue · 本地模型实测</title>
+  <link rel="icon" type="image/svg+xml" href="mark.svg">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="bench.css">
+  <script src="metrics.js" defer></script>
+  <script src="bench.js" defer></script>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="index.html"><img alt="" width="32" height="32" src="mark.svg">ReCue</a>
+    <span class="byline">本地模型实测</span>
+    <nav aria-label="页面导航">
+      <a href="index.html">模拟回放</a><a href="#sample">查样例</a>
+      <a class="git" href="https://github.com/yzhai4/recue/blob/main/notes/local.md">报告 <span aria-hidden="true">↗</span></a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <noscript>需要 JavaScript 展示交互结果。也可直接阅读 <a href="https://github.com/yzhai4/recue/blob/main/notes/local.md">实验报告</a>。</noscript>
+  <div class="heading">
+    <div>
+      <h1>逐条推理，<span>代价有多大？</span></h1>
+      <p>同一台 Mac、同一组消息、同一个本地模型。切换并发和负载，看省下的 Token 换来了什么。</p>
+    </div>
+    <div class="eyebrow"><i></i>合成输入 · 真实推理 · 已归档</div>
+  </div>
+  <div class="filters">
+    <div class="segment" role="group" aria-label="实验">
+      <button data-study="initial">初测</button><button data-study="transfer">换文案复验</button>
+    </div>
+    <div class="segment" role="group" aria-label="模型并发上限">
+      <button data-n="1">单并发</button><button data-n="2">双并发</button>
+    </div>
+    <div class="profiles" role="group" aria-label="信号负载">
+      <button data-p="all">全部</button><button data-p="quiet">稀疏</button>
+      <button data-p="burst">突发</button><button data-p="repeat">重投</button>
+      <button data-p="rush">急件插队</button>
+    </div>
+  </div>
+  <p id="scope"></p>
+  <section id="totals" aria-live="polite" aria-label="ReCue 与逐条推理对照"></section>
+  <section id="bars" class="sheet">
+    <div class="linehead"><h2>Token 花在了哪里？</h2><span id="total-note"></span></div>
+    <div class="bar-key"><span>事件判断</span><span>规则改口</span><span>普通问答</span></div>
+    <div id="chart"></div>
+    <p id="reading" class="hint"></p>
+    <details><summary>各项输入、输出与重问账单</summary><div id="ledger"></div><p id="budget"></p></details>
+  </section>
+  <section class="sheet">
+    <div class="linehead"><h2>问答与提醒</h2><span>单位为毫秒 · P95</span></div>
+    <div id="performance"></div>
+    <p id="reference" class="hint"></p>
+    <details>
+      <summary>怎么看这些指标？</summary>
+      <p>首段从提问预定到达开始，直到客户端收到首段非空正文。完整答复计至流结束、结果交回事件循环。每个场景有三个短问题和一次自然语言改口，规则分类限于补报、只记录和仅新增。</p>
+      <p>误打扰率为错误提醒占全部实际提醒的比例。及时召回是按时且内容正确的提醒占全部应报事项的比例。主构建时限 4 秒，内存溢出 6 秒，补报从改口开始计时。提醒延迟只对按时命中的事项统计，终点是本地通知队列。</p>
+      <p>各项 P95 直接对所有对应观测排序取最近秩。短回放共享模板，重复测量不能当作独立用户样本。所有输入均为合成的转写、遥测和群消息，尚未测原始音频或系统推送。</p>
+    </details>
+  </section>
+  <section id="sample">
+    <h2>回到同一条消息</h2>
+    <p class="hint">从记录中选一条流，核对模型原答、实际发出的提醒和应报未报的事项。切换上方负载可缩小范围。</p>
+    <div class="pick">
+      <label>脚本<select id="scene" aria-label="脚本"></select></label>
+      <label>规则<select id="branch" aria-label="规则"><option value="A">补报</option><option value="B">只记录</option><option value="C">仅新增</option></select></label>
+      <label>测量<select id="rep" aria-label="测量"><option value="1">第一轮</option><option value="2">第二轮</option></select></label>
+      <button id="problem">找下一处错误 ↓</button>
+    </div>
+    <blockquote id="instruction"></blockquote>
+    <div id="comparison"></div>
+    <p id="decoder" class="hint"></p>
+  </section>
+  <aside class="info">
+    <b>复现实验</b>
+    <p>Qwen3-4B-Instruct-2507 · Q4_K_M · llama.cpp b13797 · Apple M5 Max</p>
+    <p>网页只读归档数据。克隆仓库后可用标准库离线复算。</p>
+    <code id="report-command">python3 -m recue.live report</code>
+    <div><a href="https://github.com/yzhai4/recue/blob/main/notes/protocol.md">实验协议 ↗</a>
+      <a href="https://github.com/yzhai4/recue/tree/main/results">逐请求记录 ↗</a>
+      <a href="https://github.com/yzhai4/recue/blob/main/notes/local.md">本机复测 ↗</a></div>
+  </aside>
+</main>
+<footer>
+  <div class="wrap"><p>ReCue · 课题 5.1 预研</p><span>短时合成负载不代表真实使用中的打扰频率。</span>
+    <a href="https://github.com/yzhai4/recue">GitHub ↗</a></div>
+</footer>
+</body>
+</html>
