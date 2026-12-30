@@ -119,6 +119,7 @@ function drawMessage(box,m){
   const text=node('div','copy',m.text || (m.streaming?'正在生成…':''));
   box.replaceChildren(meta,text);
   const details=[];
+  if(m.engine==='local')details.push('本地规则');
   if(m.first_ms!=null)details.push('首段 '+duration(m.first_ms));
   if(m.ms!=null)details.push('耗时 '+duration(m.ms));
   if(m.tokens!=null && !m.streaming)details.push(state.calls.some(c=>c.missing && c.event_id && (c.event_id===m.event_id || c.event_id===m.reply_to))?'用量缺失':fmt(m.tokens)+' Token');

@@ -59,7 +59,7 @@ def replay(studio, cases, turns, timeout, clock=_clock, sleep=time.sleep):
                 event_ids=[event_ids[i] for i in range(len(cases))],
                 user_ids=[user_ids[i] for i in range(len(turns))],
                 events=[_subset(e, "id source text at route reason version ms tokens urgent key evidence duplicate summarized") for e in s["events"]],
-                messages=[_subset(m, "id reply_to role text at first_ms ms tokens event_id event_ids source evidence kind version")
+                messages=[_subset(m, "id reply_to role text at first_ms ms tokens event_id event_ids source evidence kind version engine previous_rule tokens")
                           for m in s["messages"]],
                 calls=[_subset(c, "kind input output ms first_ms missing at event_id canceled") for c in s["calls"]])
     return data
@@ -147,10 +147,20 @@ def assess(raw, cases, turns, slots, mode):
                          alert_ms=times, calls=bill[ident], tokens=costs[ident],
                          on_time=bool(c["expect"] == "alert" and times and times[0] <= DEADLINE_MS)))
     answers = []
+    local_edits = set()
     for t, ident in zip(turns, raw["user_ids"]):
         m = replies.get(ident, {})
         response = m.get("text", "")
         if t["kind"] == "edit":
+            if m.get("engine") == "local":
+                from .rules import is_edit, literal_edit
+                command = t["text"]
+                compiled = literal_edit(m["previous_rule"], command)
+                if (not is_edit(command) or not compiled or compiled != raw["rule"]
+                        or not response.endswith(compiled) or m.get("tokens") != 0
+                        or any(c.get("event_id") == ident for c in calls)):
+                    raise ValueError("Cannot reproduce local preference change")
+                local_edits.add(ident)
             ok = m.get("kind") == "edit" and raw["version"] > 1 and t["answer"] in raw["rule"]
         else:
             ok = _answer(t["answer"], response)
@@ -164,7 +174,7 @@ def assess(raw, cases, turns, slots, mode):
     errors = []
     if any(not c.get("input") or c.get("output") is None for c in calls):
         errors.append("调用未记录完整输入输出")
-    if any(not any(c.get("event_id") == ident for c in calls) for ident in raw["user_ids"]):
+    if any(ident not in local_edits and not any(c.get("event_id") == ident for c in calls) for ident in raw["user_ids"]):
         errors.append("聊天或改口缺少调用回执")
     if mode == "direct" and any(not bill[i] for i in ids):
         errors.append("逐条基线有信号没进模型")

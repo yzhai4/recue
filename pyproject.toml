@@ -12,7 +12,7 @@ dependencies = []
 
 [project.urls]
 Repository = "https://github.com/yzhai4/recue"
-Demo = "https://yzhai4.github.io/recue/read.html"
+Demo = "https://github.com/yzhai4/recue/blob/studio-v1/docs/recue-studio.mp4"
 
 [project.scripts]
 recue = "recue.__main__:main"

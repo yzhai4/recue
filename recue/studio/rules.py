@@ -91,7 +91,7 @@ def _known(rule):
     return policy
 
 
-def _literal_edit(old_rule, text):
+def literal_edit(old_rule, text):
     """Preserve exact semantics for simple requests despite a malformed completion."""
     t = re.sub(r"\s+", "", text).strip("。！!")
     t = re.sub(r"^(?:请帮我|帮我|请)?(?:从现在开始|从现在起|以后|今后)?[，,]?", "", t)
@@ -133,7 +133,7 @@ def _literal_edit(old_rule, text):
 def parse_edit(old_rule, text, result_text):
     if not is_edit(text):
         return "", "请直接说明希望关注哪些事件，以及收到后如何处理。"
-    literal = _literal_edit(old_rule, text)
+    literal = literal_edit(old_rule, text)
     if literal:
         return literal, ""
     try:

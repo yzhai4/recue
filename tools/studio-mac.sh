@@ -30,6 +30,10 @@ case "${1:-start}" in
    ;;
  stop)
    if launchctl list "$label" >/dev/null 2>&1;then launchctl remove "$label";fi
+   for i in {1..100};do
+     if ! launchctl list "$label" >/dev/null 2>&1;then break;fi
+     sleep .1
+   done
    echo "已关闭 ReCue，历史与规则仍保留。"
    ;;
  *) exit 2 ;;

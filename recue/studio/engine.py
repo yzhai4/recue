@@ -311,6 +311,7 @@ class Studio:
             reply = self._post("assistant", "", reply_to=user["id"], kind=kind, streaming=True,
                                first_ms=None, tokens=0)
             old = self.rule
+            local = rules.literal_edit(old, user["text"]) if kind == "edit" else ""
             prompt = rules.edit_prompt(old, user["text"]) if kind == "edit" else self._conversation(user)
         def emit(delta):
             with self.cv:
@@ -318,7 +319,7 @@ class Studio:
                     if reply["first_ms"] is None and delta.strip():
                         reply["first_ms"] = millis(user["at"])
                     reply["text"] += delta
-        result = {} if cancel.is_set() else self._infer(
+        result = {} if cancel.is_set() or local else self._infer(
             kind, user, prompt, cancel, on_text=emit if kind == "chat" else None,
             schema=rules.EDIT_SCHEMA if kind == "edit" else None,
             max_tokens=240 if kind == "edit" else 768)
@@ -326,7 +327,8 @@ class Studio:
             if cancel.is_set():
                 reply["text"] += "（已停止）"
             elif kind == "edit":
-                new, ask = rules.parse_edit(old, user["text"], result["text"])
+                new, ask = (local, "") if local else rules.parse_edit(old, user["text"], result["text"])
+                reply.update(engine="local" if local else "model", previous_rule=old)
                 if new:
                     self.rule = new
                     self.version += 1
