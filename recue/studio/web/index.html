@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>ReCue · 本机工作台</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+<svg aria-hidden="true" class="symbols" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="mark" viewBox="0 0 36 36">
+    <rect width="36" height="36" rx="10" fill="#0a5148" stroke="none"/>
+    <path d="M7.8 18a9.9 9.9 0 1 1 7 9.4M7.8 18l-.1-7M7.8 18l6.7-2.8" stroke="#eefff6" stroke-width="2.7"/>
+    <circle cx="18.5" cy="18.2" r="3.5" fill="#fbaf59" stroke="none"/>
+  </symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M9 19H5a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3h14a3 3 0 0 1 3 3v10a3 3 0 0 1-3 3h-5l-5 3zM7 9h10M7 13h6"/></symbol>
+  <symbol id="i-send" viewBox="0 0 24 24"><path d="M12 20V4m-7 7 7-7 7 7"/></symbol>
+  <symbol id="i-stop" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="2" fill="currentColor"/></symbol>
+  <symbol id="i-stats" viewBox="0 0 24 24"><path d="M4 19V9m6 10V4m6 15V9m5 10v-5"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="m6 4 14 8-14 8z" fill="currentColor"/></symbol>
+  <symbol id="i-live" viewBox="0 0 24 24"><path d="M2 12h4l3-8 6 16 3-8h4"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M4 17h16c-5-6 1-13-8-14-9 1-3 8-8 14Zm6 3q2 3 4 0M12 3V1"/></symbol>
+  <symbol id="i-prefs" viewBox="0 0 24 24"><path d="M3 7h3m5 0h10M3 17h10m5 0h3"/><circle cx="8.5" cy="7" r="2.5"/><circle cx="15.5" cy="17" r="2.5"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
+</svg>
+<div id="app">
+  <header>
+    <div class="brand"><svg aria-hidden="true"><use href="#mark"/></svg><h1>ReCue</h1><span>1.0</span></div>
+    <div class="machine"><span class="dot" id="online"></span><strong id="modelName">连接本机…</strong><span id="load"></span><span id="slots"></span></div>
+    <div class="actions">
+      <button id="usage" class="plain" title="查看最近调用与用量" aria-haspopup="dialog"><svg><use href="#i-stats"/></svg><span id="tokens">—</span> Token</button>
+      <button id="release" class="outline" disabled>释放模型</button>
+    </div>
+  </header>
+  <div id="offline" hidden role="alert">与本机服务的连接中断，正在重连。草稿会保留。</div>
+  <nav class="mobile"><button id="toChat" aria-pressed="true">对话与提醒 <span id="unread"></span></button><button id="toSignals" aria-pressed="false">信号与记录</button></nav>
+  <main>
+    <section id="chatPane" class="panel" aria-label="对话与提醒">
+      <div class="heading row"><h2><svg><use href="#i-chat"/></svg>对话与提醒</h2><span id="activity" role="status"></span></div>
+      <div class="policy">
+        <div class="row"><strong><svg><use href="#i-prefs"/></svg>关注规则 <small id="version"></small></strong><div class="row"><button class="link" id="resetRule" data-chat="恢复默认规则" title="填入恢复规则的指令，发送后生效">恢复默认</button><button id="changeRule" class="link">用对话修改</button></div></div>
+        <p id="rule">正在读取关注规则…</p>
+      </div>
+      <div class="thread">
+        <div id="messages" class="scroll" role="log" aria-label="消息记录">
+          <div id="welcome">
+            <div class="orbit"><svg><use href="#mark"/></svg></div>
+            <h3>今天想关注什么？</h3>
+            <p>直接提问，或告诉我什么时候需要提醒你。<br>信号处理期间也可以继续聊天。</p>
+          </div>
+        </div>
+        <button id="jump" hidden>查看新消息 ↓</button>
+      </div>
+      <form id="chatForm">
+        <div class="row prompts"><button type="button" data-chat="只提醒我主线发布受阻，其他消息静默记录">只看主线发布</button><button type="button" data-chat="以后也提醒我会议改期">也关注会议改期</button><button type="button" data-chat="评审原定下午三点，提前半小时后，评审几点开始？">试问时间</button></div>
+        <div class="composer">
+          <textarea id="chatText" maxlength="2500" aria-label="聊天或修改规则" placeholder="发消息，或输入「以后也提醒我会议改期」…" rows="2"></textarea>
+          <div class="row"><small>Enter 发送 · Shift + Enter 换行</small><button id="stop" type="button" class="danger" hidden><svg><use href="#i-stop"/></svg>停止本轮</button><button id="chatSend" class="primary" disabled>发送<svg><use href="#i-send"/></svg></button></div>
+        </div>
+      </form>
+    </section>
+    <aside id="signalPane" class="panel" aria-label="信号与记录">
+      <div class="heading row"><h2><svg><use href="#i-live"/></svg>测试信号</h2><span id="queue">等待连接</span></div>
+      <form id="signalForm">
+        <div class="row tools">
+          <select id="source" aria-label="信号来源"><option value="office">办公消息</option><option value="system">本机状态</option><option value="voice">语音转写</option></select>
+          <input id="key" maxlength="120" title="相同编号表示同一事项，便于合并、更新与去重" autocomplete="off" placeholder="事项编号（选填）" aria-label="事项编号">
+          <label><input type="checkbox" id="urgent">急件</label>
+        </div>
+        <textarea id="signalText" maxlength="2400" rows="3" aria-label="信号内容" placeholder="输入一条新消息，或点击下方示例填入…"></textarea>
+        <div class="row examples"><div class="row"><button type="button" data-example="deploy">发布受阻</button><button type="button" data-example="meeting">会议改期</button><button type="button" data-example="noise">闲聊</button></div><button id="signalSend" class="primary" disabled>投递</button></div>
+      </form>
+      <div class="samples">
+        <div class="row"><span>采样</span><button id="systemSample" class="link" title="采集磁盘空间与系统负载">读取本机状态</button><button id="voiceSample" class="link" title="读取原始音频与配套转写">投递语音样本</button><button id="listen" aria-label="试听语音" aria-pressed="false" title="试听语音"><svg><use href="#i-play"/></svg>试听</button><audio src="/sample.wav" id="audio" preload="none"></audio></div>
+        <div class="row"><label for="scenario">回放</label><select id="scenario"><option value="mixed">多源混合</option><option value="daily">日常低频</option><option value="storm">消息风暴</option><option value="repeat">重复投递</option><option value="urgent">急事插队</option></select><button id="play" class="outline" disabled><svg><use href="#i-play"/></svg>开始回放</button><button id="pause" class="danger" hidden><svg><use href="#i-stop"/></svg>停止回放</button></div>
+      </div>
+      <div class="row receipts"><h2>处理记录 <small id="eventCount"></small></h2><button id="digest" title="提前发送仍符合规则的待汇总事项" class="link">立即汇总</button></div>
+      <div class="row filters" role="group" aria-label="筛选信号"><button data-route="all" aria-pressed="true">全部</button><button data-route="alert">提醒</button><button data-route="digest">汇总</button><button data-route="record">记录</button><button data-route="ignore">忽略</button></div>
+      <div id="events" class="scroll"></div>
+    </aside>
+  </main>
+</div>
+<dialog id="detail" aria-labelledby="detailTitle">
+  <div class="row"><h2 id="detailTitle">详情</h2><form method="dialog"><button class="outline">关闭</button></form></div>
+  <div id="detailBody" class="scroll"></div>
+</dialog>
+<div id="notice" role="status" hidden></div>
+</body>
+</html>

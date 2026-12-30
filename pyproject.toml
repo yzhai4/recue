@@ -4,22 +4,25 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "recue-replay"
-version = "0.2.0"
-description = "Replay and audit local model calls, alert policy changes and chat latency"
+version = "1.0.0"
+description = "A local, event-driven assistant with live chat, reversible notification policies and replay benchmarks"
 readme = "README.md"
 requires-python = ">=3.9"
 dependencies = []
 
 [project.urls]
 Repository = "https://github.com/yzhai4/recue"
-Demo = "https://yzhai4.github.io/recue/"
+Demo = "https://yzhai4.github.io/recue/read.html"
 
 [project.scripts]
 recue = "recue.__main__:main"
+recue-studio = "recue.studio.__main__:main"
 recue-live = "recue.live.__main__:main"
 
 [tool.setuptools]
-packages = ["recue", "recue.live", "recue.data"]
+packages = ["recue", "recue.live", "recue.data", "recue.studio"]
 
 [tool.setuptools.package-data]
 "recue.data" = ["*.json", "*.jsonl"]
+
+"recue.studio" = ["web/*.html", "web/*.css", "web/*.js", "sample.wav"]
